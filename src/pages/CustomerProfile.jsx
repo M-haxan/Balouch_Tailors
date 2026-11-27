@@ -6,8 +6,7 @@ import { formatPhone } from '../utils/formatters';
 import {
   useGetCustomerProfile,
   useDeleteCustomer,
-  useRefundCredit,
-  useSetLegacyBalance
+  useRefundCredit
 } from '../hooks/useCustomers';
 import CustomerMeasurementsTab from '../components/CustomerMeasurementsTab';
 import CustomerOrdersTab from '../components/CustomerOrdersTab';
@@ -71,12 +70,8 @@ const CustomerProfile = () => {
   const [refundAmount, setRefundAmount] = useState('');
   const [refundMethod, setRefundMethod] = useState('Cash');
   const [refundNote, setRefundNote] = useState('');
-  const [isLegacyModalOpen, setIsLegacyModalOpen] = useState(false);
-  const [legacyAmount, setLegacyAmount] = useState('');
-  const [legacyReason, setLegacyReason] = useState('');
 
   const { mutate: refundCredit, isPending: isRefunding } = useRefundCredit();
-  const { mutate: setLegacyBalance, isPending: isUpdatingLegacy } = useSetLegacyBalance();
 
   // State for measurement category viewer
   const [selectedCategory, setSelectedCategory] = useState('');
@@ -156,26 +151,6 @@ const CustomerProfile = () => {
         setIsRefundModalOpen(false);
         setRefundAmount('');
         setRefundNote('');
-        refetch();
-      }
-    });
-  };
-
-  const handleLegacySubmit = (e) => {
-    e.preventDefault();
-    if (legacyAmount === '') return toast.error('Please enter a legacy balance.');
-    if (!legacyReason.trim()) return toast.error('A reason is required to adjust legacy balance.');
-    setLegacyBalance({
-      customerId: customer._id,
-      data: {
-        legacyBalance: Number(legacyAmount),
-        reason: legacyReason
-      }
-    }, {
-      onSuccess: () => {
-        setIsLegacyModalOpen(false);
-        setLegacyAmount('');
-        setLegacyReason('');
         refetch();
       }
     });
@@ -422,7 +397,7 @@ const CustomerProfile = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`py-2.5 sm:py-3 px-2 sm:px-4 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg border transition cursor-pointer text-center ${
+                className={`py-2.5 sm:py-3 px-2 sm:px-4 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 rounded border transition cursor-pointer text-center ${
                   isActive
                     ? 'border-[#DFAC43] text-[#0F172A] bg-amber-50 shadow-xs'
                     : 'border-gray-200 text-gray-600 hover:text-black hover:bg-gray-50'
@@ -674,17 +649,12 @@ const CustomerProfile = () => {
             khataBalance={netKhata}
             duesBalance={duesBalance}
             creditBalance={creditBalance}
-            legacyBalance={legacyBalance}
             openOrders={openOrders}
             openSettleModal={(orderId = null) => {
               setSettleOrderId(orderId);
               setIsSettleKhataModalOpen(true);
             }}
             openRefundModal={() => setIsRefundModalOpen(true)}
-            openLegacyModal={() => {
-              setLegacyAmount(String(legacyBalance));
-              setIsLegacyModalOpen(true);
-            }}
           />
         )}
 
@@ -793,63 +763,6 @@ const CustomerProfile = () => {
                   className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded disabled:opacity-50"
                 >
                   {isRefunding ? 'Refunding...' : 'Confirm Refund'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Adjust Legacy Opening Balance Modal */}
-      {isLegacyModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 font-sans">
-          <div className="bg-white rounded shadow-2xl w-full max-w-sm overflow-hidden border border-gray-200 p-5 space-y-4">
-            <div className="flex justify-between items-center pb-2 border-b border-gray-100">
-              <h3 className="font-black text-sm text-gray-900">Adjust Legacy Opening Balance</h3>
-              <button onClick={() => setIsLegacyModalOpen(false)} className="text-gray-400 hover:text-black">
-                <FiX />
-              </button>
-            </div>
-            <form onSubmit={handleLegacySubmit} className="space-y-3 text-xs">
-              <p className="text-gray-500 text-[11px]">
-                Pre-system opening khata balance. Changes are audited.
-              </p>
-              <div>
-                <label className="block text-gray-700 font-bold mb-1">New Legacy Balance (Rs) *</label>
-                <input
-                  type="number"
-                  required
-                  value={legacyAmount}
-                  onChange={(e) => setLegacyAmount(e.target.value)}
-                  placeholder="0"
-                  className="w-full h-9 px-3 border border-gray-300 rounded font-bold"
-                />
-              </div>
-              <div>
-                <label className="block text-gray-700 font-bold mb-1">Reason for Adjustment *</label>
-                <input
-                  type="text"
-                  required
-                  value={legacyReason}
-                  onChange={(e) => setLegacyReason(e.target.value)}
-                  placeholder="e.g. Correcting paper khata discrepancy"
-                  className="w-full h-9 px-3 border border-gray-300 rounded"
-                />
-              </div>
-              <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
-                <button
-                  type="button"
-                  onClick={() => setIsLegacyModalOpen(false)}
-                  className="px-4 py-2 bg-gray-100 text-gray-700 font-bold rounded"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={isUpdatingLegacy}
-                  className="px-4 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-bold rounded disabled:opacity-50"
-                >
-                  {isUpdatingLegacy ? 'Saving...' : 'Update Balance'}
                 </button>
               </div>
             </form>

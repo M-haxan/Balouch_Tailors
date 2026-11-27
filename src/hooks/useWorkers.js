@@ -190,11 +190,11 @@ export const useAssignSuitStage = () => {
 };
 
 // 7.4 Admin: Get Shop Financial & Labor Summary
-export const useGetFinancialSummary = () => {
+export const useGetFinancialSummary = (params = {}) => {
   return useQuery({
-    queryKey: ['financialSummary'],
+    queryKey: ['financialSummary', params],
     queryFn: async () => {
-      const response = await API.get('/workers/analytics/financial-summary');
+      const response = await API.get('/workers/analytics/financial-summary', { params });
       return response.data;
     }
   });

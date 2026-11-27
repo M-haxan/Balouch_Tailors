@@ -4,6 +4,7 @@ import { useGetShopSettings } from '../hooks/useShopSettings';
 import CustomerKhataPrintModal from './CustomerKhataPrintModal';
 import { FiAlertCircle, FiCheckCircle, FiCheck, FiPrinter, FiEdit2, FiRotateCcw, FiArrowDownRight } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
+import { useIsMobile } from '../hooks/useIsMobile';
 
 const CustomerKhataLedgerTab = ({
   customer,
@@ -11,12 +12,11 @@ const CustomerKhataLedgerTab = ({
   khataBalance = 0,
   duesBalance = 0,
   creditBalance = 0,
-  legacyBalance = 0,
   openOrders = [],
   openSettleModal,
-  openRefundModal,
-  openLegacyModal
+  openRefundModal
 }) => {
+  const isMobile = useIsMobile(768);
   const [isPrintModalOpen, setIsPrintModalOpen] = useState(false);
   const { data: shopSettings } = useGetShopSettings();
   const shopName = shopSettings?.shopName || 'Balouch Tailors';
@@ -115,22 +115,6 @@ const CustomerKhataLedgerTab = ({
           </div>
         </div>
 
-        {/* Legacy Balance Card */}
-        <div className="p-3 bg-gray-50 border border-gray-200 rounded flex justify-between items-center text-xs">
-          <div>
-            <span className="text-[10px] uppercase font-bold text-gray-500 block">Opening Balance (Legacy / Pre-system)</span>
-            <span className="font-black text-gray-900 text-sm">Rs {legacyBalance.toLocaleString()}</span>
-          </div>
-          {openLegacyModal && (
-            <button
-              onClick={openLegacyModal}
-              className="px-2.5 py-1 text-xs font-bold text-gray-700 bg-white border border-gray-300 hover:bg-gray-100 rounded flex items-center gap-1 transition"
-            >
-              <FiEdit2 className="text-[10px]" /> Adjust Legacy
-            </button>
-          )}
-        </div>
-
         {/* Open Orders with Pending Dues */}
         {openOrders.length > 0 && (
           <div className="border border-amber-200 bg-amber-50/40 rounded p-4 space-y-3">
@@ -198,98 +182,100 @@ const CustomerKhataLedgerTab = ({
             </div>
           ) : (
             <div className="space-y-4">
-              
-              {/* 1. DESKTOP VIEW (TABLE) */}
-              <div className="hidden md:block border border-gray-200 rounded-xl overflow-hidden shadow-2xs">
-                <table className="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr className="bg-gray-100 text-gray-700 font-black uppercase text-[10px] border-b border-gray-200">
-                      <th className="p-3.5">Date & Time</th>
-                      <th className="p-3.5">Description & Reference</th>
-                      <th className="p-3.5 text-right">Debit (+)</th>
-                      <th className="p-3.5 text-right">Credit (-)</th>
-                      <th className="p-3.5 text-right">Running Balance</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100">
-                    {ledger.map((entry) => (
-                      <tr key={entry._id || entry.id} className="hover:bg-gray-50/80 transition font-medium">
-                        <td className="p-3.5 text-gray-500 whitespace-nowrap">
-                          {new Date(entry.date || entry.createdAt).toLocaleDateString()} {new Date(entry.date || entry.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                        </td>
-                        <td className="p-3.5 font-semibold text-gray-800">
-                          {entry.description}
-                          {entry.orderNumber && (
-                            <span className="ml-2 bg-[#0F172A] text-[#DFAC43] px-2 py-0.5 rounded text-[10px] font-black whitespace-nowrap">
-                              #BT-{entry.orderNumber}
-                            </span>
-                          )}
-                          {entry.receiptNumber && (
-                            <span className="ml-2 bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded text-[10px] font-mono whitespace-nowrap">
-                              {entry.receiptNumber}
-                            </span>
-                          )}
-                        </td>
-                        <td className="p-3.5 text-right font-black text-red-600 font-sans whitespace-nowrap">
-                          {entry.debit ? `+ Rs ${entry.debit.toLocaleString()}` : entry.type === 'debit' ? `+ Rs ${entry.amount.toLocaleString()}` : '-'}
-                        </td>
-                        <td className="p-3.5 text-right font-black text-green-600 font-sans whitespace-nowrap">
-                          {entry.credit ? `- Rs ${entry.credit.toLocaleString()}` : (entry.type === 'credit' || entry.type === 'payment') ? `- Rs ${entry.amount.toLocaleString()}` : '-'}
-                        </td>
-                        <td className="p-3.5 text-right font-black font-sans whitespace-nowrap">
-                          <span className={`px-2.5 py-1 rounded text-xs ${
-                            entry.runningBalance > 0 ? 'text-red-700 bg-red-50' :
-                            entry.runningBalance < 0 ? 'text-green-700 bg-green-50' :
-                            'text-gray-700 bg-gray-100'
-                          }`}>
-                            Rs {entry.runningBalance?.toLocaleString()}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              {/* 2. MOBILE VIEW (TABLE-TO-CARD PATTERN) */}
-              <div className="block md:hidden space-y-2.5">
-                {ledger.map((entry) => (
-                  <div 
-                    key={entry._id || entry.id} 
-                    className="bg-white rounded-xl border border-gray-200 shadow-2xs p-3.5 space-y-2.5 transition hover:border-gray-300"
-                  >
-                    <div className="flex items-center justify-between gap-2 border-b border-gray-100 pb-2">
-                      <span className="text-[11px] text-gray-500 font-medium">
-                        {new Date(entry.date || entry.createdAt).toLocaleDateString()}
-                      </span>
-                      {entry.orderNumber && (
-                        <span className="bg-[#0F172A] text-[#DFAC43] px-2 py-0.5 rounded text-[10px] font-black">
-                          #BT-{entry.orderNumber}
+              {isMobile ? (
+                /* 1. MOBILE VIEW (TABLE-TO-CARD PATTERN) */
+                <div className="space-y-2.5">
+                  {ledger.map((entry) => (
+                    <div 
+                      key={entry._id || entry.id} 
+                      className="bg-white rounded-xl border border-gray-200 shadow-sm p-3.5 space-y-2.5 transition hover:border-gray-300"
+                    >
+                      <div className="flex items-center justify-between gap-2 border-b border-gray-100 pb-2">
+                        <span className="text-[11px] text-gray-500 font-medium">
+                          {new Date(entry.date || entry.createdAt).toLocaleDateString()}
                         </span>
-                      )}
-                    </div>
+                        {entry.orderNumber && (
+                          <span className="bg-[#0F172A] text-[#DFAC43] px-2 py-0.5 rounded text-[10px] font-black">
+                            #BT-{entry.orderNumber}
+                          </span>
+                        )}
+                      </div>
 
-                    <div className="flex justify-between items-start gap-2">
-                      <p className="text-xs font-semibold text-gray-900 leading-snug">
-                        {entry.description}
-                      </p>
-                      <span className={`font-black text-xs font-sans whitespace-nowrap ${
-                        (entry.debit > 0 || entry.type === 'debit') ? 'text-red-600' : 'text-green-600'
-                      }`}>
-                        {(entry.debit > 0 || entry.type === 'debit') ? `+ Rs ${(entry.debit || entry.amount).toLocaleString()}` : `- Rs ${(entry.credit || entry.amount).toLocaleString()}`}
-                      </span>
-                    </div>
+                      <div className="flex justify-between items-start gap-2">
+                        <p className="text-xs font-semibold text-gray-900 leading-snug">
+                          {entry.description}
+                        </p>
+                        <span className={`font-black text-xs font-sans whitespace-nowrap ${
+                          (entry.debit > 0 || entry.type === 'debit') ? 'text-red-600' : 'text-green-600'
+                        }`}>
+                          {(entry.debit > 0 || entry.type === 'debit') ? `+ Rs ${(entry.debit || entry.amount).toLocaleString()}` : `- Rs ${(entry.credit || entry.amount).toLocaleString()}`}
+                        </span>
+                      </div>
 
-                    <div className="flex justify-between items-center text-[11px] pt-1 border-t border-gray-100">
-                      <span className="text-gray-500 font-medium">Running Balance:</span>
-                      <span className={`font-bold font-sans ${entry.runningBalance > 0 ? 'text-red-700' : entry.runningBalance < 0 ? 'text-green-700' : 'text-gray-700'}`}>
-                        Rs {entry.runningBalance?.toLocaleString()}
-                      </span>
+                      <div className="flex justify-between items-center text-[11px] pt-1 border-t border-gray-100">
+                        <span className="text-gray-500 font-medium">Running Balance:</span>
+                        <span className={`font-bold font-sans ${entry.runningBalance > 0 ? 'text-red-700' : entry.runningBalance < 0 ? 'text-green-700' : 'text-gray-700'}`}>
+                          Rs {entry.runningBalance?.toLocaleString()}
+                        </span>
+                      </div>
                     </div>
+                  ))}
+                </div>
+              ) : (
+                /* 2. DESKTOP VIEW (TABLE) */
+                <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr className="bg-gray-100 text-gray-700 font-black uppercase text-[10px] border-b border-gray-200">
+                          <th className="p-3.5 whitespace-nowrap">Date & Time</th>
+                          <th className="p-3.5 whitespace-nowrap">Description & Reference</th>
+                          <th className="p-3.5 text-right whitespace-nowrap">Debit (+)</th>
+                          <th className="p-3.5 text-right whitespace-nowrap">Credit (-)</th>
+                          <th className="p-3.5 text-right whitespace-nowrap">Running Balance</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-gray-100">
+                        {ledger.map((entry) => (
+                          <tr key={entry._id || entry.id} className="bg-white hover:bg-gray-50/80 transition font-medium">
+                            <td className="p-3.5 text-gray-500 whitespace-nowrap">
+                              {new Date(entry.date || entry.createdAt).toLocaleDateString()} {new Date(entry.date || entry.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                            </td>
+                            <td className="p-3.5 font-semibold text-gray-800">
+                              {entry.description}
+                              {entry.orderNumber && (
+                                <span className="ml-2 bg-[#0F172A] text-[#DFAC43] px-2 py-0.5 rounded text-[10px] font-black whitespace-nowrap">
+                                  #BT-{entry.orderNumber}
+                                </span>
+                              )}
+                              {entry.receiptNumber && (
+                                <span className="ml-2 bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded text-[10px] font-mono whitespace-nowrap">
+                                  {entry.receiptNumber}
+                                </span>
+                              )}
+                            </td>
+                            <td className="p-3.5 text-right font-black text-red-600 font-sans whitespace-nowrap">
+                              {entry.debit ? `+ Rs ${entry.debit.toLocaleString()}` : entry.type === 'debit' ? `+ Rs ${entry.amount.toLocaleString()}` : '-'}
+                            </td>
+                            <td className="p-3.5 text-right font-black text-green-600 font-sans whitespace-nowrap">
+                              {entry.credit ? `- Rs ${entry.credit.toLocaleString()}` : (entry.type === 'credit' || entry.type === 'payment') ? `- Rs ${entry.amount.toLocaleString()}` : '-'}
+                            </td>
+                            <td className="p-3.5 text-right font-black font-sans whitespace-nowrap">
+                              <span className={`px-2.5 py-1 rounded text-xs ${
+                                entry.runningBalance > 0 ? 'text-red-700 bg-red-50' :
+                                entry.runningBalance < 0 ? 'text-green-700 bg-green-50' :
+                                'text-gray-700 bg-gray-100'
+                              }`}>
+                                Rs {entry.runningBalance?.toLocaleString()}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
-                ))}
-              </div>
-
+                </div>
+              )}
             </div>
           )}
         </div>

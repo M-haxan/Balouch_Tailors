@@ -264,12 +264,12 @@ const DeliveryReceiptModal = ({ order, settlementData, closeModal }) => {
                     settlementData.breakdown.orderUdhaarRemaining === 0 ? (
                       <span className="text-green-800 font-black">Rs 0 (FULLY PAID)</span>
                     ) : (
-                      <span className="text-red-700 font-black">Rs {settlementData.breakdown.orderUdhaarRemaining.toLocaleString()}</span>
+                      <span className="text-red-700 font-black">Rs {settlementData.breakdown.orderUdhaarRemaining.toLocaleString()} (NEW DUE)</span>
                     )
                   ) : remainingBal === 0 ? (
                     <span className="text-green-800 font-black">Rs 0 (FULLY PAID)</span>
                   ) : remainingBal > 0 ? (
-                    <span className="text-red-700 font-black">Rs {remainingBal.toLocaleString()}</span>
+                    <span className="text-red-700 font-black">Rs {remainingBal.toLocaleString()} (NEW DUE)</span>
                   ) : (
                     <span className="text-blue-700 font-black">Rs {Math.abs(remainingBal).toLocaleString()} Credit</span>
                   )}
@@ -285,6 +285,74 @@ const DeliveryReceiptModal = ({ order, settlementData, closeModal }) => {
                 </div>
               )}
             </div>
+
+            {/* PREVIOUS DUES BREAKDOWN STATUS */}
+            {settlementData?.breakdown?.duesBreakdown && settlementData.breakdown.duesBreakdown.length > 0 && (
+              <div className="py-2 border-b-2 border-black space-y-1 text-[11px]">
+                <div className="flex justify-between font-black uppercase text-[10px] border-b border-gray-200 pb-0.5">
+                  <span>Previous Dues Status (سابقہ بقایاجات)</span>
+                  <span>Collection Status</span>
+                </div>
+                {(() => {
+                  let duesPaidLeft = Number(settlementData.duesReceived || 0);
+                  return settlementData.breakdown.duesBreakdown.map((item, idx) => {
+                    const dueAmt = Number(item.balanceAmount || 0);
+                    const paidOnThis = Math.min(duesPaidLeft, dueAmt);
+                    duesPaidLeft = Math.max(0, duesPaidLeft - paidOnThis);
+                    const remainingOnThis = Math.max(0, dueAmt - paidOnThis);
+
+                    return (
+                      <div key={idx} className="flex justify-between items-start text-[10px] py-1 border-b border-gray-100 last:border-0">
+                        <div>
+                          <span className="font-bold">Order #BT-{item.orderNumber}</span>
+                          <span className="text-gray-500 text-[9px] block">
+                            {item.deliveredAt ? `Delivered: ${new Date(item.deliveredAt).toLocaleDateString()}` : 'Previous Order'} | Due: Rs {dueAmt.toLocaleString()}
+                          </span>
+                        </div>
+                        <div className="text-right">
+                          {paidOnThis >= dueAmt ? (
+                            <span className="text-green-700 font-black text-[9px] bg-green-50 px-1 py-0.5 rounded border border-green-200">
+                              ✅ Rs {paidOnThis.toLocaleString()} PAID
+                            </span>
+                          ) : paidOnThis > 0 ? (
+                            <div>
+                              <span className="text-amber-700 font-bold text-[9px] block">
+                                Paid: Rs {paidOnThis.toLocaleString()}
+                              </span>
+                              <span className="text-red-700 font-black text-[9px]">
+                                ⚠ Rs {remainingOnThis.toLocaleString()} NOT PAID
+                              </span>
+                            </div>
+                          ) : (
+                            <span className="text-red-700 font-black text-[9px] bg-red-50 px-1 py-0.5 rounded border border-red-200">
+                              ❌ NOT PAID (Rs {dueAmt.toLocaleString()})
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  });
+                })()}
+
+                {settlementData.previousDuesRemaining > 0 && (
+                  <div className="flex justify-between items-center pt-1 text-red-700 font-black text-[11px]">
+                    <span>Total Unpaid Previous Dues (سابقہ غیر ادا شدہ):</span>
+                    <span>Rs {Number(settlementData.previousDuesRemaining).toLocaleString()}</span>
+                  </div>
+                )}
+
+                {/* Combined Total Outstanding Due */}
+                <div className="flex justify-between items-center pt-1.5 border-t border-dashed border-gray-300 text-xs font-black">
+                  <span>Total Payable Remaining (کل واجب الادا):</span>
+                  <span className="text-red-700 font-black font-sans">
+                    Rs {(
+                      (Number(settlementData?.breakdown?.orderUdhaarRemaining) || 0) +
+                      (Number(settlementData?.previousDuesRemaining) || 0)
+                    ).toLocaleString()}
+                  </span>
+                </div>
+              </div>
+            )}
 
             {/* CUSTOMER CONFIRMATION & RECEIPT CLAUSE */}
             <div className="text-center py-2 space-y-1.5">

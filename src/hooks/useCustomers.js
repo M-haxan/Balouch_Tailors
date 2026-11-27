@@ -197,30 +197,7 @@ export const useRefundCredit = () => {
   });
 };
 
-// 7.3 Set Legacy Balance (Admin only)
-export const useSetLegacyBalance = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async ({ customerId, data }) => {
-      const response = await API.patch(`/customer/${customerId}/legacy-balance`, data);
-      return response.data;
-    },
-    onSuccess: (res) => {
-      toast.success(res.message || 'Legacy balance updated!');
-      queryClient.invalidateQueries({ queryKey: ['customers'] });
-      queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
-      queryClient.invalidateQueries({ queryKey: ['customerLedger'] });
-      queryClient.invalidateQueries({ queryKey: ['customerKhata'] });
-      queryClient.invalidateQueries({ queryKey: ['customer-dues'] });
-    },
-    onError: (error) => {
-      toast.error(error.response?.data?.message || 'Failed to update legacy balance.');
-    }
-  });
-};
-
-// 7.4 Fetch Customer Open Dues (Admin or canDeliverOrder)
+// 7.4 Fetch Customer Open Dues (Admin or canDeliverOrder / canCreateOrder)
 export const useCustomerDues = (customerId, options = {}) => {
   return useQuery({
     queryKey: ['customer-dues', customerId],

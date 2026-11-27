@@ -56,7 +56,7 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
   const orderUdhaar = Math.max(0, currentOrderDue - totalCoveredForBill);
   const extraCredit = Math.max(0, totalCoveredForBill - currentOrderDue);
 
-  const previousDuesTotal = otherOpenOrders.reduce((acc, o) => acc + (Number(o.due) || 0), 0);
+  const previousDuesTotal = otherOpenOrders.reduce((acc, o) => acc + (Number(o.balanceAmount) || 0), 0);
   const previousDuesRemaining = Math.max(0, previousDuesTotal - numDuesReceived);
 
   const handleSubmit = (e) => {
@@ -98,7 +98,17 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
           orderUdhaar,
           extraCredit,
           paymentMethod,
-          breakdown
+          breakdown: {
+            ...breakdown,
+            duesBreakdown: otherOpenOrders.map(o => ({
+              orderNumber: o.orderNumber,
+              deliveredAt: o.deliveredAt,
+              bookingDate: o.bookingDate,
+              balanceAmount: o.balanceAmount
+            }))
+          },
+          currentOrderRemaining: orderUdhaar,
+          previousDuesRemaining
         });
         setShowSlipModal(true);
       }
@@ -212,8 +222,8 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
                 <div className="max-h-28 overflow-y-auto space-y-1 bg-white p-2 rounded border border-amber-200">
                   {otherOpenOrders.map(o => (
                     <div key={o._id} className="flex justify-between items-center text-[11px] py-0.5 border-b border-gray-100 last:border-0">
-                      <span className="font-bold text-gray-700">Order #BT-{o.orderNumber} ({new Date(o.bookingDate).toLocaleDateString()})</span>
-                      <span className="font-black text-red-600">Rs {o.due?.toLocaleString()}</span>
+                      <span className="font-bold text-gray-700">Order #BT-{o.orderNumber} ({o.deliveredAt ? `Delivered: ${new Date(o.deliveredAt).toLocaleDateString()}` : new Date(o.bookingDate).toLocaleDateString()})</span>
+                      <span className="font-black text-red-600">Rs {o.balanceAmount?.toLocaleString()}</span>
                     </div>
                   ))}
                 </div>
@@ -291,6 +301,12 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
                 <div className="flex items-center gap-1.5 text-green-800 text-[11px]">
                   <FiCheckCircle className="shrink-0" />
                   <span>This order is fully paid! Zero remaining udhaar.</span>
+                </div>
+              )}
+              {previousDuesRemaining > 0 && (
+                <div className="flex justify-between text-amber-800 text-[11px] border-t border-amber-300 pt-1 mt-1">
+                  <span className="font-bold">Pending Dues After Settlement:</span>
+                  <span className="font-black">Rs {previousDuesRemaining.toLocaleString()}</span>
                 </div>
               )}
             </div>

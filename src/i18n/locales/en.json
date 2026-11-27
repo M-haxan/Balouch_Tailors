@@ -103,6 +103,8 @@
     "orderNo": "Order #",
     "customer": "Customer",
     "customerPhone": "Customer Phone",
+    "bookedBy": "Booked By",
+    "deliveredBy": "Delivered By",
     "garments": "Garments / Suits",
     "totalBill": "Total Bill",
     "advance": "Advance Paid",

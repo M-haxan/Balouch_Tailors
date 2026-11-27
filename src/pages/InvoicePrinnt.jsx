@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useGetOrders } from '../hooks/useOrder';
+import { useGetOrderById } from '../hooks/useOrder';
+import { useCustomerDues } from '../hooks/useCustomers';
 import { useGetShopSettings } from '../hooks/useShopSettings';
 import { FiPrinter, FiArrowLeft, FiSliders } from 'react-icons/fi';
 import defaultLogo from '../assets/BT_Logo.png';
@@ -9,9 +10,15 @@ import { formatPhone } from '../utils/formatters';
 const InvoicePrint = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { data: orders = [], isLoading } = useGetOrders();
+  const { data: order, isLoading } = useGetOrderById(id);
   const { data: shopSettings } = useGetShopSettings();
-  
+
+  const customerId = order?.customer?._id;
+  const { data: duesData } = useCustomerDues(customerId, { enabled: Boolean(customerId) });
+
+  // Open dues excluding current order
+  const openDues = (duesData?.openOrders || []).filter(o => String(o._id) !== String(id));
+
   const currentLogo = shopSettings?.logoUrl || defaultLogo;
   const shopName = shopSettings?.shopName || 'Balouch Tailors';
   const tagline = shopSettings?.tagline || 'Gents Shalwar Qameez Specialist';
@@ -23,10 +30,8 @@ const InvoicePrint = () => {
   // Paper size state: '56mm' | '80mm' | 'a4'
   const [paperSize, setPaperSize] = useState('80mm');
   
-  // Find specific order
-  const order = orders.find(o => o._id === id);
-  
   const handlePrint = () => {
+
     try {
       const originalTitle = document.title;
       document.title = `Order_BT-${order?.orderNumber || (order?._id ? order._id.slice(-6).toUpperCase() : 'Slip')}`;
@@ -42,6 +47,8 @@ const InvoicePrint = () => {
 
   if (isLoading) return <div className="p-10 text-center font-bold text-gray-500">Loading slip data...</div>;
   if (!order) return <div className="p-10 text-center text-red-500 font-bold">Order not found!</div>;
+
+  const totalOpenDues = openDues.reduce((acc, o) => acc + (Number(o.balanceAmount) || 0), 0);
 
   const displayId = order.orderNumber ? `BT-${order.orderNumber}` : order._id.slice(-6).toUpperCase();
 
@@ -370,19 +377,6 @@ const InvoicePrint = () => {
             </div>
           )}
 
-          {order.legacyKhataAdjusted && order.previousKhataAdjusted?.type === 'added_due' && (
-            <div className="flex justify-between text-red-600 font-bold">
-              <span>+ Previous Udhar Added (Legacy):</span>
-              <span>+ Rs {Number(order.previousKhataAdjusted.amount).toLocaleString()}</span>
-            </div>
-          )}
-          {order.legacyKhataAdjusted && order.previousKhataAdjusted?.type === 'deducted_advance' && (
-            <div className="flex justify-between text-green-700 font-bold">
-              <span>- Stored Advance Adjusted (Legacy):</span>
-              <span>- Rs {Number(order.previousKhataAdjusted.amount).toLocaleString()}</span>
-            </div>
-          )}
-
           <div className="flex justify-between font-black text-gray-900 pt-1 border-t border-gray-200">
             <span>Total Bill:</span> 
             <span className="font-sans">Rs {Number(order.totalAmount || 0).toLocaleString()}</span>
@@ -398,6 +392,44 @@ const InvoicePrint = () => {
             <span className="font-sans">Rs {Number(order.balanceAmount || 0).toLocaleString()}</span>
           </div>
         </div>
+
+        {/* ========================================= */}
+        {/* OUTSTANDING ACCOUNT DUES                  */}
+        {/* ========================================= */}
+        {openDues.length > 0 && totalOpenDues > 0 && (
+          <div className="border-2 border-red-400 rounded p-2 mb-3 space-y-1.5 print:border-red-400 bg-red-50/60 print:bg-transparent">
+            <div className="text-center">
+              <span className={`font-black uppercase tracking-widest text-red-700 ${paperSize === '56mm' ? 'text-[8px]' : 'text-[9px] sm:text-[10px]'}`}>
+                ─── OUTSTANDING ACCOUNT DUES ───
+              </span>
+            </div>
+            <div className={`font-bold text-gray-700 ${paperSize === '56mm' ? 'text-[8px]' : 'text-[9px] sm:text-[10px]'}`}>
+              Previous Pending Dues (Khata):
+            </div>
+            <div className="space-y-0.5">
+              {openDues.map((due, idx) => (
+                <div key={due._id || idx} className={`flex justify-between items-center border-b border-red-200 pb-0.5 last:border-0 ${paperSize === '56mm' ? 'text-[7px]' : 'text-[8px] sm:text-[9px]'}`}>
+                  <span className="font-semibold text-gray-700">
+                    Order #BT-{due.orderNumber} | {due.bookingDate ? new Date(due.bookingDate).toLocaleDateString() : '—'}
+                  </span>
+                  <span className="font-black text-red-600 ml-1">
+                    Rs {Number(due.balanceAmount || 0).toLocaleString()} ← UNPAID
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div className={`flex justify-between font-black border-t-2 border-red-400 pt-1 text-red-700 ${paperSize === '56mm' ? 'text-[8px]' : 'text-[9px] sm:text-[10px]'}`}>
+              <span>Total Outstanding:</span>
+              <span>Rs {totalOpenDues.toLocaleString()}</span>
+            </div>
+            <p className={`font-bold text-amber-800 ${paperSize === '56mm' ? 'text-[7px]' : 'text-[8px] sm:text-[9px]'}`}>
+              ⚠️ Note: Yeh dues current order se alag hain. Delivery pe collect hone chahiye.
+            </p>
+            <p className={`font-bold text-gray-700 ${paperSize === '56mm' ? 'text-[7px]' : 'text-[8px] sm:text-[9px]'}`} dir="rtl">
+              ⚠️ گزارش: مندرجہ بالا بقایاجات موجودہ آرڈر کے علاوہ ہیں۔ سوٹ وصولی پر ادائیگی ضروری ہے۔
+            </p>
+          </div>
+        )}
 
         {/* QR Code Tracking Status */}
         <div className="flex flex-col items-center justify-center my-2.5 py-1.5 border-y border-dashed border-gray-300">

@@ -1,29 +1,120 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useGetFinancialSummary } from '../hooks/useWorkers';
-import { useGetOrders } from '../hooks/useOrder';
 import { 
   FiTrendingUp, 
   FiScissors, 
   FiCreditCard, 
   FiUsers, 
-  FiShoppingBag, 
   FiArrowRight, 
   FiCalendar,
-  FiPieChart,
-  FiFileText
+  FiFilter,
+  FiChevronLeft,
+  FiChevronRight,
+  FiRotateCcw
 } from 'react-icons/fi';
 import { FaMoneyBillWave } from 'react-icons/fa';
 import Preloader from '../components/Preloader';
 
 const AdminFinancialReports = () => {
   const navigate = useNavigate();
-  const { data: financialData = {}, isLoading: loadingFinancial } = useGetFinancialSummary();
-  const { data: orders = [], isLoading: loadingOrders } = useGetOrders();
 
-  const isLoading = loadingFinancial || loadingOrders;
+  // Current date baselines
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  const currentMonthStr = `${currentYear}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 
-  if (isLoading) {
+  // Filter state (Default: month wise)
+  const [filterType, setFilterType] = useState('month'); // 'month' | 'year' | 'custom' | 'all'
+  const [selectedMonth, setSelectedMonth] = useState(currentMonthStr);
+  const [selectedYear, setSelectedYear] = useState(String(currentYear));
+  const [customStartDate, setCustomStartDate] = useState(() => {
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    return `${y}-${m}-01`;
+  });
+  const [customEndDate, setCustomEndDate] = useState(() => {
+    return now.toISOString().split('T')[0];
+  });
+
+  // Calculate startDate, endDate, and friendly label
+  const { startDate, endDate, periodLabel } = useMemo(() => {
+    if (filterType === 'month') {
+      if (!selectedMonth) return { startDate: '', endDate: '', periodLabel: 'All Months' };
+      const [y, m] = selectedMonth.split('-').map(Number);
+      const lastDay = new Date(y, m, 0).getDate();
+      const start = `${selectedMonth}-01`;
+      const end = `${selectedMonth}-${String(lastDay).padStart(2, '0')}`;
+      const monthObj = new Date(y, m - 1, 1);
+      const monthName = monthObj.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      return {
+        startDate: start,
+        endDate: end,
+        periodLabel: `${monthName} (01 ${monthObj.toLocaleDateString('en-US', { month: 'short' })} – ${lastDay} ${monthObj.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })})`
+      };
+    } else if (filterType === 'year') {
+      const start = `${selectedYear}-01-01`;
+      const end = `${selectedYear}-12-31`;
+      return {
+        startDate: start,
+        endDate: end,
+        periodLabel: `Full Year ${selectedYear} (01 Jan ${selectedYear} – 31 Dec ${selectedYear})`
+      };
+    } else if (filterType === 'custom') {
+      const label = (customStartDate && customEndDate)
+        ? `${customStartDate} to ${customEndDate}`
+        : customStartDate
+          ? `From ${customStartDate}`
+          : customEndDate
+            ? `Until ${customEndDate}`
+            : 'Custom Date Range';
+      return {
+        startDate: customStartDate,
+        endDate: customEndDate,
+        periodLabel: label
+      };
+    } else {
+      return {
+        startDate: '',
+        endDate: '',
+        periodLabel: 'All Time (Lifetime Summary)'
+      };
+    }
+  }, [filterType, selectedMonth, selectedYear, customStartDate, customEndDate]);
+
+  // Query parameters for financial summary API
+  const queryParams = useMemo(() => {
+    const params = {};
+    if (startDate) params.startDate = startDate;
+    if (endDate) params.endDate = endDate;
+    return params;
+  }, [startDate, endDate]);
+
+  const { data: financialData = {}, isLoading: loadingFinancial, isFetching } = useGetFinancialSummary(queryParams);
+
+  // Month navigation helpers
+  const handlePrevMonth = () => {
+    if (!selectedMonth) return;
+    const [y, m] = selectedMonth.split('-').map(Number);
+    const prevDate = new Date(y, m - 2, 1);
+    const newMonthStr = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
+    setSelectedMonth(newMonthStr);
+  };
+
+  const handleNextMonth = () => {
+    if (!selectedMonth) return;
+    const [y, m] = selectedMonth.split('-').map(Number);
+    const nextDate = new Date(y, m, 1);
+    const newMonthStr = `${nextDate.getFullYear()}-${String(nextDate.getMonth() + 1).padStart(2, '0')}`;
+    setSelectedMonth(newMonthStr);
+  };
+
+  const handleResetToCurrentMonth = () => {
+    setFilterType('month');
+    setSelectedMonth(currentMonthStr);
+  };
+
+  if (loadingFinancial && !financialData.totalRevenue) {
     return (
       <div className="min-h-[80vh] flex items-center justify-center">
         <Preloader />
@@ -35,18 +126,19 @@ const AdminFinancialReports = () => {
     totalRevenue = 0,
     totalAdvanceReceived = 0,
     totalBalanceReceivable = 0,
-    totalSuitsCount = 0,
     totalKharcha = 0,
     totalShopExpenses = 0,
+    ordersCount = 0,
     workerExpenses = {},
     supplierExpenses = {},
-    ownerLabor = {},
-    counts = {},
     netShopBusinessProfit = 0
   } = financialData;
 
+  // Available year options (e.g. current year - 3 to current year + 1)
+  const availableYears = [currentYear + 1, currentYear, currentYear - 1, currentYear - 2];
+
   return (
-    <div className="space-y-8 pb-12 font-sans">
+    <div className="space-y-6 pb-12 font-sans">
       
       {/* 1. EXECUTIVE FINANCIAL HEADER */}
       <section className="bg-[#0F172A] text-white rounded p-4 sm:p-6 md:p-8 border border-gray-800 shadow-xl relative overflow-hidden">
@@ -87,14 +179,202 @@ const AdminFinancialReports = () => {
         </div>
       </section>
 
-      {/* 2. PRIMARY 3-METRIC FINANCIAL ROW */}
+      {/* 2. DATE FILTER CONTROL BAR (DEFAULT: MONTH WISE, YEARLY, CUSTOM, ALL TIME) */}
+      <section className="bg-white rounded border border-gray-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-gray-100 pb-3">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded bg-amber-50 text-[#DFAC43] flex items-center justify-center font-bold">
+              <FiFilter className="text-base" />
+            </div>
+            <div>
+              <h2 className="text-sm sm:text-base font-black text-gray-900 tracking-tight flex items-center gap-2">
+                Report Period & Date Filter
+                {isFetching && (
+                  <span className="text-[10px] text-amber-600 font-semibold bg-amber-50 px-2 py-0.5 rounded-full animate-pulse border border-amber-200">
+                    Updating...
+                  </span>
+                )}
+              </h2>
+              <p className="text-xs text-gray-500 font-medium">
+                Showing data for: <strong className="text-gray-900 font-bold">{periodLabel}</strong>
+              </p>
+            </div>
+          </div>
+
+          {/* Preset Mode Tabs */}
+          <div className="flex items-center gap-1.5 bg-gray-100 p-1 rounded-lg w-full md:w-auto overflow-x-auto">
+            <button
+              type="button"
+              onClick={() => setFilterType('month')}
+              className={`px-3 py-1.5 rounded-md text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+                filterType === 'month'
+                  ? 'bg-[#0F172A] text-white shadow-sm'
+                  : 'text-gray-600 hover:text-black hover:bg-gray-200'
+              }`}
+            >
+              <FiCalendar className="text-xs" />
+              <span>Month Wise (Default)</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setFilterType('year')}
+              className={`px-3 py-1.5 rounded-md text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+                filterType === 'year'
+                  ? 'bg-[#0F172A] text-white shadow-sm'
+                  : 'text-gray-600 hover:text-black hover:bg-gray-200'
+              }`}
+            >
+              <span>Yearly</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setFilterType('custom')}
+              className={`px-3 py-1.5 rounded-md text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+                filterType === 'custom'
+                  ? 'bg-[#0F172A] text-white shadow-sm'
+                  : 'text-gray-600 hover:text-black hover:bg-gray-200'
+              }`}
+            >
+              <span>Custom Date</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setFilterType('all')}
+              className={`px-3 py-1.5 rounded-md text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+                filterType === 'all'
+                  ? 'bg-[#0F172A] text-white shadow-sm'
+                  : 'text-gray-600 hover:text-black hover:bg-gray-200'
+              }`}
+            >
+              <span>All Time</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Dynamic Contextual Controls per Filter Type */}
+        <div className="pt-1">
+          {filterType === 'month' && (
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handlePrevMonth}
+                  title="Previous Month"
+                  className="p-2 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 transition cursor-pointer border border-gray-200"
+                >
+                  <FiChevronLeft className="text-sm" />
+                </button>
+                <input
+                  type="month"
+                  value={selectedMonth}
+                  onChange={(e) => setSelectedMonth(e.target.value)}
+                  className="bg-gray-50 border border-gray-300 rounded px-3 py-1.5 text-xs sm:text-sm font-bold text-gray-900 focus:outline-none focus:border-[#DFAC43] focus:ring-1 focus:ring-[#DFAC43]"
+                />
+                <button
+                  type="button"
+                  onClick={handleNextMonth}
+                  title="Next Month"
+                  className="p-2 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 transition cursor-pointer border border-gray-200"
+                >
+                  <FiChevronRight className="text-sm" />
+                </button>
+              </div>
+
+              {selectedMonth !== currentMonthStr && (
+                <button
+                  type="button"
+                  onClick={handleResetToCurrentMonth}
+                  className="text-xs text-[#DFAC43] hover:text-amber-600 font-bold flex items-center gap-1 px-2.5 py-1.5 rounded border border-amber-300 bg-amber-50 cursor-pointer transition"
+                >
+                  <FiRotateCcw className="text-xs" />
+                  <span>Back to Current Month</span>
+                </button>
+              )}
+
+              <span className="text-xs text-gray-500 font-medium ml-auto">
+                Showing all orders booked, wages & shop expenses for the month of <strong>{periodLabel}</strong>
+              </span>
+            </div>
+          )}
+
+          {filterType === 'year' && (
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="text-xs font-bold text-gray-700 flex items-center gap-1.5">
+                <span>Select Year:</span>
+                <select
+                  value={selectedYear}
+                  onChange={(e) => setSelectedYear(e.target.value)}
+                  className="bg-gray-50 border border-gray-300 rounded px-3 py-1.5 text-xs sm:text-sm font-black text-gray-900 focus:outline-none focus:border-[#DFAC43] cursor-pointer"
+                >
+                  {availableYears.map(yr => (
+                    <option key={yr} value={yr}>{yr}</option>
+                  ))}
+                </select>
+              </label>
+
+              <span className="text-xs text-gray-500 font-medium ml-auto">
+                Full year report: <strong>01 Jan {selectedYear} – 31 Dec {selectedYear}</strong>
+              </span>
+            </div>
+          )}
+
+          {filterType === 'custom' && (
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-gray-600">From:</span>
+                <input
+                  type="date"
+                  value={customStartDate}
+                  onChange={(e) => setCustomStartDate(e.target.value)}
+                  className="bg-gray-50 border border-gray-300 rounded px-3 py-1.5 text-xs sm:text-sm font-bold text-gray-900 focus:outline-none focus:border-[#DFAC43]"
+                />
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-gray-600">To:</span>
+                <input
+                  type="date"
+                  value={customEndDate}
+                  onChange={(e) => setCustomEndDate(e.target.value)}
+                  className="bg-gray-50 border border-gray-300 rounded px-3 py-1.5 text-xs sm:text-sm font-bold text-gray-900 focus:outline-none focus:border-[#DFAC43]"
+                />
+              </div>
+
+              <span className="text-xs text-gray-500 font-medium ml-auto">
+                Custom reporting period selected
+              </span>
+            </div>
+          )}
+
+          {filterType === 'all' && (
+            <div className="flex items-center justify-between text-xs text-gray-500 font-medium">
+              <span>Displaying complete all-time historical accounting matrix without date boundaries.</span>
+              <button
+                type="button"
+                onClick={handleResetToCurrentMonth}
+                className="text-xs text-[#DFAC43] hover:text-amber-600 font-bold flex items-center gap-1 cursor-pointer"
+              >
+                <FiRotateCcw className="text-xs" />
+                <span>Switch back to Current Month</span>
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 3. PRIMARY 3-METRIC FINANCIAL ROW */}
       <section className="space-y-4">
         <div className="flex justify-between items-center px-1">
           <h2 className="text-xs sm:text-sm font-black uppercase text-gray-800 tracking-wider flex items-center gap-2">
             <span className="w-1.5 h-3.5 bg-[#DFAC43] rounded-sm"></span>
             Primary Financial Matrix
           </h2>
-          <span className="text-[11px] sm:text-xs text-gray-400 font-bold">Live Auto-Calculated</span>
+          <span className="text-[11px] sm:text-xs text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded font-bold">
+            {periodLabel}
+          </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
@@ -108,7 +388,7 @@ const AdminFinancialReports = () => {
             <div>
               <p className="text-2xl sm:text-3xl font-black text-[#0F172A] font-sans">Rs {totalRevenue.toLocaleString()}</p>
               <p className="text-[11px] font-bold text-gray-500 mt-2 pt-2 border-t border-gray-100">
-                Sum of all customer bills ({orders.length} orders booked)
+                Sum of customer bills ({ordersCount} orders booked in this period)
               </p>
             </div>
           </div>
@@ -141,7 +421,7 @@ const AdminFinancialReports = () => {
                 Rs {netShopBusinessProfit.toLocaleString()}
               </p>
               <p className="text-[10px] text-gray-400 font-medium mt-2 pt-2 border-t border-gray-800">
-                Total Sales minus Total Shop & Labor Expenses
+                Total Sales minus Total Shop & Labor Expenses in this period
               </p>
             </div>
           </div>
@@ -149,13 +429,14 @@ const AdminFinancialReports = () => {
         </div>
       </section>
 
-      {/* 3. CASH FLOW & BALANCE RECEIVABLE / PAYABLE MATRIX */}
+      {/* 4. CASH FLOW & BALANCE RECEIVABLE / PAYABLE MATRIX */}
       <section className="space-y-4">
         <div className="flex justify-between items-center px-1">
           <h2 className="text-xs sm:text-sm font-black uppercase text-gray-800 tracking-wider flex items-center gap-2">
             <span className="w-1.5 h-3.5 bg-[#DFAC43] rounded-sm"></span>
             Cash Flow & Debts Breakdown
           </h2>
+          <span className="text-[11px] text-gray-400 font-medium">Period: {periodLabel}</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -167,7 +448,7 @@ const AdminFinancialReports = () => {
               <span className="text-xs text-green-600 font-black">Cash In-Hand</span>
             </div>
             <p className="text-xl font-black text-gray-900 font-sans">Rs {totalAdvanceReceived.toLocaleString()}</p>
-            <p className="text-[10px] text-gray-400 font-medium">Customer advances & settlements collected</p>
+            <p className="text-[10px] text-gray-400 font-medium">Customer advances & settlements in this period</p>
           </div>
 
           {/* 5. Customer Balance Receivable (Udhar) */}
@@ -177,7 +458,7 @@ const AdminFinancialReports = () => {
               <span className="text-[10px] bg-amber-50 text-amber-900 px-1.5 py-0.5 rounded-md font-black border border-amber-200">Customer Credits</span>
             </div>
             <p className="text-xl font-black text-[#DFAC43] font-sans">Rs {totalBalanceReceivable.toLocaleString()}</p>
-            <p className="text-[10px] text-gray-400 font-medium">Remaining balance to collect from clients</p>
+            <p className="text-[10px] text-gray-400 font-medium">Remaining balance on orders booked in this period</p>
           </div>
 
           {/* 6. Karigar Wages Payable */}
@@ -187,7 +468,7 @@ const AdminFinancialReports = () => {
               <span className="text-[10px] bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded-md font-black">Karigar Wages</span>
             </div>
             <p className="text-xl font-black text-gray-900 font-sans">Rs {(workerExpenses.totalWorkerWagesPending || 0).toLocaleString()}</p>
-            <p className="text-[10px] text-gray-400 font-medium">Unsettled Karigar wages earned</p>
+            <p className="text-[10px] text-gray-400 font-medium">Unsettled Karigar wages earned in this period</p>
           </div>
 
           {/* 7. Material Supplier Payable */}
@@ -199,13 +480,13 @@ const AdminFinancialReports = () => {
             <p className="text-xl font-black text-[#DFAC43] font-sans">
               Rs {(supplierExpenses.totalSupplierPayable || 0).toLocaleString()}
             </p>
-            <p className="text-[10px] text-gray-500 font-medium">Bukram, Kaj, Button & Thread dues</p>
+            <p className="text-[10px] text-gray-500 font-medium">Bukram, Kaj, Button & Thread supplier dues</p>
           </div>
 
         </div>
       </section>
 
-      {/* 4. QUICK ACCESS LINKS */}
+      {/* 5. QUICK ACCESS LINKS */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
         <div 
           onClick={() => navigate('/admin/expenses')}

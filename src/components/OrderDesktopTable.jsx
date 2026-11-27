@@ -28,8 +28,10 @@ const OrderDesktopTable = ({
       <table className="w-full text-left border-collapse text-xs">
         <thead>
           <tr className="bg-[#0F172A] text-[#DFAC43] uppercase text-[10px] tracking-wider border-b border-gray-200">
-            <th className="py-3 px-3 rounded-tl min-w-[150px] lg:min-w-[165px]">{t('orders.orderNo')}</th>
+            <th className="py-3 px-3 rounded-tl min-w-[130px] lg:min-w-[145px]">{t('orders.orderNo')}</th>
             <th className="py-3 px-3 min-w-[120px] lg:min-w-[135px]">{t('orders.customer')}</th>
+            <th className="py-3 px-3 min-w-[105px] lg:min-w-[120px]">{t('orders.bookedBy', 'Booked By')}</th>
+            <th className="py-3 px-3 min-w-[110px] lg:min-w-[125px]">{t('orders.deliveredBy', 'Delivered By')}</th>
             <th className="py-3 px-3 text-center min-w-[80px] lg:min-w-[95px]">{t('orders.garments')}</th>
             <th className="py-3 px-3 min-w-[95px] lg:min-w-[110px]">{t('orders.totalBill')}</th>
             <th className="py-3 px-3 text-center min-w-[95px] lg:min-w-[110px]">{t('orders.status')}</th>
@@ -44,7 +46,7 @@ const OrderDesktopTable = ({
             return (
               <tr key={order._id} className={`hover:bg-gray-50/80 transition-colors group ${hasPendingQC ? 'bg-amber-50/30' : ''}`}>
                 
-                {/* Order ID & Dates & Handlers */}
+                {/* Order ID & Dates */}
                 <td className="py-3 px-3">
                   <span className="font-black text-black text-xs sm:text-sm uppercase">#BT-{order.orderNumber}</span>
                   <div className="flex flex-wrap items-center gap-1.5 text-[10px] sm:text-[11px] text-gray-500 font-medium mt-0.5">
@@ -52,24 +54,34 @@ const OrderDesktopTable = ({
                     <span className="text-gray-300">•</span>
                     <span className="font-bold text-amber-950">Due: {new Date(order.deliveryDate).toLocaleDateString()}</span>
                   </div>
-                  
-                  {/* Compact Handler Badges */}
-                  <div className="flex flex-wrap items-center gap-1 mt-1 text-[9px] sm:text-[10px]">
-                    <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-700 font-bold px-1.5 py-0.5 rounded border border-slate-200" title="Booked by">
-                      <FiUser className="text-[8px] text-slate-400" /> {order.createdBy?.name || 'Admin'}
-                    </span>
-                    {order.orderStatus === 'Delivered' && (
-                      <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 font-black px-1.5 py-0.5 rounded border border-emerald-200" title="Delivered by">
-                        <FiCheck className="text-[8px] text-emerald-600" /> {order.deliveredBy?.name || order.receivedAtDelivery?.receivedBy || 'Admin'}
-                      </span>
-                    )}
-                  </div>
                 </td>
 
                 {/* Customer Info */}
                 <td className="py-3 px-3">
                   <p className="font-bold text-gray-900 text-xs sm:text-sm whitespace-nowrap">{order.customer?.name || 'Unknown'}</p>
                   <p className="text-[11px] text-gray-500 font-mono mt-0.5">{formatPhone(order.customer?.phone)}</p>
+                </td>
+
+                {/* Booked By Column */}
+                <td className="py-3 px-3 whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-700 font-bold px-2 py-1 rounded text-[11px] border border-slate-200" title="Booked by">
+                    <FiUser className="text-[9px] text-slate-400" />
+                    <span>{order.createdBy?.name || 'Admin'}</span>
+                  </span>
+                </td>
+
+                {/* Delivered By Column */}
+                <td className="py-3 px-3 whitespace-nowrap">
+                  {order.orderStatus === 'Delivered' ? (
+                    <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 font-bold px-2 py-1 rounded text-[11px] border border-emerald-200" title="Delivered by">
+                      <FiCheck className="text-[9px] text-emerald-600" />
+                      <span>{order.deliveredBy?.name || order.receivedAtDelivery?.receivedBy || 'Admin'}</span>
+                    </span>
+                  ) : (
+                    <span className="text-[11px] text-gray-400 font-medium italic">
+                      —
+                    </span>
+                  )}
                 </td>
 
                 {/* Suit Count & QC Badges */}

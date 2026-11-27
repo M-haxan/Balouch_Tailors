@@ -103,6 +103,8 @@
     "orderNo": "آرڈر نمبر",
     "customer": "گاہک کا نام",
     "customerPhone": "گاہک کا فون",
+    "bookedBy": "بُک کنندہ",
+    "deliveredBy": "ڈیلیور کنندہ",
     "garments": "کل سوٹس",
     "totalBill": "کل بل",
     "advance": "پیشگی رقم (ایڈوانس)",

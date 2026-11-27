@@ -49,6 +49,10 @@ export const useCreateOrder = () => {
     onSuccess: () => {
       toast.success('Order created successfully!');
       queryClient.invalidateQueries({ queryKey: ['orders'] });
+      queryClient.invalidateQueries({ queryKey: ['customers'] });
+      queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
+      queryClient.invalidateQueries({ queryKey: ['customerLedger'] });
+      queryClient.invalidateQueries({ queryKey: ['customer-dues'] });
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to create order.');
