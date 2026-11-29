@@ -11,7 +11,8 @@ import {
   FiFilter,
   FiChevronLeft,
   FiChevronRight,
-  FiRotateCcw
+  FiRotateCcw,
+  FiClock
 } from 'react-icons/fi';
 import { FaMoneyBillWave } from 'react-icons/fa';
 import Preloader from '../components/Preloader';
@@ -39,7 +40,15 @@ const AdminFinancialReports = () => {
 
   // Calculate startDate, endDate, and friendly label
   const { startDate, endDate, periodLabel } = useMemo(() => {
-    if (filterType === 'month') {
+    if (filterType === 'today') {
+      const todayStr = now.toISOString().split('T')[0];
+      const todayFormatted = now.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+      return {
+        startDate: todayStr,
+        endDate: todayStr,
+        periodLabel: `Today (${todayFormatted})`
+      };
+    } else if (filterType === 'month') {
       if (!selectedMonth) return { startDate: '', endDate: '', periodLabel: 'All Months' };
       const [y, m] = selectedMonth.split('-').map(Number);
       const lastDay = new Date(y, m, 0).getDate();
@@ -205,6 +214,19 @@ const AdminFinancialReports = () => {
           <div className="flex items-center gap-1.5 bg-gray-100 p-1 rounded-lg w-full md:w-auto overflow-x-auto">
             <button
               type="button"
+              onClick={() => setFilterType('today')}
+              className={`px-3 py-1.5 rounded-md text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+                filterType === 'today'
+                  ? 'bg-[#0F172A] text-white shadow-sm'
+                  : 'text-gray-600 hover:text-black hover:bg-gray-200'
+              }`}
+            >
+              <FiClock className="text-xs" />
+              <span>Today (آج)</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setFilterType('month')}
               className={`px-3 py-1.5 rounded-md text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                 filterType === 'month'
@@ -256,6 +278,20 @@ const AdminFinancialReports = () => {
 
         {/* Dynamic Contextual Controls per Filter Type */}
         <div className="pt-1">
+          {filterType === 'today' && (
+            <div className="flex items-center justify-between text-xs text-gray-500 font-medium">
+              <span>Showing all orders booked, cash collections & expenses for <strong>{periodLabel}</strong></span>
+              <button
+                type="button"
+                onClick={handleResetToCurrentMonth}
+                className="text-xs text-[#DFAC43] hover:text-amber-600 font-bold flex items-center gap-1 cursor-pointer"
+              >
+                <FiRotateCcw className="text-xs" />
+                <span>Switch to Month Wise</span>
+              </button>
+            </div>
+          )}
+
           {filterType === 'month' && (
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-1.5">

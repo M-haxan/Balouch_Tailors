@@ -363,8 +363,9 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
       return;
     }
     voidPayment({
+      id: voidPaymentModal._id,
       paymentId: voidPaymentModal._id,
-      data: { reason: voidReason }
+      data: { reason: voidReason.trim() }
     }, {
       onSuccess: () => {
         toast.success('Payment marked as void.');
@@ -867,15 +868,15 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-100">
-                        {payments.map(p => (
-                          <tr key={p._id} className="hover:bg-gray-50/50">
+                        {payments.map((p, pIdx) => (
+                          <tr key={p._id ? `${p._id}-${pIdx}` : pIdx} className="hover:bg-gray-50/50">
                             <td className="p-2.5 font-mono font-bold">{p.receiptNumber || '---'}</td>
                             <td className="p-2.5 text-gray-500">{new Date(p.date).toLocaleDateString()}</td>
                             <td className="p-2.5 font-bold capitalize">{p.kind}</td>
                             <td className="p-2.5 text-gray-600">{p.method}</td>
                             <td className="p-2.5 text-right font-black font-sans">Rs {p.amount?.toLocaleString()}</td>
                             <td className="p-2.5 text-center">
-                              <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${p.status === 'void' ? 'bg-red-100 text-red-700 line-through' : 'bg-emerald-100 text-emerald-800'}`}>
+                              <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${p.status === 'void' || p.status === 'voided' ? 'bg-red-100 text-red-700 line-through' : 'bg-emerald-100 text-emerald-800'}`}>
                                 {p.status}
                               </span>
                             </td>

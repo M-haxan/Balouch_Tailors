@@ -386,12 +386,12 @@ const OrderPaymentSection = ({
               {payments.length === 0 ? (
                 <p className="text-gray-400 py-4 text-center">No payments recorded for this order.</p>
               ) : (
-                payments.map(p => (
-                  <div key={p._id} className="p-2.5 rounded bg-black/50 border border-gray-800 flex justify-between items-center">
+                payments.map((p, idx) => (
+                  <div key={p._id ? `${p._id}-${idx}` : idx} className="p-2.5 rounded bg-black/50 border border-gray-800 flex justify-between items-center">
                     <div>
                       <div className="font-bold text-white flex items-center gap-2">
                         <span>{p.receiptNumber || 'Receipt'}</span>
-                        <span className={`text-[10px] px-1.5 py-0.5 rounded ${p.status === 'void' ? 'bg-red-900/50 text-red-300 line-through' : 'bg-emerald-900/50 text-emerald-300'}`}>
+                        <span className={`text-[10px] px-1.5 py-0.5 rounded ${p.status === 'void' || p.status === 'voided' ? 'bg-red-900/50 text-red-300 line-through' : 'bg-emerald-900/50 text-emerald-300'}`}>
                           {p.status}
                         </span>
                       </div>

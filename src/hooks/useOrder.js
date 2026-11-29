@@ -241,8 +241,10 @@ export const useVoidPayment = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ id, data }) => {
-      const response = await API.post(`/payments/${id}/void`, data);
+    mutationFn: async ({ id, paymentId, data, reason }) => {
+      const targetId = id || paymentId;
+      const payload = data || (reason ? { reason } : {});
+      const response = await API.post(`/payments/${targetId}/void`, payload);
       return response.data;
     },
     onSuccess: (res) => {
@@ -250,6 +252,8 @@ export const useVoidPayment = () => {
       queryClient.invalidateQueries({ queryKey: ['orders'] });
       queryClient.invalidateQueries({ queryKey: ['order'] });
       queryClient.invalidateQueries({ queryKey: ['orderPayments'] });
+      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
+      queryClient.invalidateQueries({ queryKey: ['financial-summary'] });
       queryClient.invalidateQueries({ queryKey: ['customers'] });
       queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
       queryClient.invalidateQueries({ queryKey: ['customerLedger'] });
