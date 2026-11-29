@@ -869,36 +869,56 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                       </thead>
                       <tbody className="divide-y divide-gray-100">
                         {payments.map((p, pIdx) => (
-                          <tr key={p._id ? `${p._id}-${pIdx}` : pIdx} className="hover:bg-gray-50/50">
-                            <td className="p-2.5 font-mono font-bold">{p.receiptNumber || '---'}</td>
-                            <td className="p-2.5 text-gray-500">{new Date(p.date).toLocaleDateString()}</td>
-                            <td className="p-2.5 font-bold capitalize">{p.kind}</td>
-                            <td className="p-2.5 text-gray-600">{p.method}</td>
-                            <td className="p-2.5 text-right font-black font-sans">Rs {p.amount?.toLocaleString()}</td>
-                            <td className="p-2.5 text-center">
-                              <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${p.status === 'void' || p.status === 'voided' ? 'bg-red-100 text-red-700 line-through' : 'bg-emerald-100 text-emerald-800'}`}>
-                                {p.status}
-                              </span>
-                            </td>
-                            {isAdmin && (
+                          <React.Fragment key={p._id ? `${p._id}-${pIdx}` : pIdx}>
+                            <tr className="hover:bg-gray-50/50">
+                              <td className="p-2.5 font-mono font-bold">{p.receiptNumber || '---'}</td>
+                              <td className="p-2.5 text-gray-500">{new Date(p.date).toLocaleDateString()}</td>
+                              <td className="p-2.5 font-bold capitalize">{p.kind}</td>
+                              <td className="p-2.5 text-gray-600">{p.method}</td>
+                              <td className="p-2.5 text-right font-black font-sans">Rs {p.amount?.toLocaleString()}</td>
                               <td className="p-2.5 text-center">
-                                {p.status === 'active' ? (
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      setVoidPaymentModal(p);
-                                      setVoidReason('');
-                                    }}
-                                    className="text-[10px] font-black text-red-600 hover:text-red-800 hover:underline cursor-pointer"
-                                  >
-                                    Void
-                                  </button>
-                                ) : (
-                                  <span className="text-[10px] text-gray-400 italic">Voided</span>
-                                )}
+                                <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${p.status === 'void' || p.status === 'voided' ? 'bg-red-100 text-red-700 line-through' : 'bg-emerald-100 text-emerald-800'}`}>
+                                  {p.status}
+                                </span>
                               </td>
+                              {isAdmin && (
+                                <td className="p-2.5 text-center">
+                                  {p.status === 'active' ? (
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setVoidPaymentModal(p);
+                                        setVoidReason('');
+                                      }}
+                                      className="text-[10px] font-black text-red-600 hover:text-red-800 hover:underline cursor-pointer"
+                                    >
+                                      Void
+                                    </button>
+                                  ) : (
+                                    <span className="text-[10px] text-gray-400 italic">Voided</span>
+                                  )}
+                                </td>
+                              )}
+                            </tr>
+                            {/* Void reason detail row */}
+                            {(p.status === 'void' || p.status === 'voided') && p.voidReason && (
+                              <tr className="bg-red-50/60">
+                                <td colSpan={isAdmin ? 7 : 6} className="px-3 py-2">
+                                  <div className="flex items-start gap-2 text-[11px]">
+                                    <FiAlertTriangle className="text-red-500 mt-0.5 shrink-0" />
+                                    <div className="space-y-0.5">
+                                      <span className="font-bold text-red-700">Void Reason: </span>
+                                      <span className="text-red-600">{p.voidReason}</span>
+                                      <div className="text-[10px] text-gray-500">
+                                        {p.voidedBy?.name && <span>By: <strong>{p.voidedBy.name}</strong></span>}
+                                        {p.voidedAt && <span className="ml-2">| {new Date(p.voidedAt).toLocaleString()}</span>}
+                                      </div>
+                                    </div>
+                                  </div>
+                                </td>
+                              </tr>
                             )}
-                          </tr>
+                          </React.Fragment>
                         ))}
                       </tbody>
                     </table>

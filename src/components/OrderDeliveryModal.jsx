@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { useDeliverOrder } from '../hooks/useOrder';
+import { useDeliverOrder, useOrderPayments } from '../hooks/useOrder';
 import { useCustomerDues } from '../hooks/useCustomers';
 import { newIdempotencyKey } from '../utils/idempotency';
 import { FiCheckCircle, FiX, FiAlertTriangle, FiCheck, FiInfo, FiCreditCard } from 'react-icons/fi';
@@ -10,6 +10,10 @@ const PAYMENT_METHODS = ['Cash', 'JazzCash', 'EasyPaisa', 'Bank Transfer', 'Card
 const OrderDeliveryModal = ({ order, closeModal }) => {
   const { mutate: deliverOrder, isPending } = useDeliverOrder();
   
+  // Fetch payments to check for voided ones
+  const { data: orderPayments = [] } = useOrderPayments(order?._id, { enabled: Boolean(order?._id) });
+  const voidedPayments = useMemo(() => orderPayments.filter(p => p.status === 'voided' || p.status === 'void'), [orderPayments]);
+
   const customerId = order.customer?._id || order.customer;
   const { data: duesData } = useCustomerDues(customerId, {
     enabled: Boolean(customerId)
@@ -144,6 +148,40 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
           {/* Form */}
           <form onSubmit={handleSubmit} className="p-4 sm:p-5 space-y-4 max-h-[80vh] overflow-y-auto text-xs">
             
+            {/* Voided Payment Warning */}
+            {voidedPayments.length > 0 && (
+              <div className="bg-red-50 border-2 border-red-300 rounded-lg p-3 space-y-2">
+                <div className="flex items-center gap-2">
+                  <FiAlertTriangle className="text-red-600 text-base shrink-0" />
+                  <span className="text-[11px] font-black uppercase text-red-800 tracking-wider">
+                    ⚠ Payment Void Warning — Is Order Ka {voidedPayments.length} Payment Void Hua Tha
+                  </span>
+                </div>
+                {voidedPayments.map((vp, i) => (
+                  <div key={vp._id || i} className="bg-white border border-red-200 rounded p-2 text-[11px]">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-red-700">
+                        Receipt #{vp.receiptNumber || '---'} — Rs {vp.amount?.toLocaleString()}
+                      </span>
+                      <span className="text-[10px] text-gray-500">
+                        {vp.voidedAt ? new Date(vp.voidedAt).toLocaleDateString() : ''}
+                      </span>
+                    </div>
+                    {vp.voidReason && (
+                      <p className="text-red-600 mt-1">
+                        <strong>Reason:</strong> {vp.voidReason}
+                      </p>
+                    )}
+                    {vp.voidedBy?.name && (
+                      <p className="text-[10px] text-gray-500 mt-0.5">
+                        Voided by: <strong>{vp.voidedBy.name}</strong>
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
             {/* Section 1: Current Order Bill */}
             <div className="bg-slate-50 border border-slate-200 rounded p-3 space-y-2">
               <span className="text-[11px] font-black uppercase text-slate-800 tracking-wider block">
