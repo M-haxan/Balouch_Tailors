@@ -4,6 +4,7 @@ import useAuthStore from '../Store/authStore';
 // import { useGetOrderById, useGetOrders, useUpdateOrder } from '../hooks/useOrder';
 import { useGetWorkers, useAssignSuitStage, useApproveSuit, useRejectSuit } from '../hooks/useWorkers';
 import { formatPhone } from '../utils/formatters';
+import { newIdempotencyKey } from '../utils/idempotency';
 // import { getStatusColor } from '../utils/orderStatus';
 import { toast } from 'react-toastify';
 import { useGetOrderById, useGetOrders, useUpdateOrderStatus, useOrderPayments, useVoidPayment, useCancelOrder, useRefundOrder } from '../hooks/useOrder';
@@ -216,8 +217,10 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
   const activeWorkerObj = workers.find(w => w._id === currentAssignedId) || (typeof activeSuit.assignedWorker === 'object' ? activeSuit.assignedWorker : null);
 
     // ---- Assign button state (prevents repeated / useless assign requests) ----
+  const isCancelled = order.orderStatus === 'Cancelled';
   const orderLocked = ['Delivered', 'Cancelled'].includes(order.orderStatus);
   const isStitchLocked = isStitched || isUnderInspection;          // QC / stitched suits cannot be re-assigned
+  const isSuitAssigned = Boolean(currentAssignedId);
   const assignmentChanged = draftValue !== currentAssignedId;       // nothing new selected => nothing to send
   const canAssign = !orderLocked && !isStitchLocked && !isAssigningStage && assignmentChanged;
 
@@ -309,6 +312,10 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
   };
 
   const handleApprove = (suitId) => {
+    if (!isSuitAssigned) {
+      toast.error('Please assign this suit to a Karigar or Owner/Self first.');
+      return;
+    }
     approveSuit({ orderId: order._id, suitId });
   };
 
@@ -335,21 +342,30 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
 
   const handleCancelSubmit = (e) => {
     e.preventDefault();
-    if (!cancelReason.trim()) {
-      toast.error('Please enter a cancellation reason.');
+    const cleanReason = cancelReason.trim();
+    if (cleanReason.length < 3 || cleanReason.length > 300) {
+      toast.error('Please enter a cancellation reason (3 to 300 characters).');
       return;
     }
+
+    const paidAmt = Number(order.paidAmount || 0);
+    const refundPayload =
+      paidAmt > 0
+        ? {
+            mode: cancelRefundMode === 'cash' ? 'cash' : 'credit',
+            ...(cancelRefundMode === 'cash' ? { method: cancelRefundMethod } : {})
+          }
+        : { mode: 'none' };
+
     cancelOrder({
-      orderId: order._id,
+      id: order._id,
       data: {
-        reason: cancelReason,
-        refundMode: cancelRefundMode,
-        refundAmount: Number(cancelRefundAmount) || 0,
-        refundMethod: cancelRefundMethod
+        reason: cleanReason,
+        idempotencyKey: newIdempotencyKey(),
+        refund: refundPayload
       }
     }, {
       onSuccess: () => {
-        toast.success('Order cancelled successfully.');
         setShowCancelModal(false);
         closeModal();
       }
@@ -388,14 +404,19 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="text-sm sm:text-base font-black text-white">
-                    Order Details & Specifications
+                    {isCancelled ? 'Cancelled Order Summary' : 'Order Details & Specifications'}
                   </h2>
                   <span className="bg-[#DFAC43] text-[#0F172A] font-mono text-xs font-black px-2 py-0.5 rounded shadow-2xs">
                     #BT-{order.orderNumber}
                   </span>
+                  {isCancelled && (
+                    <span className="bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase">
+                      Cancelled
+                    </span>
+                  )}
                 </div>
                 <p className="text-[10px] text-gray-400 font-medium">
-                  Job Sheet, Full Naap Measurements, Specs & Direct Actions
+                  {isCancelled ? 'Customer Details & Cancellation Reason' : 'Job Sheet, Full Naap Measurements, Specs & Direct Actions'}
                 </p>
               </div>
             </div>
@@ -410,6 +431,47 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
           {/* Modal Body */}
           <div className="overflow-y-auto p-3 sm:p-4 space-y-3 flex-1 bg-gray-100/70">
             
+            {isCancelled ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {/* Customer Details Card */}
+                <div className="bg-white p-4 rounded border border-gray-200 shadow-2xs space-y-2">
+                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1">
+                    <FiUser className="text-[#DFAC43]" /> Customer Information
+                  </span>
+                  <p className="text-sm font-bold text-gray-900">{order.customer?.name || 'Walk-in Customer'}</p>
+                  <p className="text-xs text-gray-600 font-semibold flex items-center gap-1.5 font-mono">
+                    <FiPhone className="text-gray-400 text-[10px]" /> {formatPhone(order.customer?.phone)}
+                  </p>
+                  {order.customer?.address && (
+                    <p className="text-xs text-gray-500">{order.customer.address}</p>
+                  )}
+                </div>
+
+                {/* Cancellation Details Card */}
+                <div className="bg-red-50 p-4 rounded border border-red-200 shadow-2xs space-y-2">
+                  <span className="text-[10px] font-black text-red-700 uppercase tracking-wider flex items-center gap-1.5">
+                    <FiAlertTriangle className="text-red-600" /> Order Cancelled
+                  </span>
+                  <div>
+                    <span className="text-[10px] font-bold text-red-600 uppercase block">Cancellation Reason:</span>
+                    <p className="text-xs sm:text-sm font-bold text-red-900 mt-0.5">
+                      {order.cancelReason || 'No cancellation reason recorded.'}
+                    </p>
+                  </div>
+                  <div className="pt-1 border-t border-red-200/80 flex flex-wrap justify-between gap-2 text-[11px] text-red-800">
+                    <span>
+                      Cancelled By: <strong>{order.cancelledBy?.name || 'Admin'}</strong>
+                    </span>
+                    {order.cancelledAt && (
+                      <span>
+                        Date: <strong>{new Date(order.cancelledAt).toLocaleString()}</strong>
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <>
             {/* 1. TOP 4 SUMMARY CARDS: Customer, Timeline, Financials, Staff Handling */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
               
@@ -779,9 +841,9 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                         <button
                           type="button"
                           onClick={() => handleApprove(activeSuit._id)}
-                          disabled={isApproving}
+                          disabled={isApproving || !isSuitAssigned}
                           className="bg-green-700 hover:bg-green-800 text-white font-black py-1.5 px-2.5 rounded text-xs uppercase tracking-wider transition shadow-2xs flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                          title="Directly mark suit as QC Passed & Stitched"
+                          title={!isSuitAssigned ? 'Assign a Karigar or Owner/Self first before Pass & Stitched' : 'Directly mark suit as QC Passed & Stitched'}
                         >
                           <FiScissors /> Pass & Stitched
                         </button>
@@ -926,6 +988,8 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                 )}
               </div>
             </div>
+              </>
+            )}
 
           </div>
 
@@ -936,6 +1000,8 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                 type="button"
                 onClick={() => {
                   setCancelReason('');
+                  setCancelRefundMode('credit');
+                  setCancelRefundMethod('Cash');
                   setCancelRefundAmount(String(order.paidAmount || 0));
                   setShowCancelModal(true);
                 }}
@@ -944,7 +1010,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                 Cancel Order
               </button>
             )}
-            {order.orderStatus !== 'Delivered' && onOpenDelivery && (
+            {!['Delivered', 'Cancelled'].includes(order.orderStatus) && onOpenDelivery && (
               <button
                 onClick={() => {
                   closeModal();
@@ -1068,21 +1134,18 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                     >
                       <option value="credit">Keep in Customer Credit Balance</option>
                       <option value="cash">Refund Directly Now</option>
-                      <option value="none">No Refund (Retain Advance)</option>
                     </select>
                   </div>
 
                   {cancelRefundMode === 'cash' && (
                     <div className="grid grid-cols-2 gap-2 pt-1">
                       <div>
-                        <label className="block text-gray-700 font-bold mb-1">Refund Amount</label>
+                        <label className="block text-gray-700 font-bold mb-1">Full Refund Amount</label>
                         <input
                           type="number"
-                          min="1"
-                          max={Number(order.paidAmount || 0)}
+                          readOnly
                           value={cancelRefundAmount}
-                          onChange={(e) => setCancelRefundAmount(e.target.value)}
-                          className="w-full border border-gray-300 rounded p-1.5 font-bold"
+                          className="w-full border border-gray-200 bg-gray-100 text-gray-700 rounded p-1.5 font-bold cursor-not-allowed"
                         />
                       </div>
                       <div>

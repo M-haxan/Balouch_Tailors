@@ -1748,14 +1748,29 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
                       <span className="text-xl font-black text-green-700 font-sans">Rs {calcResult.totalEarned}</span>
                     </div>
                     <div className="bg-red-50 p-4 border border-red-100 rounded-xl">
-                      <span className="text-[10px] text-gray-400 font-bold uppercase block">Advances Deductible</span>
-                      <span className="text-xl font-black text-red-700 font-sans">Rs {calcResult.totalAdvance}</span>
+                      <span className="text-[10px] text-gray-400 font-bold uppercase block">Advances Deducted</span>
+                      <span className="text-xl font-black text-red-700 font-sans">
+                        Rs {calcResult.deductedAdvance ?? calcResult.totalAdvance}
+                      </span>
+                      {(calcResult.carryForwardAdvance || 0) > 0 && (
+                        <span className="text-[10px] text-amber-800 font-bold block mt-1">
+                          Total Advance: Rs {calcResult.totalAdvance} | Carry Forward: Rs {calcResult.carryForwardAdvance}
+                        </span>
+                      )}
                     </div>
                     <div className="bg-blue-50 p-4 border border-blue-100 rounded-xl">
                       <span className="text-[10px] text-gray-400 font-bold uppercase block">Net Salary Payout</span>
                       <span className="text-xl font-black text-blue-700 font-sans">Rs {calcResult.netPaid}</span>
                     </div>
                   </div>
+
+                  {(calcResult.carryForwardAdvance || 0) > 0 && (
+                    <div className="bg-amber-50 border border-amber-300 rounded-lg p-3 text-xs text-amber-900 font-semibold">
+                      {calcResult.totalEarned <= 0
+                        ? `No suit earnings in this period to deduct advance from. Full advance of Rs ${calcResult.carryForwardAdvance.toLocaleString()} remains pending.`
+                        : `Advance exceeds earnings: Rs ${(calcResult.deductedAdvance ?? 0).toLocaleString()} will be deducted from wages and remaining Rs ${calcResult.carryForwardAdvance.toLocaleString()} will automatically carry forward as pending advance.`}
+                    </div>
+                  )}
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-gray-100">
                     <div>
@@ -1803,8 +1818,8 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
                     </div>
                     <button
                       onClick={handlePaySalary}
-                      disabled={paySalaryMutation.isPending}
-                      className="bg-green-600 hover:bg-green-700 text-white font-black py-2.5 px-6 rounded-lg text-xs uppercase tracking-wider shadow whitespace-nowrap cursor-pointer"
+                      disabled={paySalaryMutation.isPending || (calcResult.totalEarned <= 0 && calcResult.totalAdvance > 0)}
+                      className="bg-green-600 hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-black py-2.5 px-6 rounded-lg text-xs uppercase tracking-wider shadow whitespace-nowrap cursor-pointer"
                     >
                       {paySalaryMutation.isPending ? 'Processing...' : 'Mark Paid & Archive'}
                     </button>

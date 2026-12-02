@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { toast } from 'react-toastify';
 import { FiX, FiPrinter } from 'react-icons/fi';
 import { FaMoneyBillWave } from 'react-icons/fa';
 import { useGetSupplierLedger, useSettleSupplier } from '../hooks/useExpenses';
@@ -69,8 +70,8 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
     .filter(e => e.type === 'payment' || (e.type === 'purchase' && e.paymentStatus === 'Paid'))
     .reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
   const periodUnpaidDues = filteredEntries
-    .filter(e => e.type === 'purchase' && e.paymentStatus === 'Unpaid')
-    .reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
+    .filter(e => e.type === 'purchase' && (e.paymentStatus === 'Unpaid' || e.paymentStatus === 'Partial'))
+    .reduce((acc, e) => acc + Math.max(0, (Number(e.amount) || 0) - (Number(e.paidAmount) || 0)), 0);
 
   const getPeriodLabel = () => {
     if (datePreset === 'all' || (!startDate && !endDate)) return 'All Time';
@@ -102,14 +103,19 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
 
   const handleSettle = (e) => {
     e.preventDefault();
-    if (!settleAmount || Number(settleAmount) <= 0) return;
+    const numAmount = Number(settleAmount);
+    if (!numAmount || numAmount <= 0) return;
+    if (numAmount > balance) {
+      toast.error(`Payment amount cannot exceed payable balance (Rs ${balance.toLocaleString()})`);
+      return;
+    }
 
     settlePayment({
       id: supplier._id,
       data: {
-        amount: Number(settleAmount),
+        amount: numAmount,
         paymentMethod,
-        notes: settleNotes || (periodUnpaidDues > 0 && Number(settleAmount) === periodUnpaidDues ? `Cleared dues for period: ${getPeriodLabel()}` : 'Vendor bill settlement')
+        notes: settleNotes || (periodUnpaidDues > 0 && numAmount === periodUnpaidDues ? `Cleared dues for period: ${getPeriodLabel()}` : 'Vendor bill settlement')
       }
     }, {
       onSuccess: () => {

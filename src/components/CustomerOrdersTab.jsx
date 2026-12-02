@@ -137,13 +137,25 @@ const CustomerOrdersTab = ({ orders = [], customer, newOrderUrl }) => {
                     </div>
 
                     {/* Action Button */}
-                    <Link
-                      to={`/admin/print/${order._id}`}
-                      className="w-full py-2 bg-gray-100 hover:bg-[#0F172A] hover:text-[#DFAC43] text-gray-800 font-bold rounded-lg transition text-xs flex items-center justify-center gap-1.5 border border-gray-200 shadow-2xs"
-                    >
-                      <FiPrinter className="text-xs" />
-                      <span>Print / View Invoice</span>
-                    </Link>
+                    {order.orderStatus === 'Cancelled' ? (
+                      <button
+                        type="button"
+                        disabled
+                        className="w-full py-2 bg-gray-100 text-gray-400 font-bold rounded-lg text-xs flex items-center justify-center gap-1.5 border border-gray-200 cursor-not-allowed opacity-60"
+                        title="Cancelled order invoice cannot be printed"
+                      >
+                        <FiPrinter className="text-xs" />
+                        <span>Print / View Invoice</span>
+                      </button>
+                    ) : (
+                      <Link
+                        to={`/admin/print/${order._id}`}
+                        className="w-full py-2 bg-gray-100 hover:bg-[#0F172A] hover:text-[#DFAC43] text-gray-800 font-bold rounded-lg transition text-xs flex items-center justify-center gap-1.5 border border-gray-200 shadow-2xs"
+                      >
+                        <FiPrinter className="text-xs" />
+                        <span>Print / View Invoice</span>
+                      </Link>
+                    )}
 
                   </div>
                 );
@@ -210,13 +222,24 @@ const CustomerOrdersTab = ({ orders = [], customer, newOrderUrl }) => {
                             </span>
                           </td>
                           <td className="p-3.5 text-right whitespace-nowrap">
-                            <Link
-                              to={`/admin/print/${order._id}`}
-                              className="inline-flex items-center gap-1 bg-gray-100 hover:bg-[#0F172A] hover:text-[#DFAC43] text-gray-800 px-3 py-1.5 rounded text-xs font-bold transition border border-gray-200"
-                              title="Print / View Invoice"
-                            >
-                              <FiPrinter /> Print
-                            </Link>
+                            {order.orderStatus === 'Cancelled' ? (
+                              <button
+                                type="button"
+                                disabled
+                                className="inline-flex items-center gap-1 bg-gray-100 text-gray-400 px-3 py-1.5 rounded text-xs font-bold border border-gray-200 cursor-not-allowed opacity-60"
+                                title="Cancelled order invoice cannot be printed"
+                              >
+                                <FiPrinter /> Print
+                              </button>
+                            ) : (
+                              <Link
+                                to={`/admin/print/${order._id}`}
+                                className="inline-flex items-center gap-1 bg-gray-100 hover:bg-[#0F172A] hover:text-[#DFAC43] text-gray-800 px-3 py-1.5 rounded text-xs font-bold transition border border-gray-200"
+                                title="Print / View Invoice"
+                              >
+                                <FiPrinter /> Print
+                              </Link>
+                            )}
                           </td>
                         </tr>
                       );

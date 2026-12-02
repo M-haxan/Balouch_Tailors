@@ -188,8 +188,9 @@ export const useCancelOrder = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ id, data }) => {
-      const response = await API.put(`/orders/${id}/cancel`, data);
+    mutationFn: async ({ id, orderId, data }) => {
+      const targetId = id || orderId;
+      const response = await API.put(`/orders/${targetId}/cancel`, data);
       return response.data;
     },
     onSuccess: (res) => {
@@ -200,6 +201,8 @@ export const useCancelOrder = () => {
       queryClient.invalidateQueries({ queryKey: ['orders'] });
       queryClient.invalidateQueries({ queryKey: ['order'] });
       queryClient.invalidateQueries({ queryKey: ['orderPayments'] });
+      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
+      queryClient.invalidateQueries({ queryKey: ['financial-summary'] });
       queryClient.invalidateQueries({ queryKey: ['customers'] });
       queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
       queryClient.invalidateQueries({ queryKey: ['customerLedger'] });

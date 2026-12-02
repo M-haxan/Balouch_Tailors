@@ -147,7 +147,10 @@ export const useDeleteExpense = () => {
     onSuccess: () => {
       toast.success('Expense record deleted');
       queryClient.invalidateQueries({ queryKey: ['expenses'] });
+      queryClient.invalidateQueries({ queryKey: ['suppliers'] });
+      queryClient.invalidateQueries({ queryKey: ['supplierLedger'] });
       queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
+      queryClient.invalidateQueries({ queryKey: ['financial-summary'] });
     },
     onError: (err) => {
       toast.error(err.response?.data?.message || 'Failed to delete expense');

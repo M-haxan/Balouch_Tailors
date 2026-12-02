@@ -119,8 +119,10 @@ const OrderDesktopTable = ({
                 <td className="py-3 px-3 text-center whitespace-nowrap">
                   <select
                     value={order.orderStatus}
+                    disabled={['Delivered', 'Cancelled'].includes(order.orderStatus)}
                     onChange={(e) => handleStatusChange(order, e.target.value)}
-                    className={`text-[11px] sm:text-xs font-bold px-2 py-1 sm:py-1.5 rounded-lg border outline-none cursor-pointer text-center ${getStatusColor(order.orderStatus)}`}
+                    title={['Delivered', 'Cancelled'].includes(order.orderStatus) ? `${order.orderStatus} orders are locked` : ''}
+                    className={`text-[11px] sm:text-xs font-bold px-2 py-1 sm:py-1.5 rounded-lg border outline-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-75 text-center ${getStatusColor(order.orderStatus)}`}
                   >
                     {statusOptions.map(opt => <option key={opt} value={opt} className="bg-white text-black">{opt}</option>)}
                   </select>
@@ -132,9 +134,15 @@ const OrderDesktopTable = ({
                     {/* Quick Deliver Button */}
                     {order.orderStatus !== 'Delivered' && (
                       <button
-                        onClick={() => setDeliveryModalOrder(order)}
-                        className="bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] text-[11px] sm:text-xs font-black px-2 py-1 sm:py-1.5 rounded-lg transition shadow-2xs flex items-center gap-1 cursor-pointer shrink-0"
-                        title="Deliver Suit & Receive Payment"
+                        type="button"
+                        disabled={order.orderStatus === 'Cancelled'}
+                        onClick={() => order.orderStatus !== 'Cancelled' && setDeliveryModalOrder(order)}
+                        className={`text-[11px] sm:text-xs font-black px-2 py-1 sm:py-1.5 rounded-lg transition shadow-2xs flex items-center gap-1 shrink-0 ${
+                          order.orderStatus === 'Cancelled'
+                            ? 'bg-gray-100 text-gray-400 cursor-not-allowed opacity-60'
+                            : 'bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] cursor-pointer'
+                        }`}
+                        title={order.orderStatus === 'Cancelled' ? 'Cancelled order cannot be delivered' : 'Deliver Suit & Receive Payment'}
                       >
                         <FiCheckCircle className="text-xs" /> <span>Deliver</span>
                       </button>
@@ -152,9 +160,15 @@ const OrderDesktopTable = ({
                       <FiEye className="text-xs sm:text-sm" />
                     </button>
                     <button 
-                      onClick={() => navigate(`/admin/print/${order._id}`)}
-                      className="bg-[#0F172A] hover:bg-gray-800 text-[#DFAC43] p-1 sm:p-1.5 rounded-lg transition shadow-2xs cursor-pointer"
-                      title="Print Invoice"
+                      type="button"
+                      disabled={order.orderStatus === 'Cancelled'}
+                      onClick={() => order.orderStatus !== 'Cancelled' && navigate(`/admin/print/${order._id}`)}
+                      className={`p-1 sm:p-1.5 rounded-lg transition shadow-2xs ${
+                        order.orderStatus === 'Cancelled'
+                          ? 'bg-gray-100 text-gray-400 cursor-not-allowed opacity-60'
+                          : 'bg-[#0F172A] hover:bg-gray-800 text-[#DFAC43] cursor-pointer'
+                      }`}
+                      title={order.orderStatus === 'Cancelled' ? 'Cancelled order invoice cannot be printed' : 'Print Invoice'}
                     >
                       <FiPrinter className="text-xs sm:text-sm" />
                     </button>

@@ -205,11 +205,19 @@ const CustomerKhataLedgerTab = ({
                         <p className="text-xs font-semibold text-gray-900 leading-snug">
                           {entry.description}
                         </p>
-                        <span className={`font-black text-xs font-sans whitespace-nowrap ${
-                          (entry.debit > 0 || entry.type === 'debit') ? 'text-red-600' : 'text-green-600'
-                        }`}>
-                          {(entry.debit > 0 || entry.type === 'debit') ? `+ Rs ${(entry.debit || entry.amount).toLocaleString()}` : `- Rs ${(entry.credit || entry.amount).toLocaleString()}`}
-                        </span>
+                        {(entry.debit > 0 || entry.type === 'debit') ? (
+                          <span className="font-black text-xs font-sans whitespace-nowrap text-red-600">
+                            + Rs {(entry.debit || entry.amount).toLocaleString()}
+                          </span>
+                        ) : (entry.credit > 0 || entry.type === 'credit' || entry.type === 'payment') ? (
+                          <span className="font-black text-xs font-sans whitespace-nowrap text-green-600">
+                            - Rs {(entry.credit || entry.amount).toLocaleString()}
+                          </span>
+                        ) : entry.amount > 0 ? (
+                          <span className="font-bold text-[11px] font-sans whitespace-nowrap bg-slate-100 text-slate-700 border border-slate-200 px-1.5 py-0.5 rounded">
+                            Info: Rs {entry.amount.toLocaleString()}
+                          </span>
+                        ) : null}
                       </div>
 
                       <div className="flex justify-between items-center text-[11px] pt-1 border-t border-gray-100">
@@ -251,6 +259,11 @@ const CustomerKhataLedgerTab = ({
                               {entry.receiptNumber && (
                                 <span className="ml-2 bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded text-[10px] font-mono whitespace-nowrap">
                                   {entry.receiptNumber}
+                                </span>
+                              )}
+                              {!entry.debit && !entry.credit && entry.type !== 'debit' && entry.type !== 'credit' && entry.type !== 'payment' && entry.amount > 0 && (
+                                <span className="ml-2 bg-slate-100 text-slate-700 border border-slate-200 px-1.5 py-0.5 rounded text-[10px] font-bold whitespace-nowrap">
+                                  Info: Rs {entry.amount.toLocaleString()}
                                 </span>
                               )}
                             </td>

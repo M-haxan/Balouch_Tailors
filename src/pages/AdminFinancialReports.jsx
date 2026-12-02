@@ -138,6 +138,7 @@ const AdminFinancialReports = () => {
     totalKharcha = 0,
     totalShopExpenses = 0,
     ordersCount = 0,
+    activePipeline = {},
     workerExpenses = {},
     supplierExpenses = {},
     netShopBusinessProfit = 0
@@ -424,7 +425,7 @@ const AdminFinancialReports = () => {
             <div>
               <p className="text-2xl sm:text-3xl font-black text-[#0F172A] font-sans">Rs {totalRevenue.toLocaleString()}</p>
               <p className="text-[11px] font-bold text-gray-500 mt-2 pt-2 border-t border-gray-100">
-                Sum of customer bills ({ordersCount} orders booked in this period)
+                Sum of delivered order bills ({ordersCount} orders delivered in this period)
               </p>
             </div>
           </div>
@@ -494,7 +495,7 @@ const AdminFinancialReports = () => {
               <span className="text-[10px] bg-amber-50 text-amber-900 px-1.5 py-0.5 rounded-md font-black border border-amber-200">Customer Credits</span>
             </div>
             <p className="text-xl font-black text-[#DFAC43] font-sans">Rs {totalBalanceReceivable.toLocaleString()}</p>
-            <p className="text-[10px] text-gray-400 font-medium">Remaining balance on orders booked in this period</p>
+            <p className="text-[10px] text-gray-400 font-medium">Live customer khata dues (delivered orders + legacy opening dues)</p>
           </div>
 
           {/* 6. Karigar Wages Payable */}
@@ -519,6 +520,38 @@ const AdminFinancialReports = () => {
             <p className="text-[10px] text-gray-500 font-medium">Bukram, Kaj, Button & Thread supplier dues</p>
           </div>
 
+        </div>
+      </section>
+
+      {/* 4b. ACTIVE ORDERS PIPELINE (UNDELIVERED - INFORMATIONAL) */}
+      <section className="bg-slate-50 border border-slate-200 rounded p-4 sm:p-5 space-y-3">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 border-b border-slate-200 pb-2.5">
+          <h2 className="text-xs sm:text-sm font-black uppercase text-slate-800 tracking-wider flex items-center gap-2">
+            <span className="w-1.5 h-3.5 bg-[#0F172A] rounded-sm"></span>
+            Active Orders Pipeline (Undelivered)
+          </h2>
+          <span className="text-[11px] text-slate-500 font-semibold">
+            Excluded from Sales & Customer Receivables until delivered
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="bg-white p-3 rounded border border-slate-200">
+            <span className="text-[10px] font-black text-gray-400 uppercase block">Active Orders</span>
+            <p className="text-lg font-black text-gray-900 mt-0.5">{activePipeline.ordersCount || 0}</p>
+          </div>
+          <div className="bg-white p-3 rounded border border-slate-200">
+            <span className="text-[10px] font-black text-gray-400 uppercase block">Total Bill Value</span>
+            <p className="text-lg font-black text-gray-900 font-sans mt-0.5">Rs {(activePipeline.totalValue || 0).toLocaleString()}</p>
+          </div>
+          <div className="bg-white p-3 rounded border border-slate-200">
+            <span className="text-[10px] font-black text-gray-400 uppercase block">Advance Received</span>
+            <p className="text-lg font-black text-emerald-700 font-sans mt-0.5">Rs {(activePipeline.advancePaid || 0).toLocaleString()}</p>
+          </div>
+          <div className="bg-white p-3 rounded border border-slate-200">
+            <span className="text-[10px] font-black text-gray-400 uppercase block">Pending at Delivery</span>
+            <p className="text-lg font-black text-amber-700 font-sans mt-0.5">Rs {(activePipeline.remainingBalance || 0).toLocaleString()}</p>
+          </div>
         </div>
       </section>
 

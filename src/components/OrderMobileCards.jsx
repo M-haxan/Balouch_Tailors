@@ -52,8 +52,10 @@ const OrderMobileCards = ({
               <div className="shrink-0 text-right">
                 <select
                   value={order.orderStatus}
+                  disabled={['Delivered', 'Cancelled'].includes(order.orderStatus)}
                   onChange={(e) => handleStatusChange(order, e.target.value)}
-                  className={`text-[11px] font-black px-2 py-1 rounded-md border outline-none cursor-pointer text-center ${getStatusColor(order.orderStatus)}`}
+                  title={['Delivered', 'Cancelled'].includes(order.orderStatus) ? `${order.orderStatus} orders are locked` : ''}
+                  className={`text-[11px] font-black px-2 py-1 rounded-md border outline-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-75 text-center ${getStatusColor(order.orderStatus)}`}
                 >
                   {statusOptions.map(opt => <option key={opt} value={opt} className="bg-white text-black">{opt}</option>)}
                 </select>
@@ -123,8 +125,15 @@ const OrderMobileCards = ({
             <div className="flex items-center gap-1.5 pt-2 border-t border-gray-100">
               {order.orderStatus !== 'Delivered' && (
                 <button
-                  onClick={() => setDeliveryModalOrder(order)}
-                  className="flex-1 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-black rounded-lg text-xs transition shadow-2xs flex items-center justify-center gap-1 cursor-pointer"
+                  type="button"
+                  disabled={order.orderStatus === 'Cancelled'}
+                  onClick={() => order.orderStatus !== 'Cancelled' && setDeliveryModalOrder(order)}
+                  className={`flex-1 py-2 font-black rounded-lg text-xs transition shadow-2xs flex items-center justify-center gap-1 ${
+                    order.orderStatus === 'Cancelled'
+                      ? 'bg-gray-100 text-gray-400 cursor-not-allowed opacity-60'
+                      : 'bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] cursor-pointer'
+                  }`}
+                  title={order.orderStatus === 'Cancelled' ? 'Cancelled order cannot be delivered' : 'Deliver Suit & Receive Payment'}
                 >
                   <FiCheckCircle className="shrink-0" /> <span>Deliver</span>
                 </button>
@@ -142,9 +151,15 @@ const OrderMobileCards = ({
               </button>
 
               <button
-                onClick={() => navigate(`/admin/print/${order._id}`)}
-                className="p-2 bg-gray-100 hover:bg-[#0F172A] text-gray-700 hover:text-[#DFAC43] rounded-lg transition border border-gray-200 cursor-pointer shrink-0"
-                title="Print Invoice"
+                type="button"
+                disabled={order.orderStatus === 'Cancelled'}
+                onClick={() => order.orderStatus !== 'Cancelled' && navigate(`/admin/print/${order._id}`)}
+                className={`p-2 rounded-lg transition border shrink-0 ${
+                  order.orderStatus === 'Cancelled'
+                    ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-60'
+                    : 'bg-gray-100 hover:bg-[#0F172A] text-gray-700 hover:text-[#DFAC43] border-gray-200 cursor-pointer'
+                }`}
+                title={order.orderStatus === 'Cancelled' ? 'Cancelled order invoice cannot be printed' : 'Print Invoice'}
               >
                 <FiPrinter className="text-xs" />
               </button>
