@@ -17,32 +17,33 @@ import {
 import { FaMoneyBillWave } from 'react-icons/fa';
 import Preloader from '../components/Preloader';
 
+const toKarachiDateStr = (d = new Date()) => {
+  const k = new Date(d.getTime() + 5 * 60 * 60 * 1000);
+  return `${k.getUTCFullYear()}-${String(k.getUTCMonth() + 1).padStart(2, '0')}-${String(k.getUTCDate()).padStart(2, '0')}`;
+};
+
 const AdminFinancialReports = () => {
   const navigate = useNavigate();
 
-  // Current date baselines
+  // Current date baselines (Asia/Karachi UTC+5)
   const now = new Date();
-  const currentYear = now.getFullYear();
-  const currentMonthStr = `${currentYear}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const todayKarachiStr = toKarachiDateStr(now);
+  const [currentYear, currentMonth] = todayKarachiStr.split('-').map(Number);
+  const currentMonthStr = `${currentYear}-${String(currentMonth).padStart(2, '0')}`;
 
   // Filter state (Default: month wise)
   const [filterType, setFilterType] = useState('month'); // 'month' | 'year' | 'custom' | 'all'
   const [selectedMonth, setSelectedMonth] = useState(currentMonthStr);
   const [selectedYear, setSelectedYear] = useState(String(currentYear));
-  const [customStartDate, setCustomStartDate] = useState(() => {
-    const y = now.getFullYear();
-    const m = String(now.getMonth() + 1).padStart(2, '0');
-    return `${y}-${m}-01`;
-  });
-  const [customEndDate, setCustomEndDate] = useState(() => {
-    return now.toISOString().split('T')[0];
-  });
+  const [customStartDate, setCustomStartDate] = useState(() => `${currentMonthStr}-01`);
+  const [customEndDate, setCustomEndDate] = useState(() => toKarachiDateStr(new Date()));
 
   // Calculate startDate, endDate, and friendly label
   const { startDate, endDate, periodLabel } = useMemo(() => {
     if (filterType === 'today') {
-      const todayStr = now.toISOString().split('T')[0];
-      const todayFormatted = now.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+      const todayStr = toKarachiDateStr(new Date());
+      const [ty, tm, td] = todayStr.split('-').map(Number);
+      const todayFormatted = new Date(ty, tm - 1, td).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
       return {
         startDate: todayStr,
         endDate: todayStr,

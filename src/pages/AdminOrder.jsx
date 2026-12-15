@@ -54,7 +54,10 @@ const CreateOrder = () => {
     }
   }, [searchParams]);
 
-  const [bookingDate, setBookingDate] = useState(() => new Date().toISOString().split('T')[0]);
+  const [bookingDate, setBookingDate] = useState(() => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  });
   const [deliveryDate, setDeliveryDate] = useState('');
   const [advancePaid, setAdvancePaid] = useState('');
   const [advancePaymentMethod, setAdvancePaymentMethod] = useState('Cash');

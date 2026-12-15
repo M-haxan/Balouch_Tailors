@@ -50,6 +50,7 @@ const AdminPayments = () => {
 
   const {
     todayCashCollected = 0,
+    todayRefunds = 0,
     totalOutstandingBalance = 0,
     partialPaidCount = 0,
     partialPaidBalance = 0,
@@ -158,7 +159,9 @@ const AdminPayments = () => {
             <span className="p-1.5 bg-green-50 text-green-700 rounded-lg text-xs shrink-0"><FaMoneyBillWave /></span>
           </div>
           <p className="text-lg sm:text-xl font-black text-[#0F172A] font-sans">Rs {todayCashCollected.toLocaleString()}</p>
-          <span className="text-[10px] text-green-700 font-bold block truncate">Cash Collected Today</span>
+          <span className="text-[10px] text-green-700 font-bold block truncate">
+            {todayRefunds > 0 ? `Net after Rs ${todayRefunds.toLocaleString()} refund` : 'Cash Collected Today'}
+          </span>
         </div>
 
         {/* Card 2: Partially Paid Orders */}
