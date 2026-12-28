@@ -4,6 +4,8 @@ import { FiX, FiPrinter } from 'react-icons/fi';
 import { FaMoneyBillWave } from 'react-icons/fa';
 import { useGetSupplierLedger, useSettleSupplier } from '../hooks/useExpenses';
 import { formatPhone } from '../utils/formatters';
+import { newIdempotencyKey } from '../utils/idempotency';
+import { paidByEntry, withRunningBalance } from '../utils/supplierLedger';
 import Pagination from './Pagination';
 import VendorStatementPrintModal from './VendorStatementPrintModal';
 
@@ -17,6 +19,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
   const [paymentMethod, setPaymentMethod] = useState('Cash');
   const [settleNotes, setSettleNotes] = useState('');
   const [isSettlingMode, setIsSettlingMode] = useState(false);
+  const [settleKey, setSettleKey] = useState(newIdempotencyKey);
   const [isPrintOpen, setIsPrintOpen] = useState(false);
 
   // Date Range Filter State
@@ -30,28 +33,8 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
   const currentSupplier = ledgerData.supplier || supplier;
   const balance = Number(currentSupplier.balancePayable) || 0;
 
-  // Calculate Running Balance Chronologically (earliest to latest)
-  const sortedAsc = [...entries].sort((a, b) => new Date(a.date || a.createdAt) - new Date(b.date || b.createdAt));
-  let running = 0;
-  const processedAsc = sortedAsc.map(entry => {
-    const isPurchase = entry.type === 'purchase';
-    const isPaid = entry.paymentStatus === 'Paid';
-    const amount = Number(entry.amount) || 0;
-    
-    if (isPurchase) {
-      if (!isPaid) {
-        running += amount;
-      }
-    } else {
-      running = Math.max(0, running - amount);
-    }
-    
-    return {
-      ...entry,
-      runningBalance: running
-    };
-  });
-  const processedEntries = [...processedAsc].reverse();
+  // Running payable after each entry (newest first)
+  const processedEntries = withRunningBalance(entries);
 
   // Apply Date Range Filter
   const filteredEntries = processedEntries.filter(entry => {
@@ -66,9 +49,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
   const periodPurchases = filteredEntries
     .filter(e => e.type === 'purchase')
     .reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
-  const periodPaid = filteredEntries
-    .filter(e => e.type === 'payment' || (e.type === 'purchase' && e.paymentStatus === 'Paid'))
-    .reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
+  const periodPaid = filteredEntries.reduce((acc, e) => acc + paidByEntry(e), 0);
   const periodUnpaidDues = filteredEntries
     .filter(e => e.type === 'purchase' && (e.paymentStatus === 'Unpaid' || e.paymentStatus === 'Partial'))
     .reduce((acc, e) => acc + Math.max(0, (Number(e.amount) || 0) - (Number(e.paidAmount) || 0)), 0);
@@ -114,6 +95,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
       id: supplier._id,
       data: {
         amount: numAmount,
+        idempotencyKey: `${settleKey}-${numAmount}`,
         paymentMethod,
         notes: settleNotes || (periodUnpaidDues > 0 && numAmount === periodUnpaidDues ? `Cleared dues for period: ${getPeriodLabel()}` : 'Vendor bill settlement')
       }
@@ -121,6 +103,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
       onSuccess: () => {
         setIsSettlingMode(false);
         setSettleAmount('');
+        setSettleKey(newIdempotencyKey());
       }
     });
   };
@@ -370,7 +353,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
           ) : (
             <>
               {/* Desktop Table View */}
-              <div className="hidden sm:block overflow-x-auto border border-gray-200 rounded-lg">
+              <div className="hidden sm:block overflow-x-auto border border-gray-200 rounded">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-gray-100 text-gray-700 uppercase text-[10px] font-black border-b">
@@ -384,7 +367,6 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
                   <tbody className="divide-y divide-gray-100">
                     {filteredEntries.slice((ledgerPage - 1) * LEDGER_PAGE_SIZE, ledgerPage * LEDGER_PAGE_SIZE).map((entry) => {
                       const isPurchase = entry.type === 'purchase';
-                      const isPaid = entry.paymentStatus === 'Paid';
                       return (
                         <tr key={entry._id} className="hover:bg-gray-50/80 font-medium">
                           <td className="p-2.5 text-gray-600 font-mono text-[11px] whitespace-nowrap">
@@ -407,7 +389,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
                             {isPurchase ? `Rs ${entry.amount.toLocaleString()}` : '-'}
                           </td>
                           <td className="p-2.5 text-right font-bold text-green-700 font-sans whitespace-nowrap">
-                            {!isPurchase ? `Rs ${entry.amount.toLocaleString()}` : (isPaid ? `Rs ${entry.amount.toLocaleString()}` : '-')}
+                            {paidByEntry(entry) > 0 ? `Rs ${paidByEntry(entry).toLocaleString()}` : '-'}
                           </td>
                           <td className="p-2.5 text-right font-black font-sans text-xs whitespace-nowrap">
                             <span className={`px-2 py-0.5 rounded ${
@@ -429,7 +411,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
                   const isPurchase = entry.type === 'purchase';
                   const isPaid = entry.paymentStatus === 'Paid';
                   return (
-                    <div key={entry._id} className="bg-white rounded-lg border border-gray-200 p-3 space-y-2 shadow-2xs">
+                    <div key={entry._id} className="bg-white rounded border border-gray-200 p-3 space-y-2 shadow-2xs">
                       <div className="flex items-center justify-between gap-2 border-b border-gray-100 pb-1.5">
                         <div className="flex items-center gap-1.5 min-w-0">
                           <span className={`px-1.5 py-0.5 rounded text-[9px] font-black uppercase shrink-0 ${

@@ -18,11 +18,11 @@ const LanguageToggle = ({ className = '', isCompact = false }) => {
   };
 
   return (
-    <div className={`inline-flex items-center gap-1 bg-gray-100 p-1 rounded-full border border-gray-200 shadow-2xs ${className}`} dir="ltr">
+    <div className={`inline-flex items-center gap-1 bg-gray-100 p-1 rounded border border-gray-200 shadow-2xs ${className}`} dir="ltr">
       <button
         type="button"
         onClick={() => handleSelect('en')}
-        className={`px-2.5 py-1 rounded-full text-xs font-black transition-all flex items-center gap-1 cursor-pointer ${
+        className={`px-2.5 py-1 rounded text-xs font-black transition-all flex items-center gap-1 cursor-pointer ${
           currentLang === 'en'
             ? 'bg-[#0F172A] text-[#DFAC43] shadow-xs scale-102'
             : 'text-gray-600 hover:text-black hover:bg-gray-200/60'
@@ -36,7 +36,7 @@ const LanguageToggle = ({ className = '', isCompact = false }) => {
       <button
         type="button"
         onClick={() => handleSelect('ur')}
-        className={`px-2.5 py-1 rounded-full text-xs font-black transition-all flex items-center gap-1 cursor-pointer ${
+        className={`px-2.5 py-1 rounded text-xs font-black transition-all flex items-center gap-1 cursor-pointer ${
           currentLang === 'ur'
             ? 'bg-[#0F172A] text-[#DFAC43] shadow-xs scale-102'
             : 'text-gray-600 hover:text-black hover:bg-gray-200/60'

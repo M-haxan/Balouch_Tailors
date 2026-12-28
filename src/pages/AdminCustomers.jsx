@@ -69,7 +69,7 @@ const AdminCustomers = () => {
             {searchTerm && (
               <button 
                 onClick={() => { setSearchTerm(''); setCurrentPage(1); }}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-black p-0.5 rounded-full cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-black p-0.5 rounded cursor-pointer"
                 title={t('common.clear')}
               >
                 <FiX className="text-xs" />
@@ -89,7 +89,7 @@ const AdminCustomers = () => {
       {isLoading ? (
         <div className="text-center py-20 text-gray-500 font-medium">{t('common.loading')}</div>
       ) : filteredCustomers.length === 0 ? (
-        <div className="text-center py-20 bg-gray-50 border-2 border-dashed border-gray-200 rounded-xl">
+        <div className="text-center py-20 bg-gray-50 border-2 border-dashed border-gray-200 rounded">
           <p className="text-gray-500 mb-2 font-bold text-sm">{t('customers.noCustomersFound')}</p>
         </div>
       ) : (

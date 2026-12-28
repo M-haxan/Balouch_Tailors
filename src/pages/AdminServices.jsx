@@ -1,3 +1,4 @@
+import { tr } from '../i18n/translate';
 import React, { useState } from 'react';
 import { 
   useGetOffers, 
@@ -110,7 +111,7 @@ const AdminServices = () => {
                   alt={offer.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute top-2 right-2 bg-black/75 backdrop-blur-sm text-[#DFAC43] text-[10px] font-black px-2.5 py-0.5 rounded-md shadow-xs">
+                <div className="absolute top-2 right-2 bg-black/75 backdrop-blur-sm text-[#DFAC43] text-[10px] font-black px-2.5 py-0.5 rounded shadow-xs">
                   Order #{offer.order || 0}
                 </div>
               </div>
@@ -244,11 +245,11 @@ const OfferFormModal = ({ offer, closeModal }) => {
     e.preventDefault();
 
     if (!title.trim() || !desc.trim()) {
-      return alert('Title and Description are required!');
+      return alert(tr('Title and Description are required!'));
     }
 
     if (!isEditing && !imageFile && !imagePreview) {
-      return alert('Please select a service image!');
+      return alert(tr('Please select a service image!'));
     }
 
     const filteredDetails = detailInputs.map(d => d.trim()).filter(Boolean);
@@ -280,7 +281,7 @@ const OfferFormModal = ({ offer, closeModal }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div className="bg-white rounded shadow-2xl w-full max-w-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
         {/* HEADER */}
         <div className="bg-[#0F172A] text-white px-5 sm:px-6 py-4 flex justify-between items-center shrink-0">
           <div className="flex items-center gap-2">
@@ -311,7 +312,7 @@ const OfferFormModal = ({ offer, closeModal }) => {
                 placeholder="e.g. Bespoke Shalwar Kameez"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:border-[#DFAC43] outline-none font-medium"
+                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:border-[#DFAC43] outline-none font-medium"
               />
             </div>
             <div>
@@ -323,7 +324,7 @@ const OfferFormModal = ({ offer, closeModal }) => {
                 placeholder="1, 2, 3..."
                 value={order}
                 onChange={(e) => setOrder(e.target.value)}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:border-[#DFAC43] outline-none font-medium"
+                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:border-[#DFAC43] outline-none font-medium"
               />
             </div>
           </div>
@@ -339,7 +340,7 @@ const OfferFormModal = ({ offer, closeModal }) => {
               placeholder="Provide a compelling overview for this service..."
               value={desc}
               onChange={(e) => setDesc(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:border-[#DFAC43] outline-none font-medium resize-y"
+              className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:border-[#DFAC43] outline-none font-medium resize-y"
             ></textarea>
           </div>
 
@@ -367,7 +368,7 @@ const OfferFormModal = ({ offer, closeModal }) => {
                     placeholder={`e.g. Premium fabrics including Egyptian cotton...`}
                     value={detail}
                     onChange={(e) => handleDetailChange(index, e.target.value)}
-                    className="flex-1 border border-gray-300 rounded-lg px-3 py-1.5 text-xs sm:text-sm focus:border-[#DFAC43] outline-none font-medium"
+                    className="flex-1 border border-gray-300 rounded px-3 py-1.5 text-xs sm:text-sm focus:border-[#DFAC43] outline-none font-medium"
                   />
                   <button
                     type="button"
@@ -393,7 +394,7 @@ const OfferFormModal = ({ offer, closeModal }) => {
                   type="file"
                   accept="image/*"
                   onChange={handleImageChange}
-                  className="w-full border border-gray-300 rounded-lg p-2 text-xs sm:text-sm bg-gray-50 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#0F172A] file:text-white hover:file:bg-[#DFAC43] hover:file:text-black cursor-pointer"
+                  className="w-full border border-gray-300 rounded p-2 text-xs sm:text-sm bg-gray-50 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-[#0F172A] file:text-white hover:file:bg-[#DFAC43] hover:file:text-black cursor-pointer"
                 />
                 <p className="text-[11px] text-gray-500 mt-1 font-medium">
                   Recommended: <strong className="text-gray-800">4:3 Aspect Ratio</strong> (e.g. <span className="text-[#DFAC43] font-bold">800 × 600 px</span> or <span className="text-[#DFAC43] font-bold">600 × 480 px</span>) for perfect card framing.
@@ -401,7 +402,7 @@ const OfferFormModal = ({ offer, closeModal }) => {
               </div>
 
               {imagePreview && (
-                <div className="w-24 h-20 rounded-lg border border-gray-200 overflow-hidden shrink-0 bg-gray-100 relative">
+                <div className="w-24 h-20 rounded border border-gray-200 overflow-hidden shrink-0 bg-gray-100 relative">
                   <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
                 </div>
               )}
@@ -414,14 +415,14 @@ const OfferFormModal = ({ offer, closeModal }) => {
               type="button"
               onClick={closeModal}
               disabled={isPending}
-              className="px-4 py-2 text-xs sm:text-sm font-bold text-gray-600 hover:bg-gray-100 rounded-lg transition cursor-pointer"
+              className="px-4 py-2 text-xs sm:text-sm font-bold text-gray-600 hover:bg-gray-100 rounded transition cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isPending}
-              className="px-6 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] text-xs sm:text-sm font-black rounded-lg transition shadow flex items-center gap-2 cursor-pointer"
+              className="px-6 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] text-xs sm:text-sm font-black rounded transition shadow flex items-center gap-2 cursor-pointer"
             >
               {isPending ? 'Saving...' : isEditing ? 'Save Changes' : 'Create Service'}
             </button>
@@ -438,10 +439,10 @@ const OfferFormModal = ({ offer, closeModal }) => {
 const OfferPreviewModal = ({ offer, closeModal }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm overflow-y-auto">
-      <div className="relative bg-white rounded-xl shadow-2xl max-w-3xl w-full flex flex-col md:flex-row overflow-hidden max-h-[90vh] my-auto">
+      <div className="relative bg-white rounded shadow-2xl max-w-3xl w-full flex flex-col md:flex-row overflow-hidden max-h-[90vh] my-auto">
         <button 
           onClick={closeModal}
-          className="absolute top-3 right-3 z-20 bg-white/90 hover:bg-white rounded-full p-2 text-gray-800 transition shadow cursor-pointer"
+          className="absolute top-3 right-3 z-20 bg-white/90 hover:bg-white rounded p-2 text-gray-800 transition shadow cursor-pointer"
         >
           <FiX className="text-base" />
         </button>
@@ -474,7 +475,7 @@ const OfferPreviewModal = ({ offer, closeModal }) => {
           <div className="mt-auto pt-4 border-t border-gray-100">
             <button 
               onClick={closeModal}
-              className="w-full bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-black py-2.5 rounded-lg text-xs uppercase tracking-wider transition cursor-pointer"
+              className="w-full bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-black py-2.5 rounded text-xs uppercase tracking-wider transition cursor-pointer"
             >
               Close Preview
             </button>

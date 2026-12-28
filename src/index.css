@@ -4,6 +4,11 @@
   --color-primary: #1a202c;
 }
 
+/* Toast messages use the same square corners as the rest of the app */
+html:root {
+  --toastify-toast-bd-radius: 4px;
+}
+
 @layer base {
   html {
     font-size: 14px;
@@ -40,12 +45,12 @@
 
   ::-webkit-scrollbar-track {
     background: #f1f5f9;
-    border-radius: 9999px;
+    border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb {
     background: #cbd5e1;
-    border-radius: 9999px;
+    border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
@@ -56,6 +61,17 @@
     scrollbar-width: thin;
     scrollbar-color: #cbd5e1 #f1f5f9;
   }
+}
+
+/* Urdu: same left-to-right layout, but each sentence is read right-to-left */
+html[lang="ur"] {
+  text-align: left;
+}
+html[lang="ur"] body *:not([dir]) {
+  unicode-bidi: plaintext;
+}
+html[lang="ur"] body * {
+  letter-spacing: normal !important; /* spacing breaks the joined Urdu letters */
 }
 
 /* Utility class for explicitly hiding scrollbars */

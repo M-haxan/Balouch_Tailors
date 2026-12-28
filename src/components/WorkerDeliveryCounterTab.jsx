@@ -1,6 +1,7 @@
 import React from 'react';
 import Pagination from './Pagination';
 import { formatPhone } from '../utils/formatters';
+import PartlyDeliveredBadge from './PartlyDeliveredBadge';
 import { FiTruck, FiPlus, FiSearch, FiX, FiCheckCircle, FiPhone, FiPrinter } from 'react-icons/fi';
 
 const WorkerDeliveryCounterTab = ({
@@ -32,7 +33,7 @@ const WorkerDeliveryCounterTab = ({
               onClick={() => navigate('/worker/orders/create')}
               className="bg-[#DFAC43] hover:bg-[#0F172A] text-[#0F172A] hover:text-[#DFAC43] px-3 py-1.5 rounded font-black text-xs transition shadow-xs flex items-center gap-1.5 cursor-pointer self-stretch sm:self-auto justify-center"
             >
-              <FiPlus /> + Book New Order
+              <FiPlus /> Book New Order
             </button>
           )}
         </div>
@@ -83,7 +84,7 @@ const WorkerDeliveryCounterTab = ({
                 <th className="p-3">Customer Details</th>
                 <th className="p-3">Suits / Items</th>
                 <th className="p-3 text-right">Total Bill</th>
-                <th className="p-3 text-right">Advance Paid</th>
+                <th className="p-3 text-right">Paid</th>
                 <th className="p-3 text-right">Balance Due</th>
                 <th className="p-3 text-center">Status</th>
                 <th className="p-3 text-right">Counter Actions</th>
@@ -119,6 +120,7 @@ const WorkerDeliveryCounterTab = ({
                         <span className="font-bold text-gray-800 text-[11px] block">
                           {order.suits?.length || 1} Suit(s)
                         </span>
+                        <PartlyDeliveredBadge order={order} />
                         <p className="text-[10px] text-gray-500 truncate">
                           {order.suits && order.suits.map(s => s.serviceType || 'Shalwar Qameez').join(', ')}
                         </p>
@@ -132,7 +134,7 @@ const WorkerDeliveryCounterTab = ({
 
                     {/* Advance Paid */}
                     <td className="p-3 text-right font-bold text-green-700 font-sans whitespace-nowrap">
-                      Rs {Number(order.advancePaid || 0).toLocaleString()}
+                      Rs {Number(order.paidAmount ?? order.advancePaid ?? 0).toLocaleString()}
                     </td>
 
                     {/* Balance Due */}

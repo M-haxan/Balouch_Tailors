@@ -18,10 +18,10 @@ const Pricing = () => {
                 <div className="text-center mb-10 sm:mb-16">
                     <h2 className="text-xs sm:text-sm font-bold tracking-widest text-[#D4AF37] uppercase mb-2 sm:mb-3">Tailoring Rates</h2>
                     <h3 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 mb-4 sm:mb-6 font-serif">Pricing List</h3>
-                    <div className="w-16 sm:w-24 h-1 bg-gradient-to-r from-[#DFAC43] to-[#F5D77F] mx-auto rounded-full"></div>
+                    <div className="w-16 sm:w-24 h-1 bg-gradient-to-r from-[#DFAC43] to-[#F5D77F] mx-auto rounded"></div>
                 </div>
 
-                <div className="max-w-4xl mx-auto bg-white shadow-xl sm:shadow-2xl rounded-xl overflow-hidden border border-gray-100 transform hover:-translate-y-1 transition-transform duration-500">
+                <div className="max-w-4xl mx-auto bg-white shadow-xl sm:shadow-2xl rounded overflow-hidden border border-gray-100 transform hover:-translate-y-1 transition-transform duration-500">
                     <div className="bg-[#0F172A] text-[#DFAC43] px-4 sm:px-8 py-3.5 sm:py-5 flex justify-between items-center">
                         <h4 className="text-xs sm:text-base md:text-lg font-black uppercase tracking-wider">Service Description</h4>
                         <h4 className="text-xs sm:text-base md:text-lg font-black uppercase tracking-wider">Rate (Rs)</h4>

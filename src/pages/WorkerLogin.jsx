@@ -59,7 +59,7 @@ const WorkerLogin = () => {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="e.g. 03001234567"
-                className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-gray-800 focus:outline-none focus:border-black transition-colors"
+                className="w-full border border-gray-200 rounded px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-gray-800 focus:outline-none focus:border-black transition-colors"
               />
             </div>
 
@@ -74,7 +74,7 @@ const WorkerLogin = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full border border-gray-200 rounded-lg pl-3.5 pr-11 py-2.5 sm:pl-4 sm:pr-12 sm:py-3 text-xs sm:text-sm text-gray-800 focus:outline-none focus:border-black transition-colors"
+                  className="w-full border border-gray-200 rounded pl-3.5 pr-11 py-2.5 sm:pl-4 sm:pr-12 sm:py-3 text-xs sm:text-sm text-gray-800 focus:outline-none focus:border-black transition-colors"
                 />
                 <button
                   type="button"
@@ -97,7 +97,7 @@ const WorkerLogin = () => {
             <button
               type="submit"
               disabled={isPending}
-              className={`w-full bg-black text-white text-xs sm:text-sm font-bold py-3 sm:py-3.5 rounded-lg hover:bg-gray-800 transition-colors shadow-sm ${
+              className={`w-full bg-black text-white text-xs sm:text-sm font-bold py-3 sm:py-3.5 rounded hover:bg-gray-800 transition-colors shadow-sm ${
                 isPending ? 'opacity-65 cursor-not-allowed' : ''
               }`}
             >

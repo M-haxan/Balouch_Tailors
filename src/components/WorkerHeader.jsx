@@ -16,10 +16,10 @@ const WorkerHeader = ({
           <img 
             src={worker.profileImage.url} 
             alt={worker.name} 
-            className="w-10 h-10 rounded-full object-cover border border-[#D4AF37]"
+            className="w-10 h-10 rounded object-cover border border-[#D4AF37]"
           />
         ) : (
-          <div className="w-10 h-10 bg-[#D4AF37] text-black rounded-full flex items-center justify-center font-black text-lg">
+          <div className="w-10 h-10 bg-[#D4AF37] text-black rounded flex items-center justify-center font-black text-lg">
             {worker.name ? worker.name[0].toUpperCase() : 'K'}
           </div>
         )}
@@ -48,7 +48,7 @@ const WorkerHeader = ({
         
         <button 
           onClick={handleLogout}
-          className="bg-red-950/40 hover:bg-red-900/50 text-red-400 p-2 rounded-lg border border-red-900/40 transition-colors flex items-center gap-1 text-xs font-bold cursor-pointer"
+          className="bg-red-950/40 hover:bg-red-900/50 text-red-400 p-2 rounded border border-red-900/40 transition-colors flex items-center gap-1 text-xs font-bold cursor-pointer"
           title="Logout"
         >
           <FiLogOut /> Logout

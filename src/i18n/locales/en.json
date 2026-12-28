@@ -1,4 +1,10 @@
 {
+  "capacity": {
+    "title": "Booking Calendar",
+    "subtitle": "See how many suits the shop can still take for each delivery date.",
+    "setCapacity": "Set Capacity",
+    "tab": "Capacity"
+  },
   "common": {
     "search": "Search",
     "save": "Save",
@@ -52,6 +58,8 @@
     "dashboard": "Dashboard",
     "allOrders": "All Orders",
     "createOrder": "Create Order",
+    "capacity": "Booking Calendar",
+    "contactDiary": "Contact Diary",
     "customers": "Customers",
     "workers": "Karigars & Workers",
     "expenses": "Expenses & Khata",
@@ -67,6 +75,21 @@
     "logout": "Logout",
     "adminPortal": "Admin Portal",
     "welcomeBack": "Welcome Back"
+  },
+  "contacts": {
+    "title": "Contact Diary",
+    "subtitle": "Phone and WhatsApp numbers of all customers",
+    "search": "Search by name or number...",
+    "copyAll": "Copy All Numbers ({{total}})",
+    "copied": "{{total}} WhatsApp numbers copied",
+    "copyFailed": "Could not copy the numbers.",
+    "loadFailed": "Could not load contacts. Please refresh the page.",
+    "invalidNotice": "{{total}} customer(s) have an invalid number. They are left out when copying; correct the number in their profile.",
+    "name": "Name",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "message": "Message",
+    "invalid": "Invalid number"
   },
   "dashboard": {
     "overview": "Business Overview",
@@ -98,6 +121,7 @@
     "noDeliveriesDue": "No deliveries scheduled for this timeframe."
   },
   "orders": {
+    "partlyDelivered": "Partly Delivered",
     "title": "Orders Management",
     "subtitle": "Track tailoring progress, measurements, and customer balances",
     "orderNo": "Order #",
@@ -152,7 +176,7 @@
     "city": "City",
     "suitSpecs": "2. Suit Details & Styling",
     "suitNumber": "Suit",
-    "addAnotherSuit": "+ Add Another Suit",
+    "addAnotherSuit": "Add Another Suit",
     "removeSuit": "Remove Suit",
     "wearer": "Wearer Name",
     "fabricType": "Fabric Type & Color",
@@ -179,7 +203,7 @@
   "customers": {
     "title": "Customer Management",
     "subtitle": "Manage client profiles, measurements records, and balance khata",
-    "addNewCustomer": "+ Add New Customer",
+    "addNewCustomer": "Add New Customer",
     "searchCustomer": "Search by Customer Name, Phone, or ID...",
     "customerName": "Customer Name",
     "phone": "Phone Number",
@@ -203,7 +227,7 @@
   "workers": {
     "title": "Karigars & Workshop Staff",
     "subtitle": "Manage tailoring staff, suit assignments, wage ledger, and QC inspection",
-    "addWorker": "+ Add New Karigar",
+    "addWorker": "Add New Karigar",
     "searchWorker": "Search Karigar by Name, Phone, or Specialty...",
     "workerName": "Karigar Name",
     "specialization": "Specialization / Role",
@@ -223,12 +247,13 @@
     "permissions": "Special Permissions",
     "allowOrderCreation": "Can Book Orders",
     "allowOrderDelivery": "Can Deliver at Counter",
-    "noWorkersFound": "No karigars found."
+    "noWorkersFound": "No karigars found.",
+    "qcStatus": "Waiting for QC"
   },
   "expenses": {
     "title": "Expenses & Shop Khata",
     "subtitle": "Track daily shop expenses, utility bills, materials, and workshop overheads",
-    "addExpense": " Add new Vender",
+    "addExpense": "Add new Vender",
     "todayExpenses": "Today's Expenses",
     "thisMonthExpenses": "This Month's Total",
     "category": "Expense Category",
@@ -269,7 +294,7 @@
   "pricing": {
     "title": "Tailoring Rates",
     "subtitle": "Manage base stitching rates, custom styling surcharges, and urgent delivery fees",
-    "addRate": "+ Add New Rate",
+    "addRate": "Add New Rate",
     "serviceName": "Service / Garment Name",
     "category": "Category",
     "standardRate": "Standard Stitching Rate (Rs)",

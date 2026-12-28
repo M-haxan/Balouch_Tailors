@@ -3,6 +3,7 @@ import { FiCreditCard, FiCalendar, FiPercent, FiX, FiSave, FiPlusCircle, FiList 
 import { useAddOrderPayment, useOrderPayments } from '../hooks/useOrder';
 import { newIdempotencyKey } from '../utils/idempotency';
 import { toast } from 'react-toastify';
+import DeliveryDateStatus from './DeliveryDateStatus';
 
 const PAYMENT_METHODS = ['Cash', 'Bank Transfer', 'EasyPaisa', 'JazzCash', 'Card'];
 
@@ -11,6 +12,10 @@ const OrderPaymentSection = ({
   setBookingDate,
   deliveryDate,
   setDeliveryDate,
+  suitUnits = 0,
+  needsRoom = true,
+  isWorker = false,
+  discountLocked = false,
   discountPercent,
   setDiscountPercent,
   discountAmount,
@@ -119,6 +124,15 @@ const OrderPaymentSection = ({
             </div>
           </div>
 
+          <DeliveryDateStatus
+            date={deliveryDate}
+            units={suitUnits}
+            excludeOrderId={editOrderId}
+            needsRoom={needsRoom}
+            isWorker={isWorker}
+            onPick={setDeliveryDate}
+          />
+
           {/* Discount Percentage Section */}
           <div className="bg-gray-900/90 p-2.5 sm:p-3 rounded border border-gray-800 space-y-2">
             <div className="flex justify-between items-center">
@@ -141,8 +155,10 @@ const OrderPaymentSection = ({
                   max="100"
                   placeholder="0" 
                   value={discountPercent} 
+                  disabled={discountLocked}
+                  title={discountLocked ? 'Locked: some suits of this order are already delivered' : undefined}
                   onChange={(e) => setDiscountPercent(e.target.value)} 
-                  className="w-full h-10 pl-3 pr-7 bg-black border border-gray-700 focus:border-[#DFAC43] text-white rounded outline-none font-bold text-xs sm:text-sm" 
+                  className="w-full h-10 pl-3 pr-7 bg-black border border-gray-700 focus:border-[#DFAC43] text-white rounded outline-none font-bold text-xs sm:text-sm disabled:opacity-50" 
                 />
               </div>
 
@@ -152,6 +168,7 @@ const OrderPaymentSection = ({
                   <button
                     type="button"
                     key={pct}
+                    disabled={discountLocked}
                     onClick={() => setDiscountPercent(pct.toString())}
                     className={`flex-1 sm:flex-initial text-[11px] h-10 px-2 sm:px-2.5 rounded font-bold transition-all ${
                       discountPercent === pct.toString()
@@ -162,7 +179,7 @@ const OrderPaymentSection = ({
                     {pct}%
                   </button>
                 ))}
-                {discountPercent && (
+                {discountPercent && !discountLocked && (
                   <button
                     type="button"
                     onClick={() => setDiscountPercent('')}
@@ -301,7 +318,7 @@ const OrderPaymentSection = ({
       {/* Add Payment Modal */}
       {showAddPaymentModal && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-gray-700 rounded-lg p-5 max-w-sm w-full space-y-4 text-white">
+          <div className="bg-slate-900 border border-gray-700 rounded p-5 max-w-sm w-full space-y-4 text-white">
             <div className="flex justify-between items-center">
               <h4 className="font-bold text-sm text-[#DFAC43]">Add Payment to Order</h4>
               <button
@@ -371,7 +388,7 @@ const OrderPaymentSection = ({
       {/* View Payments Modal */}
       {showPaymentsModal && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-gray-700 rounded-lg p-5 max-w-md w-full space-y-4 text-white">
+          <div className="bg-slate-900 border border-gray-700 rounded p-5 max-w-md w-full space-y-4 text-white">
             <div className="flex justify-between items-center">
               <h4 className="font-bold text-sm text-[#DFAC43]">Order Payment History</h4>
               <button

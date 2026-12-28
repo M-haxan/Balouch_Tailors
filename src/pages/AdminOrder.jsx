@@ -3,11 +3,18 @@ import { useGetCustomers } from '../hooks/useCustomers';
 import { useCreateOrder, useUpdateOrder, useGetOrderById } from '../hooks/useOrder';
 import { useGetTailoringServices } from '../hooks/useTailoringServices';
 import { useNavigate, useSearchParams, useParams } from 'react-router-dom';
+import { useGoBack } from '../hooks/useNavigationState';
+import SectionNav from '../components/SectionNav';
 import { toast } from 'react-toastify';
 import useAuthStore from '../Store/authStore';
 import { FiArrowLeft } from 'react-icons/fi';
 import { newIdempotencyKey } from '../utils/idempotency';
 
+import { familyHeadId } from '../utils/family';
+import { unitsOf } from '../utils/capacity';
+import { isPartlyDelivered } from '../utils/orderDelivery';
+import FamilyMemberFormModal from '../components/FamilyMemberFormModal';
+import CustomerMeasurementFormModal from '../components/CustomerMeasurementFormModal';
 import OrderSuccessScreen from '../components/OrderSuccessScreen';
 import OrderCustomerSection from '../components/OrderCustomerSection';
 import OrderGarmentsSection from '../components/OrderGarmentsSection';
@@ -18,6 +25,31 @@ import { COMMON_TAGS } from '../components/OrderSuitCard';
 
 export { COMMON_TAGS };
 
+const FORM_SECTIONS = [
+  { id: 'order-customer', label: 'Customer' },
+  { id: 'order-garments', label: 'Garments' },
+  { id: 'order-summary', label: 'Order Summary' },
+  { id: 'order-payment', label: 'Delivery & Payment' }
+];
+
+// A person's saved style, used to pre-fill a suit
+const styleDefaults = (person) => {
+  const prefs = person?.stitchingPreferences;
+  if (!prefs) return { tags: [], note: '' };
+  const tags = prefs.tags && prefs.tags.length > 0 ? prefs.tags : [
+    prefs.collar,
+    prefs.sleeves,
+    prefs.daman,
+    prefs.frontPocket,
+    prefs.sidePockets,
+    prefs.shalwarPocket,
+    prefs.patti,
+    prefs.stitchingStyle,
+    prefs.otherPreferences
+  ].filter(Boolean);
+  return { tags, note: [prefs.otherPreferences, prefs.customNotes].filter(Boolean).join('. ') };
+};
+
 const CreateOrder = () => {
   const navigate = useNavigate();
   const { id: editOrderId } = useParams();
@@ -26,6 +58,7 @@ const CreateOrder = () => {
   const [searchParams] = useSearchParams();
   const user = useAuthStore((state) => state.user);
   const isWorker = user?.role === 'worker';
+  const goBack = useGoBack(isWorker ? '/worker/dashboard' : '/admin/allorders');
   const { data: customers = [], isLoading: loadingCustomers } = useGetCustomers();
   const { data: tailoringList = [], isLoading: loadingPricing } = useGetTailoringServices();
   const { mutate: createOrder, isPending: isCreating } = useCreateOrder();
@@ -73,6 +106,11 @@ const CreateOrder = () => {
   // Pre-fill form when editing existing order
   useEffect(() => {
     if (existingOrder && isEditMode) {
+      // '' means the order's own customer
+      const wearerIdOf = (item) => {
+        const wearerId = item.wearer?._id || item.wearer || '';
+        return wearerId === (existingOrder.customer?._id || existingOrder.customer) ? '' : wearerId;
+      };
       if (existingOrder.customer) {
         setCustomerId(existingOrder.customer?._id || existingOrder.customer || '');
       }
@@ -92,11 +130,12 @@ const CreateOrder = () => {
         setOrderStatus(existingOrder.orderStatus);
       }
       if (existingOrder.alterations && existingOrder.alterations.length > 0) {
-        setAlterations(existingOrder.alterations);
+        setAlterations(existingOrder.alterations.map(a => ({ ...a, wearer: wearerIdOf(a) })));
       }
       if (existingOrder.suits && existingOrder.suits.length > 0) {
         setSuits(existingOrder.suits.map(s => ({
           ...s,
+          wearer: wearerIdOf(s),
           fabricimage: s.fabricImage?.url || s.fabricimage || 'null'
         })));
       }
@@ -104,7 +143,23 @@ const CreateOrder = () => {
   }, [existingOrder, isEditMode]);
 
   const selectedCustomer = customers.find(c => c._id === customerId);
-  const customerKhataBal = Number(selectedCustomer?.khataBalance) || 0;
+
+  // Who a suit can be for: the family of this customer, plus anyone already on the order being edited
+  const wearers = useMemo(() => {
+    if (!selectedCustomer) return [];
+    const headId = familyHeadId(selectedCustomer);
+    const family = customers.filter(c => c._id !== customerId && (c._id === headId || c.familyHead?._id === headId));
+    const known = new Set([customerId, ...family.map(c => c._id)]);
+    const others = [...(existingOrder?.suits || []), ...(existingOrder?.alterations || [])]
+      .map(item => item.wearer)
+      .filter(w => w?._id && !known.has(w._id) && known.add(w._id));
+    return [...family, ...others];
+  }, [customers, customerId, selectedCustomer, existingOrder]);
+  const personOf = (wearerId) => wearers.find(w => w._id === wearerId) || selectedCustomer;
+
+  // Adding a family member without leaving the form: name first, then sizes
+  const [isAddingMember, setIsAddingMember] = useState(false);
+  const [sizesFor, setSizesFor] = useState(null);
   
   // Helper to construct a default suit
   const createInitialSuit = (defaultService = null) => {
@@ -135,7 +190,7 @@ const CreateOrder = () => {
       staticTags: [], 
       customDesign: '', 
       price: 1500, 
-      wearer: '', 
+      wearer: editOrderId ? '' : (searchParams.get('wearerId') || ''),
       fabricimage: 'null' 
     }
   ]);
@@ -158,22 +213,10 @@ const CreateOrder = () => {
 
   // Auto-apply customer preferences
   useEffect(() => {
-    if (selectedCustomer?.stitchingPreferences) {
-      const prefs = selectedCustomer.stitchingPreferences;
-      const prefTags = prefs.tags && prefs.tags.length > 0 ? prefs.tags : [
-        prefs.collar,
-        prefs.sleeves,
-        prefs.daman,
-        prefs.frontPocket,
-        prefs.sidePockets,
-        prefs.shalwarPocket,
-        prefs.patti,
-        prefs.stitchingStyle,
-        prefs.otherPreferences
-      ].filter(Boolean);
+    if (selectedCustomer && !isEditMode) {
+      const { tags: prefTags, note: extraNote } = styleDefaults(personOf(suits[0]?.wearer));
 
       if (prefTags.length > 0 && suits.length === 1 && suits[0].staticTags.length === 0 && !suits[0].fabricDetails) {
-        const extraNote = [prefs.otherPreferences, prefs.customNotes].filter(Boolean).join('. ');
         const first = garmentServices[0] || { serviceName: 'Shalwar Qameez', price: 1500 };
         const rate = Number(first.price) || 1500;
         setSuits([
@@ -186,7 +229,7 @@ const CreateOrder = () => {
             staticTags: prefTags, 
             customDesign: extraNote, 
             price: rate, 
-            wearer: '', 
+            wearer: suits[0].wearer, 
             fabricimage: 'null' 
           }
         ]);
@@ -375,7 +418,7 @@ const CreateOrder = () => {
         customizations: JSON.parse(JSON.stringify(src.customizations || [])),
         staticTags: [...(src.staticTags || [])],
         customDesign: src.customDesign || '',
-        wearer: src.wearer || '',
+        wearer: updated[targetIndex].wearer, // the person already chosen stays
         price: src.price
       };
       return updated;
@@ -415,6 +458,31 @@ const CreateOrder = () => {
     const newSuits = [...suits];
     newSuits[index][field] = value;
     setSuits(newSuits);
+  };
+
+  // Changing the person also brings that person's saved style, unless the style was edited by hand
+  const handleWearerChange = (index, wearerId) => {
+    const before = styleDefaults(personOf(suits[index].wearer));
+    const after = styleDefaults(personOf(wearerId));
+    setSuits(suits.map((s, i) => {
+      if (i !== index) return s;
+      const tags = s.staticTags || [];
+      const tagsUntouched = tags.length === 0 || tags.join('|') === before.tags.join('|');
+      const noteUntouched = !s.customDesign || s.customDesign === before.note;
+      return {
+        ...s,
+        wearer: wearerId,
+        staticTags: tagsUntouched ? [...after.tags] : tags,
+        customDesign: noteUntouched ? after.note : s.customDesign
+      };
+    }));
+  };
+
+  const handleCustomerChange = (id) => {
+    setCustomerId(id);
+    // Another customer has another family
+    setSuits(suits.map(s => ({ ...s, wearer: '' })));
+    setAlterations(alterations.map(a => ({ ...a, wearer: '' })));
   };
 
   const toggleTag = (suitIndex, tag) => {
@@ -460,6 +528,12 @@ const CreateOrder = () => {
     };
   };
 
+  // Booking calendar: how much work this order is, and whether an edit asks for more work or an earlier date
+  const suitUnits = unitsOf(suits, tailoringList);
+  const savedDueDate = existingOrder?.deliveryDate ? new Date(existingOrder.deliveryDate).toISOString().slice(0, 10) : '';
+  const needsRoom = !isEditMode || !existingOrder || !savedDueDate || deliveryDate < savedDueDate ||
+    suitUnits > unitsOf(existingOrder.suits || [], tailoringList);
+
   // Submit Order
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -501,9 +575,10 @@ const CreateOrder = () => {
     formData.append('suits', JSON.stringify(suitsData));
 
     const alterationsData = alterations.map(alt => ({
+      ...(alt._id ? { _id: alt._id } : {}),
       description: alt.description,
       price: Number(alt.price) || 0,
-      wearer: customerId
+      wearer: alt.wearer || customerId
     }));
     formData.append('alterations', JSON.stringify(alterationsData));
 
@@ -550,9 +625,9 @@ const CreateOrder = () => {
 
   const handleBack = () => {
     if (isEditMode && editOrderId) {
-      navigate(isWorker ? `/worker/allorders?viewOrderId=${editOrderId}` : `/admin/allorders?viewOrderId=${editOrderId}`);
+      navigate(isWorker ? '/worker/dashboard?tab=delivery_counter' : `/admin/allorders?viewOrderId=${editOrderId}`);
     } else {
-      navigate(-1);
+      goBack();
     }
   };
 
@@ -593,23 +668,32 @@ const CreateOrder = () => {
           </div>
         </div>
 
+        <SectionNav sections={FORM_SECTIONS} className="sticky top-0 z-20 shadow-sm" />
+
         <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
           {/* SECTION 1: CUSTOMER INFORMATION */}
+          <div id="order-customer">
           <OrderCustomerSection
             customers={customers}
             loadingCustomers={loadingCustomers}
             customerId={customerId}
-            setCustomerId={setCustomerId}
+            setCustomerId={handleCustomerChange}
+            isEditMode={isEditMode}
             selectedCustomer={selectedCustomer}
           />
+          </div>
 
           {/* SECTION 2: GARMENTS & CUSTOMIZATIONS */}
+          <div id="order-garments">
           <OrderGarmentsSection
             suits={suits}
             alterations={alterations}
             garmentServices={garmentServices}
             customizationList={customizationList}
-            customers={customers}
+            selectedCustomer={selectedCustomer}
+            wearers={wearers}
+            handleWearerChange={handleWearerChange}
+            onAddMember={selectedCustomer && !selectedCustomer.familyHead ? () => setIsAddingMember(true) : null}
             commonTags={COMMON_TAGS}
             handleCopySpecs={handleCopySpecs}
             handleRemoveSuit={handleRemoveSuit}
@@ -625,20 +709,29 @@ const CreateOrder = () => {
             handleRemoveAlteration={handleRemoveAlteration}
             handleAlterationChange={handleAlterationChange}
           />
+          </div>
 
           {/* SECTION 3: ORDER SUMMARY & BILL BREAKDOWN */}
+          <div id="order-summary">
           <OrderSummaryTable
             suits={suits}
             alterations={alterations}
+            wearerName={(id) => personOf(id)?.name}
             rawSubtotal={rawSubtotal}
           />
+          </div>
 
           {/* SECTION 4: DELIVERY & PAYMENT SETTLEMENT */}
+          <div id="order-payment">
           <OrderPaymentSection
             bookingDate={bookingDate}
             setBookingDate={setBookingDate}
             deliveryDate={deliveryDate}
             setDeliveryDate={setDeliveryDate}
+            suitUnits={suitUnits}
+            needsRoom={needsRoom}
+            isWorker={isWorker}
+            discountLocked={isEditMode && existingOrder ? isPartlyDelivered(existingOrder) : false}
             discountPercent={discountPercent}
             setDiscountPercent={setDiscountPercent}
             discountAmount={discountAmount}
@@ -655,7 +748,22 @@ const CreateOrder = () => {
             setOrderStatus={setOrderStatus}
             isPending={isPending}
           />
+          </div>
         </form>
+
+        {isAddingMember && selectedCustomer && (
+          <FamilyMemberFormModal
+            head={selectedCustomer}
+            closeModal={() => setIsAddingMember(false)}
+            onAdded={(member) => {
+              setIsAddingMember(false);
+              setSizesFor(member);
+            }}
+          />
+        )}
+        {sizesFor && (
+          <CustomerMeasurementFormModal customer={sizesFor} config={{ mode: 'new' }} closeModal={() => setSizesFor(null)} />
+        )}
 
         {/* Live Camera Modal */}
         <OrderCameraModal

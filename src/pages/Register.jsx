@@ -91,7 +91,7 @@ const Register = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Master Zubair Balouch"
-                className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-gray-800 focus:outline-none focus:border-black transition-colors"
+                className="w-full border border-gray-200 rounded px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-gray-800 focus:outline-none focus:border-black transition-colors"
               />
             </div>
 
@@ -106,7 +106,7 @@ const Register = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@balouchtailors.app"
-                className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-gray-800 focus:outline-none focus:border-black transition-colors"
+                className="w-full border border-gray-200 rounded px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm text-gray-800 focus:outline-none focus:border-black transition-colors"
               />
             </div>
 
@@ -122,7 +122,7 @@ const Register = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Min. 8 chars with special symbol"
-                  className="w-full border border-gray-200 rounded-lg pl-3.5 pr-11 py-2.5 sm:pl-4 sm:pr-12 sm:py-3 text-xs sm:text-sm text-gray-800 focus:outline-none focus:border-black transition-colors"
+                  className="w-full border border-gray-200 rounded pl-3.5 pr-11 py-2.5 sm:pl-4 sm:pr-12 sm:py-3 text-xs sm:text-sm text-gray-800 focus:outline-none focus:border-black transition-colors"
                 />
                 <button
                   type="button"
@@ -146,7 +146,7 @@ const Register = () => {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter password"
-                  className="w-full border border-gray-200 rounded-lg pl-3.5 pr-11 py-2.5 sm:pl-4 sm:pr-12 sm:py-3 text-xs sm:text-sm text-gray-800 focus:outline-none focus:border-black transition-colors"
+                  className="w-full border border-gray-200 rounded pl-3.5 pr-11 py-2.5 sm:pl-4 sm:pr-12 sm:py-3 text-xs sm:text-sm text-gray-800 focus:outline-none focus:border-black transition-colors"
                 />
                 <button
                   type="button"
@@ -159,7 +159,7 @@ const Register = () => {
             </div>
 
             {/* Live Password Requirements Indicator */}
-            <div className="bg-gray-50 p-3.5 rounded-lg border border-gray-200 space-y-1.5 text-[11px]">
+            <div className="bg-gray-50 p-3.5 rounded border border-gray-200 space-y-1.5 text-[11px]">
               <span className="text-gray-500 font-bold uppercase tracking-wider text-[10px] block mb-1">
                 Password Security Requirements:
               </span>
@@ -201,7 +201,7 @@ const Register = () => {
             <button
               type="submit"
               disabled={registerAdmin.isPending || !passwordStatus.isValid || (confirmPassword && !passwordsMatch)}
-              className={`w-full bg-black text-white text-xs sm:text-sm font-bold py-3 sm:py-3.5 rounded-lg hover:bg-gray-800 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider`}
+              className={`w-full bg-black text-white text-xs sm:text-sm font-bold py-3 sm:py-3.5 rounded hover:bg-gray-800 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider`}
             >
               {registerAdmin.isPending ? 'Creating Account...' : 'Register Admin Account'}
             </button>

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 
@@ -21,6 +22,8 @@ import AdminSettings from './pages/AdminSettings';
 import AdminProfile from './pages/AdminProfile';
 import AdminCustomers from './pages/AdminCustomers';
 import CustomerProfile from './pages/CustomerProfile';
+import AdminCapacity from './pages/AdminCapacity';
+import AdminContactDiary from './pages/AdminContactDiary';
 import AdminMeasurements from './pages/AdminMeasurements';
 import CreateOrder from './pages/AdminOrder';
 import Allorders from './pages/Allorders';
@@ -32,6 +35,7 @@ import PublicOrderTrack from './pages/PublicOrderTrack';
 import AdminExpenses from './pages/AdminExpenses';
 import AdminFinancialReports from './pages/AdminFinancialReports';
 import AdminPayments from './pages/AdminPayments';
+import { useScrollToTop } from './hooks/useNavigationState';
 
 function Home() {
   return (
@@ -46,6 +50,8 @@ function Home() {
 }
 
 function App() {
+  useTranslation(); // draws every page again when the language changes
+  useScrollToTop();
   const location = useLocation();
   // Check if current route should hide public website header and footer
   const hideHeaderAndFooter = 
@@ -107,6 +113,8 @@ function App() {
             <Route path="/admin/profile" element={<AdminProfile />} />
             <Route path="/admin/customers" element={<AdminCustomers />} />
             <Route path="/admin/customers/:id" element={<CustomerProfile />} />
+            <Route path="/admin/capacity" element={<AdminCapacity />} />
+            <Route path="/admin/contacts" element={<AdminContactDiary />} />
             <Route path="/admin/measurements" element={<AdminMeasurements />} />
             <Route path="/admin/workers" element={<AdminWorkers />} />
             <Route path="/admin/expenses" element={<AdminExpenses />} />

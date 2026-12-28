@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FiShoppingBag, FiCreditCard, FiLogOut, FiUsers, FiTrendingUp, FiLayers, FiBox } from 'react-icons/fi';
+import { FiShoppingBag, FiCreditCard, FiLogOut, FiUsers, FiTrendingUp, FiLayers, FiBox, FiBookOpen, FiCalendar } from 'react-icons/fi';
 import { FaMoneyBillWave } from 'react-icons/fa';
 import { CgProfile } from "react-icons/cg";
 import { IoMdSettings } from "react-icons/io";
@@ -67,6 +67,10 @@ const AdminSidebar = ({ collapsed = false, mobileOpen = false, onCloseMobile }) 
             <CgProfile className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
             {!collapsed && <span>{t('admin.customers')}</span>}
           </NavLink>
+          <NavLink to="/admin/contacts" className={getLinkStyle} onClick={onCloseMobile}>
+            <FiBookOpen className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
+            {!collapsed && <span>{t('admin.contactDiary')}</span>}
+          </NavLink>
           <NavLink to="/admin/workers" className={getLinkStyle} onClick={onCloseMobile}>
             <FiUsers className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
             {!collapsed && <span>{t('admin.workers')}</span>}
@@ -83,13 +87,13 @@ const AdminSidebar = ({ collapsed = false, mobileOpen = false, onCloseMobile }) 
             <FiCreditCard className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
             {!collapsed && <span>{t('admin.payments')}</span>}
           </NavLink>
-          <NavLink to="/admin/orders/create" className={getLinkStyle} onClick={onCloseMobile}>
-            <FiShoppingBag className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
-            {!collapsed && <span>{t('admin.createOrder')}</span>}
-          </NavLink>
           <NavLink to="/admin/allorders" className={getLinkStyle} onClick={onCloseMobile}>
             <FiBox className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
             {!collapsed && <span>{t('admin.allOrders')}</span>}
+          </NavLink>
+          <NavLink to="/admin/capacity" className={getLinkStyle} onClick={onCloseMobile}>
+            <FiCalendar className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
+            {!collapsed && <span>{t('admin.capacity')}</span>}
           </NavLink>
            <NavLink to="/admin/settings" className={getLinkStyle} onClick={onCloseMobile}>
             <IoMdSettings className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />

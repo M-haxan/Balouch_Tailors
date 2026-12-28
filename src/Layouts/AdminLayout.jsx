@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Outlet, Navigate } from 'react-router-dom';
 import AdminNavbar from './AdminNavbar';
 import AdminSidebar from './AdminSidebar';
+import Breadcrumbs from '../components/Breadcrumbs';
 import useAuthStore from '../Store/authStore';
 
 const AdminLayout = () => {
@@ -47,9 +48,13 @@ const [mobileOpen, setMobileOpen] = useState(false);
         )}
 
         {/* Main Content Area (Jahan forms aur tables aayenge) */}
-        <main className="flex-1 p-3 sm:p-4 md:p-5 overflow-y-auto h-[calc(100vh-5rem)]">
+        <main id="admin-content" className="flex-1 min-w-0 overflow-y-auto h-[calc(100vh-5rem)]">
+          {/* padding is on the inside so that sticky bars touch the top edge */}
+          <div className="p-3 sm:p-4 md:p-5 print:!p-0">
+          <Breadcrumbs />
           {/* Outlet ka matlab hai yahan andar wale routes (pages) render honge */}
-          <Outlet /> 
+          <Outlet />
+          </div>
         </main>
       </div>
     </div>

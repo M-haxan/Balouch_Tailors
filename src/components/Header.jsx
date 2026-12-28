@@ -1,7 +1,15 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import defaultLogo from '../assets/BT_Logo.png';
 import { useGetShopSettings } from '../hooks/useShopSettings';
+
+const PAGES = [
+    { to: '/', label: 'Home' },
+    { to: '/services', label: 'Services' },
+    { to: '/catalogue', label: 'Catalogue' },
+    { to: '/pricing', label: 'Pricing' },
+    { to: '/contact', label: 'Contact' }
+];
 
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -39,11 +47,13 @@ const Header = () => {
                 <div className="hidden lg:flex flex-grow justify-center">
                     <nav>
                         <ul className="flex space-x-6 xl:space-x-8 text-sm font-bold text-gray-700">
-                            <li><Link to="/" className="hover:text-[#DFAC43] transition-colors">Home</Link></li>
-                            <li><Link to="/services" className="hover:text-[#DFAC43] transition-colors">Services</Link></li>
-                            <li><Link to="/catalogue" className="hover:text-[#DFAC43] transition-colors">Catalogue</Link></li>
-                            <li><Link to="/pricing" className="hover:text-[#DFAC43] transition-colors">Pricing</Link></li>
-                            <li><Link to="/contact" className="hover:text-[#DFAC43] transition-colors">Contact</Link></li>
+                            {PAGES.map(({ to, label }) => (
+                                <li key={to}>
+                                    <NavLink to={to} end className={({ isActive }) => `hover:text-[#DFAC43] transition-colors pb-1 border-b-2 ${isActive ? 'border-[#DFAC43] text-black font-black' : 'border-transparent'}`}>
+                                        {label}
+                                    </NavLink>
+                                </li>
+                            ))}
                         </ul>
                     </nav>
                 </div>
@@ -75,11 +85,13 @@ const Header = () => {
                     <div className="container mx-auto px-4 py-4">
                         <nav>
                             <ul className="flex flex-col space-y-3 text-sm font-bold text-gray-800">
-                                <li><Link to="/" onClick={toggleMenu} className="block hover:text-[#DFAC43] transition-colors py-1.5">Home</Link></li>
-                                <li><Link to="/services" onClick={toggleMenu} className="block hover:text-[#DFAC43] transition-colors py-1.5">Services</Link></li>
-                                <li><Link to="/catalogue" onClick={toggleMenu} className="block hover:text-[#DFAC43] transition-colors py-1.5">Catalogue</Link></li>
-                                <li><Link to="/pricing" onClick={toggleMenu} className="block hover:text-[#DFAC43] transition-colors py-1.5">Pricing</Link></li>
-                                <li><Link to="/contact" onClick={toggleMenu} className="block hover:text-[#DFAC43] transition-colors py-1.5">Contact</Link></li>
+                                {PAGES.map(({ to, label }) => (
+                                    <li key={to}>
+                                        <NavLink to={to} end onClick={toggleMenu} className={({ isActive }) => `block hover:text-[#DFAC43] transition-colors py-1.5 border-l-4 pl-3 ${isActive ? 'border-[#DFAC43] text-black font-black' : 'border-transparent'}`}>
+                                            {label}
+                                        </NavLink>
+                                    </li>
+                                ))}
                                 <li className="pt-2 border-t border-gray-100">
                                     <button onClick={(e) => { handleGetDirections(e); toggleMenu(); }} className="w-full text-left py-2 text-[#0F172A] font-black flex items-center justify-between">
                                         <span>Visit Us</span>

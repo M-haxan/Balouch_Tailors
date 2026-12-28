@@ -5,11 +5,14 @@ import {
   AiOutlineLeft, 
   AiOutlineRight 
 } from 'react-icons/ai';
-import { FiEye, FiMaximize2, FiGrid, FiLayers } from 'react-icons/fi';
+import { FiMaximize2, FiLayers } from 'react-icons/fi';
 import { useGetCatalogue } from '../hooks/useCatalogue';
 import { useGetShopSettings } from '../hooks/useShopSettings';
 
+const FIRST_DESIGNS = 3; // shown before "View More"
+
 const Catalogue = () => {
+  const [showAll, setShowAll] = useState(false);
   const [activeTab, setActiveTab] = useState('Shalwar Qameez');
   const [sliderIndex, setSliderIndex] = useState(null); // null means slider is closed, number means open at that index
 
@@ -58,22 +61,22 @@ const Catalogue = () => {
   const currentSliderItem = sliderIndex !== null ? activeData[sliderIndex] : null;
 
   return (
-    <section className="py-24 bg-[#F8FAFC] relative overflow-hidden" id="catalogue">
+    <section className="py-24 bg-[#F9F9F9] relative overflow-hidden" id="catalogue">
       <div className="container mx-auto px-4 max-w-7xl relative z-10">
         
-        {/* SECTION HEADER */}
-        <div className="text-center mb-8 sm:mb-12">
-          <span className="text-[#D4AF37] text-xs sm:text-sm font-black tracking-[0.25em] uppercase mb-2 sm:mb-3 block">
+        {/* SECTION HEADER (same as "What we offer") */}
+        <div className="text-center mb-12">
+          <span className="text-[#D4AF37] text-sm font-semibold tracking-[0.2em] uppercase mb-4 block">
             Exclusive Stitched Collections
           </span>
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-3 sm:mb-4 font-serif">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 font-serif">
             Design Catalogue
           </h2>
-          <div className="w-16 sm:w-20 h-1 bg-gradient-to-r from-[#DFAC43] to-[#F5D77F] mx-auto mb-6 sm:mb-8 rounded-full"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-[#D4AF37] to-[#f4d160] mx-auto mt-8 mb-12 rounded"></div>
 
           {/* 3 CATEGORY SWITCHER TABS (EACH TAB IN A SEPARATE ROW ON SMALL SCREENS / SIDE-BY-SIDE ON DESKTOP) */}
-          <div className="w-full max-w-sm md:max-w-2xl mx-auto p-2 md:p-1.5 bg-gray-200/80 backdrop-blur-sm rounded-xl border border-gray-300 shadow-inner">
-            <div className="flex flex-col md:flex-row gap-2 md:gap-2">
+          <div className="w-full max-w-sm md:max-w-2xl mx-auto p-2 md:p-1.5 bg-gray-200/80 backdrop-blur-sm rounded border border-gray-300 shadow-inner">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
               {categories.map((category) => {
                 const count = catalogueItems.filter(item => item.category === category).length;
                 const isActive = activeTab === category;
@@ -82,9 +85,10 @@ const Catalogue = () => {
                     key={category}
                     onClick={() => {
                       setActiveTab(category);
+                      setShowAll(false);
                       setSliderIndex(null);
                     }}
-                    className={`w-full md:flex-1 py-2.5 px-4 rounded-lg text-xs md:text-sm font-black uppercase tracking-wider transition-all duration-200 flex items-center justify-between md:justify-center gap-2 cursor-pointer ${
+                    className={`w-full py-2.5 px-4 rounded text-xs md:text-sm font-black uppercase tracking-wider transition-all duration-200 flex items-center justify-between md:justify-center gap-2 cursor-pointer ${
                       isActive
                         ? 'bg-[#0F172A] text-[#DFAC43] shadow-md ring-1 ring-[#DFAC43]/40'
                         : 'bg-white/60 md:bg-transparent text-gray-700 hover:text-black hover:bg-white'
@@ -92,7 +96,7 @@ const Catalogue = () => {
                   >
                     <span>{category}</span>
                     {count > 0 && (
-                      <span className={`text-[10px] md:text-[11px] px-2 py-0.5 rounded-full font-bold shrink-0 ${
+                      <span className={`text-[10px] md:text-[11px] px-2 py-0.5 rounded font-bold shrink-0 ${
                         isActive ? 'bg-[#DFAC43] text-black' : 'bg-gray-300 text-gray-700'
                       }`}>
                         {count}
@@ -113,7 +117,7 @@ const Catalogue = () => {
             </span>
             <button
               onClick={() => setSliderIndex(0)}
-              className="w-full sm:w-auto bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-black px-3.5 py-1.5 rounded-lg transition font-black flex items-center justify-center gap-1.5 shadow-sm text-xs cursor-pointer"
+              className="w-full sm:w-auto bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-black px-3.5 py-1.5 rounded transition font-black flex items-center justify-center gap-1.5 shadow-sm text-xs cursor-pointer"
             >
               <FiMaximize2 className="text-sm" />
               <span>Open Slider View</span>
@@ -123,12 +127,13 @@ const Catalogue = () => {
 
         {/* LOADING & ERROR STATES */}
         {isLoading && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-            {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="bg-white rounded overflow-hidden shadow-sm animate-pulse h-80">
-                <div className="h-64 bg-gray-200"></div>
-                <div className="p-3 space-y-2">
-                  <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            {[1, 2, 3].map((n) => (
+              <div key={n} className="bg-white rounded overflow-hidden shadow-sm animate-pulse h-96 flex flex-col">
+                <div className="h-60 bg-gray-200"></div>
+                <div className="p-6 space-y-4">
+                  <div className="h-6 bg-gray-200 rounded w-3/4"></div>
+                  <div className="h-4 bg-gray-200 rounded w-full"></div>
                 </div>
               </div>
             ))}
@@ -151,8 +156,8 @@ const Catalogue = () => {
                 <p className="text-gray-400 text-xs mt-1">Admin can add designs from the admin catalogue panel.</p>
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-                {activeData.map((item, index) => {
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                {(showAll ? activeData : activeData.slice(0, FIRST_DESIGNS)).map((item, index) => {
                   const volTitle = item.title?.includes('Vol') 
                     ? item.title 
                     : (item.title ? `${item.title}` : `Vol. ${String(index + 1).padStart(2, '0')}`);
@@ -161,54 +166,70 @@ const Catalogue = () => {
                     <div
                       key={item._id || index}
                       onClick={() => setSliderIndex(index)}
-                      className="group cursor-pointer bg-white rounded border border-gray-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col"
+                      className="group cursor-pointer bg-white rounded overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_10px_40px_rgba(212,175,55,0.15)] transition-all duration-500 flex flex-col h-full border border-gray-100 hover:border-[#D4AF37]/30 hover:-translate-y-2"
                     >
-                      {/* IMAGE CONTAINER */}
-                      <div className="relative aspect-[3/4] bg-gray-100 overflow-hidden flex items-center justify-center">
+                      <div className="relative h-80 overflow-hidden bg-gray-100">
                         <img
                           src={item.imageUrl}
                           alt={volTitle}
-                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                          className="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-700 ease-in-out"
                           loading="lazy"
                         />
-                        
-                        {/* HOVER OVERLAY */}
-                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                          <span className="bg-white/95 text-gray-900 text-xs font-black uppercase tracking-wider px-3 py-1.5 rounded shadow flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-transform">
-                            <FiEye className="text-sm text-[#DFAC43]" /> View Design
-                          </span>
-                        </div>
-
-                        {/* VOL NUMBER BADGE */}
-                        {/* <div className="absolute top-2.5 left-2.5 bg-black/75 backdrop-blur-sm text-white px-2.5 py-0.5 rounded text-[11px] font-black uppercase tracking-wider">
-                          {volTitle}
-                        </div> */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                       </div>
 
-                      {/* MINIMAL FOOTER */}
-                      <div className="p-3 bg-white flex items-center justify-between border-t border-gray-100">
-                        <div>
-                          <p className="text-xs font-black text-gray-900 tracking-tight truncate">
-                            {volTitle}
-                          </p>
-                          <span className="text-[10px] font-bold text-[#D4AF37] uppercase tracking-wider">
-                            {activeTab}
-                          </span>
+                      <div className="p-8 md:p-10 flex flex-col flex-grow relative bg-white">
+                        <h3 className="text-2xl font-bold mb-4 text-gray-900 group-hover:text-[#D4AF37] transition-colors duration-300 font-serif break-words">
+                          {volTitle}
+                        </h3>
+                        {item.detail && (
+                          <p className="text-gray-600 mb-8 leading-relaxed font-light line-clamp-3">{item.detail}</p>
+                        )}
+
+                        <div className="mt-auto flex items-center justify-between gap-3">
+                          {/* The click goes up to the card, which opens the slider */}
+                          <button
+                            type="button"
+                            className="inline-flex items-center text-gray-900 font-semibold uppercase text-sm tracking-widest hover:text-[#D4AF37] transition-colors group/link cursor-pointer"
+                          >
+                            View Design
+                            <span className="ml-2 transform group-hover/link:translate-x-2 transition-transform duration-300 text-[#D4AF37]">
+                              &rarr;
+                            </span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleWhatsAppInquiry(item, index);
+                            }}
+                            className="text-green-600 hover:text-green-700 p-2 rounded hover:bg-green-50 transition cursor-pointer"
+                            title="Inquire on WhatsApp"
+                            aria-label={`Ask about ${volTitle} on WhatsApp`}
+                          >
+                            <AiOutlineWhatsApp className="text-2xl" />
+                          </button>
                         </div>
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleWhatsAppInquiry(item, index);
-                          }}
-                          className="text-green-600 hover:text-green-700 p-1.5 rounded-full hover:bg-green-50 transition"
-                          title="Inquire on WhatsApp"
-                        >
-                          <AiOutlineWhatsApp className="text-lg" />
-                        </button>
                       </div>
                     </div>
                   );
                 })}
+              </div>
+            )}
+
+            {activeData.length > FIRST_DESIGNS && (
+              <div className="text-center mt-14">
+                <button
+                  type="button"
+                  onClick={() => {
+                    // Closing the long list: go back up to the section, not to a random place on the page
+                    if (showAll) document.getElementById('catalogue')?.scrollIntoView();
+                    setShowAll(!showAll);
+                  }}
+                  className="bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-bold uppercase text-sm tracking-widest px-10 py-4 rounded shadow-md transition-colors duration-300 cursor-pointer"
+                >
+                  {showAll ? 'View Less' : `View More (${activeData.length - FIRST_DESIGNS})`}
+                </button>
               </div>
             )}
           </>
@@ -241,7 +262,7 @@ const Catalogue = () => {
 
             <button
               onClick={() => setSliderIndex(null)}
-              className="text-gray-300 hover:text-white bg-white/10 hover:bg-white/20 p-2 rounded-full transition shadow"
+              className="text-gray-300 hover:text-white bg-white/10 hover:bg-white/20 p-2 rounded transition shadow"
               aria-label="Close slider"
             >
               <AiOutlineClose className="text-xl" />
@@ -257,7 +278,7 @@ const Catalogue = () => {
             {activeData.length > 1 && (
               <button
                 onClick={() => setSliderIndex((prev) => (prev - 1 + activeData.length) % activeData.length)}
-                className="absolute left-1 sm:left-2 z-30 bg-black/70 hover:bg-[#DFAC43] text-white hover:text-black p-2.5 sm:p-3.5 rounded-full backdrop-blur-sm transition-all shadow-xl"
+                className="absolute left-1 sm:left-2 z-30 bg-black/70 hover:bg-[#DFAC43] text-white hover:text-black p-2.5 sm:p-3.5 rounded backdrop-blur-sm transition-all shadow-xl"
                 aria-label="Previous Design"
               >
                 <AiOutlineLeft className="text-lg sm:text-2xl" />
@@ -278,7 +299,7 @@ const Catalogue = () => {
             {activeData.length > 1 && (
               <button
                 onClick={() => setSliderIndex((prev) => (prev + 1) % activeData.length)}
-                className="absolute right-1 sm:right-2 z-30 bg-black/70 hover:bg-[#DFAC43] text-white hover:text-black p-2.5 sm:p-3.5 rounded-full backdrop-blur-sm transition-all shadow-xl"
+                className="absolute right-1 sm:right-2 z-30 bg-black/70 hover:bg-[#DFAC43] text-white hover:text-black p-2.5 sm:p-3.5 rounded backdrop-blur-sm transition-all shadow-xl"
                 aria-label="Next Design"
               >
                 <AiOutlineRight className="text-lg sm:text-2xl" />

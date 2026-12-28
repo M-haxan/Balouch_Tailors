@@ -7,7 +7,10 @@ const OrderGarmentsSection = ({
   alterations,
   garmentServices,
   customizationList,
-  customers,
+  selectedCustomer,
+  wearers = [],
+  handleWearerChange,
+  onAddMember,
   commonTags = COMMON_TAGS,
   handleCopySpecs,
   handleRemoveSuit,
@@ -47,7 +50,10 @@ const OrderGarmentsSection = ({
             suitsLength={suits.length}
             garmentServices={garmentServices}
             customizationList={customizationList}
-            customers={customers}
+            selectedCustomer={selectedCustomer}
+            wearers={wearers}
+            handleWearerChange={handleWearerChange}
+            onAddMember={onAddMember}
             commonTags={commonTags}
             handleCopySpecs={handleCopySpecs}
             handleRemoveSuit={handleRemoveSuit}
@@ -68,7 +74,11 @@ const OrderGarmentsSection = ({
             <span className="w-2 h-2 rounded bg-purple-600"></span>
             Alterations ({alterations.length})
           </h4>
-          {alterations.map((alt, index) => (
+          {alterations.map((alt, index) => alt.deliveredAt ? (
+            <p key={index} className="border border-green-200 bg-green-50 rounded p-2.5 text-xs font-bold text-green-900">
+              Delivered: {alt.description} (Rs {Number(alt.price || 0).toLocaleString()})
+            </p>
+          ) : (
             <div key={index} className="border border-gray-200 rounded p-2.5 sm:p-3 bg-gray-50 relative">
               <button
                 type="button"
@@ -79,7 +89,7 @@ const OrderGarmentsSection = ({
                 <FiX className="text-sm" />
               </button>
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3 pr-5 sm:pr-6">
-                <div className="sm:col-span-8">
+                <div className={wearers.length > 0 ? 'sm:col-span-5' : 'sm:col-span-8'}>
                   <label className="block text-[10px] font-bold text-gray-500 mb-0.5">Description</label>
                   <input
                     type="text"
@@ -89,7 +99,22 @@ const OrderGarmentsSection = ({
                     className="w-full h-10 px-3 border border-gray-300 focus:border-[#DFAC43] rounded text-xs font-medium bg-white outline-none"
                   />
                 </div>
-                <div className="sm:col-span-4">
+                {wearers.length > 0 && (
+                  <div className="sm:col-span-4">
+                    <label className="block text-[10px] font-bold text-gray-500 mb-0.5">For</label>
+                    <select
+                      value={alt.wearer || ''}
+                      onChange={(e) => handleAlterationChange(index, 'wearer', e.target.value)}
+                      className="w-full h-10 px-3 border border-gray-300 focus:border-[#DFAC43] rounded text-xs sm:text-sm font-medium bg-white outline-none"
+                    >
+                      <option value="">{selectedCustomer?.name || 'Customer'} (Self)</option>
+                      {wearers.map(w => (
+                        <option key={w._id} value={w._id}>{w.name}{w.relation ? ` (${w.relation})` : ''}</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+                <div className={wearers.length > 0 ? 'sm:col-span-3' : 'sm:col-span-4'}>
                   <label className="block text-[10px] font-bold text-gray-500 mb-0.5">Price (Rs)</label>
                   <input
                     type="number"

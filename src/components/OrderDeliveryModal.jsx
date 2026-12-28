@@ -2,6 +2,8 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useDeliverOrder, useOrderPayments } from '../hooks/useOrder';
 import { useCustomerDues } from '../hooks/useCustomers';
 import { newIdempotencyKey } from '../utils/idempotency';
+import { defaultSelection, summarizeDelivery } from '../utils/orderDelivery';
+import DeliveryItemsPicker from './DeliveryItemsPicker';
 import { FiCheckCircle, FiX, FiAlertTriangle, FiCheck, FiInfo, FiCreditCard } from 'react-icons/fi';
 import DeliveryReceiptModal from './DeliveryReceiptModal';
 
@@ -26,7 +28,19 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
 
   const billTotal = Number(order.netAmount ?? order.totalAmount ?? 0);
   const advancePaid = Number(order.paidAmount ?? order.advancePaid ?? 0);
-  const currentOrderDue = Math.max(0, billTotal - advancePaid);
+
+  // Only the suits handed over now (and earlier) are payable; the rest stays open on the order
+  const [selectedIds, setSelectedIds] = useState(() => defaultSelection(order));
+  const delivery = summarizeDelivery(order, selectedIds);
+  const currentOrderDue = delivery.due;
+
+  const handleSelectionChange = (ids) => {
+    const { due } = summarizeDelivery(order, ids);
+    const credit = Math.min(availableCredit, due);
+    setSelectedIds(ids);
+    setCreditToUse(String(credit));
+    setBillReceived(String(Math.max(0, due - credit)));
+  };
 
   // States
   const [creditToUse, setCreditToUse] = useState(() => {
@@ -39,8 +53,7 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
   const [duesReceived, setDuesReceived] = useState('0');
   const [paymentMethod, setPaymentMethod] = useState('Cash');
   const [deliveryNote, setDeliveryNote] = useState('');
-  const [showSlipModal, setShowSlipModal] = useState(false);
-  const [settlementData, setSettlementData] = useState(null);
+  const [newDelivery, setNewDelivery] = useState(null); // its slip opens after saving
 
   // Auto-update credit/bill received if duesData finishes loading later
   useEffect(() => {
@@ -58,15 +71,21 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
   // Live calculations
   const totalCoveredForBill = numCreditToUse + numBillReceived;
   const orderUdhaar = Math.max(0, currentOrderDue - totalCoveredForBill);
-  const extraCredit = Math.max(0, totalCoveredForBill - currentOrderDue);
+  // Money above the due first stays on this order for its remaining suits, then becomes credit
+  const extraPaid = Math.max(0, totalCoveredForBill - currentOrderDue);
+  const keptOnOrder = Math.min(extraPaid, delivery.laterBalance);
+  const extraCredit = extraPaid - keptOnOrder;
 
   const previousDuesTotal = otherOpenOrders.reduce((acc, o) => acc + (Number(o.balanceAmount) || 0), 0);
   const previousDuesRemaining = Math.max(0, previousDuesTotal - numDuesReceived);
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (selectedIds.length === 0) return;
 
     const payload = {
+      suitIds: delivery.suitIds,
+      alterationIds: delivery.alterationIds,
       billReceived: numBillReceived,
       duesReceived: numDuesReceived,
       creditToUse: numCreditToUse,
@@ -84,37 +103,7 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
       data: payload
     }, {
       onSuccess: (response) => {
-        const breakdown = response?.deliveryBreakdown || {
-          billDue: currentOrderDue,
-          creditUsed: numCreditToUse,
-          billPaidNow: numBillReceived,
-          orderUdhaarRemaining: orderUdhaar,
-          duesReceived: numDuesReceived,
-          creditCreated: extraCredit,
-          newKhataBalance: orderUdhaar + previousDuesRemaining - extraCredit
-        };
-
-        setSettlementData({
-          receivedAmount: numBillReceived + numDuesReceived,
-          billReceived: numBillReceived,
-          duesReceived: numDuesReceived,
-          creditUsed: numCreditToUse,
-          orderUdhaar,
-          extraCredit,
-          paymentMethod,
-          breakdown: {
-            ...breakdown,
-            duesBreakdown: otherOpenOrders.map(o => ({
-              orderNumber: o.orderNumber,
-              deliveredAt: o.deliveredAt,
-              bookingDate: o.bookingDate,
-              balanceAmount: o.balanceAmount
-            }))
-          },
-          currentOrderRemaining: orderUdhaar,
-          previousDuesRemaining
-        });
-        setShowSlipModal(true);
+        setNewDelivery(response.order.deliveries.at(-1));
       }
     });
   };
@@ -122,7 +111,7 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
   return (
     <>
       <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4 font-sans overflow-y-auto">
-        <div className="bg-white rounded-lg shadow-2xl w-full max-w-lg overflow-hidden border border-gray-200 animate-scale-up my-4">
+        <div className="bg-white rounded shadow-2xl w-full max-w-lg overflow-hidden border border-gray-200 animate-scale-up my-4">
           
           {/* Modal Header */}
           <div className="bg-[#0F172A] text-white p-4 sm:p-5 flex justify-between items-center">
@@ -150,11 +139,11 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
             
             {/* Voided Payment Warning */}
             {voidedPayments.length > 0 && (
-              <div className="bg-red-50 border-2 border-red-300 rounded-lg p-3 space-y-2">
+              <div className="bg-red-50 border-2 border-red-300 rounded p-3 space-y-2">
                 <div className="flex items-center gap-2">
                   <FiAlertTriangle className="text-red-600 text-base shrink-0" />
                   <span className="text-[11px] font-black uppercase text-red-800 tracking-wider">
-                    ⚠ Payment Void Warning — Is Order Ka {voidedPayments.length} Payment Void Hua Tha
+                    Payment Void Warning — Is Order Ka {voidedPayments.length} Payment Void Hua Tha
                   </span>
                 </div>
                 {voidedPayments.map((vp, i) => (
@@ -182,6 +171,8 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
               </div>
             )}
 
+            <DeliveryItemsPicker order={order} selectedIds={selectedIds} onChange={handleSelectionChange} />
+
             {/* Section 1: Current Order Bill */}
             <div className="bg-slate-50 border border-slate-200 rounded p-3 space-y-2">
               <span className="text-[11px] font-black uppercase text-slate-800 tracking-wider block">
@@ -193,11 +184,11 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
                   <span className="font-bold text-gray-900 text-sm">Rs {billTotal.toLocaleString()}</span>
                 </div>
                 <div className="bg-white p-2 rounded border border-slate-200">
-                  <span className="text-[10px] text-gray-500 block">Advance Paid</span>
+                  <span className="text-[10px] text-gray-500 block">Paid So Far</span>
                   <span className="font-bold text-emerald-600 text-sm">Rs {advancePaid.toLocaleString()}</span>
                 </div>
                 <div className="bg-white p-2 rounded border border-slate-200">
-                  <span className="text-[10px] text-gray-500 block">Balance Due</span>
+                  <span className="text-[10px] text-gray-500 block">{delivery.remainingCount > 0 ? 'Due for Delivered Suits' : 'Balance Due'}</span>
                   <span className="font-black text-amber-600 text-sm">Rs {currentOrderDue.toLocaleString()}</span>
                 </div>
               </div>
@@ -329,6 +320,11 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
                   <span>Rs {orderUdhaar.toLocaleString()} remaining udhaar will be recorded on this order.</span>
                 </div>
               )}
+              {keptOnOrder > 0 && (
+                <div className="text-emerald-800 text-[11px]">
+                  Rs {keptOnOrder.toLocaleString()} will stay on this order as advance for the remaining suits.
+                </div>
+              )}
               {extraCredit > 0 && (
                 <div className="flex items-center gap-1.5 text-emerald-800 text-[11px]">
                   <FiCheck className="shrink-0" />
@@ -338,7 +334,9 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
               {orderUdhaar === 0 && extraCredit === 0 && (
                 <div className="flex items-center gap-1.5 text-green-800 text-[11px]">
                   <FiCheckCircle className="shrink-0" />
-                  <span>This order is fully paid! Zero remaining udhaar.</span>
+                  <span>{delivery.remainingCount > 0
+                    ? `Delivered suits are fully paid. ${delivery.remainingCount} item(s) still to deliver.`
+                    : 'This order is fully paid! Zero remaining udhaar.'}</span>
                 </div>
               )}
               {previousDuesRemaining > 0 && (
@@ -360,7 +358,7 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
               </button>
               <button
                 type="submit"
-                disabled={isPending}
+                disabled={isPending || selectedIds.length === 0}
                 className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] text-xs font-black px-5 py-2.5 rounded transition shadow flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <FiCheckCircle /> {isPending ? 'Processing...' : 'Confirm Delivery & Record Payment'}
@@ -372,12 +370,12 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
       </div>
 
       {/* DELIVERY & PAID RECEIPT SLIP MODAL */}
-      {showSlipModal && (
+      {newDelivery && (
         <DeliveryReceiptModal
           order={order}
-          settlementData={settlementData}
+          delivery={newDelivery}
           closeModal={() => {
-            setShowSlipModal(false);
+            setNewDelivery(null);
             closeModal();
           }}
         />

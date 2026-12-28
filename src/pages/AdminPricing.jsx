@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGetPricing, useAddPricing, useUpdatePricing, useDeletePricing } from '../hooks/usePricing';
 import Preloader from '../components/Preloader';
-import { FiEdit, FiTrash2, FiX } from 'react-icons/fi';
+import { FiEdit, FiPlus, FiTrash2, FiX } from 'react-icons/fi';
 
 const AdminPricing = () => {
   const { t } = useTranslation();
@@ -35,9 +35,9 @@ const AdminPricing = () => {
         </div>
         <button
           onClick={() => openModal()}
-          className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] px-4 py-2 rounded text-sm font-bold transition shadow-sm cursor-pointer"
+          className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] px-4 py-2 rounded text-sm font-bold transition shadow-sm cursor-pointer flex items-center gap-1.5"
         >
-          {t('pricing.addRate')}
+          <FiPlus className="text-base shrink-0" /> {t('pricing.addRate')}
         </button>
       </div>
 

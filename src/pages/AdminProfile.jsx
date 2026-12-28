@@ -1,3 +1,4 @@
+import { tr } from '../i18n/translate';
 import React, { useState, useEffect } from 'react';
 import { useGetAdminProfile, useUpdateAdminProfile } from '../hooks/useAuth';
 import { useGetShopSettings } from '../hooks/useShopSettings';
@@ -53,8 +54,8 @@ const AdminProfile = () => {
 
   const handleProfileSubmit = (e) => {
     e.preventDefault();
-    if (!name.trim()) return alert('Name is required');
-    if (!email.trim()) return alert('Email is required');
+    if (!name.trim()) return alert(tr('Name is required'));
+    if (!email.trim()) return alert(tr('Email is required'));
 
     updateProfile({ name, email });
   };
@@ -129,7 +130,7 @@ const AdminProfile = () => {
             {/* Top decorative stripe */}
             <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#0F172A] via-[#DFAC43] to-[#0F172A]"></div>
 
-            <div className="relative mx-auto w-24 h-24 rounded-full p-1 bg-gray-100 border-2 border-[#DFAC43] shadow-inner mb-4 flex items-center justify-center overflow-hidden">
+            <div className="relative mx-auto w-24 h-24 rounded p-1 bg-gray-100 border-2 border-[#DFAC43] shadow-inner mb-4 flex items-center justify-center overflow-hidden">
               <img 
                 src={shopSettings?.logoUrl || '/assets/BT_Logo.png'} 
                 alt="Admin Avatar" 

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import defaultLogo from '../assets/BT_Logo.png';
-import { useGetShopSettings } from '../hooks/useShopSettings';
+import SalarySlipPrintModal from '../components/SalarySlipPrintModal';
 import Pagination from '../components/Pagination';
 import { formatPhone } from '../utils/formatters';
 import { validatePassword } from '../utils/validators';
@@ -31,10 +30,11 @@ import {
   FiMapPin,
   FiBook,
   FiTrendingUp,
-  FiCheckCircle,
   FiClock,
-  FiPrinter
+  FiFileText,
+  FiTruck
 } from 'react-icons/fi';
+import { FaMoneyBillWave } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
 
@@ -131,14 +131,14 @@ const AdminWorkers = () => {
             <input 
               type="text" 
               placeholder={t('workers.searchWorker')} 
-              className="w-full pl-10 pr-8 py-2 border-2 border-gray-100 focus:border-black rounded-lg outline-none transition text-xs sm:text-sm"
+              className="w-full pl-10 pr-8 py-2 border-2 border-gray-100 focus:border-black rounded outline-none transition text-xs sm:text-sm"
               value={searchTerm}
               onChange={handleSearchChange}
             />
             {searchTerm && (
               <button 
                 onClick={() => { setSearchTerm(''); setCurrentPage(1); }}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-black p-0.5 rounded-full cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-black p-0.5 rounded cursor-pointer"
                 title={t('common.clear')}
               >
                 <FiX className="text-xs" />
@@ -158,7 +158,7 @@ const AdminWorkers = () => {
       {isLoading ? (
         <div className="text-center py-20 text-gray-500 font-medium">{t('common.loading')}</div>
       ) : filteredWorkers.length === 0 ? (
-        <div className="text-center py-20 bg-gray-50 border-2 border-dashed border-gray-200 rounded-xl">
+        <div className="text-center py-20 bg-gray-50 border-2 border-dashed border-gray-200 rounded">
           <p className="text-gray-500 mb-2">{t('workers.noWorkersFound')}</p>
         </div>
       ) : (
@@ -187,10 +187,10 @@ const AdminWorkers = () => {
                           <img
                             src={worker.profileImage.url} 
                             alt={worker.name} 
-                            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-gray-200 shadow-xs shrink-0" 
+                            className="w-9 h-9 sm:w-10 sm:h-10 rounded object-cover border border-gray-200 shadow-xs shrink-0" 
                           />
                         ) : (
-                          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#0F172A] text-[#DFAC43] flex items-center justify-center text-xs sm:text-sm font-black uppercase shadow-xs shrink-0">
+                          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center text-xs sm:text-sm font-black uppercase shadow-xs shrink-0">
                             {worker.name ? worker.name[0] : 'W'}
                           </div>
                         )}
@@ -246,10 +246,10 @@ const AdminWorkers = () => {
                         {/* Advance Manage button */}
                         <button 
                           onClick={() => openAdvanceModal(worker)} 
-                          className="bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold px-2.5 py-1.5 rounded text-xs transition border border-amber-200 cursor-pointer"
+                          className="bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold px-2.5 py-1.5 rounded text-xs transition border border-amber-200 inline-flex items-center gap-1 cursor-pointer"
                           title="Manage Advance Amount"
                         >
-                          ± {t('workers.advanceTaken')}
+                          <FaMoneyBillWave className="shrink-0" /> {t('workers.advanceTaken')}
                         </button>
                       </div>
                     </td>
@@ -273,7 +273,7 @@ const AdminWorkers = () => {
                       <img
                         src={worker.profileImage.url} 
                         alt={worker.name} 
-                        className="w-11 h-11 rounded-full object-cover border border-gray-200 shadow-xs shrink-0" 
+                        className="w-11 h-11 rounded object-cover border border-gray-200 shadow-xs shrink-0" 
                       />
                     ) : (
                       <div className="w-11 h-11 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center text-sm font-black uppercase shadow-xs shrink-0">
@@ -327,7 +327,7 @@ const AdminWorkers = () => {
                     onClick={() => openAdvanceModal(worker)} 
                     className="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-950 font-bold py-2 rounded text-xs transition border border-amber-200 flex items-center justify-center gap-1 cursor-pointer"
                   >
-                    ± Advance
+                    <FaMoneyBillWave className="shrink-0" /> Advance
                   </button>
                 </div>
 
@@ -397,7 +397,6 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
     phone: initialWorker?.phone ? formatPhone(initialWorker.phone) : '',
     password: '',
     perSuitWage: initialWorker?.perSuitWage || '',
-    advanceAmount: initialWorker?.advanceAmount || '0',
     address: initialWorker?.address || '',
     specialization: initialWorker?.specialization || 'Complete Suit Stitcher',
     isActive: initialWorker?.isActive !== undefined ? initialWorker.isActive : true,
@@ -416,7 +415,6 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
         phone: initialWorker.phone ? formatPhone(initialWorker.phone) : '',
         password: '',
         perSuitWage: initialWorker.perSuitWage || '',
-        advanceAmount: initialWorker.advanceAmount || '0',
         address: initialWorker.address || '',
         specialization: initialWorker.specialization || 'Complete Suit Stitcher',
         isActive: initialWorker.isActive !== undefined ? initialWorker.isActive : true,
@@ -459,7 +457,6 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
       payload.append('password', formData.password);
     }
     payload.append('perSuitWage', formData.perSuitWage);
-    payload.append('advanceAmount', formData.advanceAmount);
     payload.append('address', formData.address);
     payload.append('specialization', formData.specialization);
     payload.append('isActive', formData.isActive);
@@ -478,7 +475,6 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
           name: formData.name,
           phone: formData.phone,
           perSuitWage: Number(formData.perSuitWage),
-          advanceAmount: Number(formData.advanceAmount),
           address: formData.address,
           specialization: formData.specialization,
           isActive: formData.isActive,
@@ -499,7 +495,7 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
         {/* MODAL HEADER */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-3.5 sm:p-5 border-b border-gray-800 bg-[#0F172A] text-white gap-2.5 sm:gap-3 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#DFAC43] text-[#0F172A] flex items-center justify-center text-lg font-black shrink-0">
+            <div className="w-9 h-9 rounded bg-[#DFAC43] text-[#0F172A] flex items-center justify-center text-lg font-black shrink-0">
               <FiUser />
             </div>
             <div>
@@ -550,7 +546,7 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
             <button 
               type="button"
               onClick={closeModal} 
-              className="p-1.5 text-gray-400 hover:text-white transition rounded-full hover:bg-gray-800 cursor-pointer"
+              className="p-1.5 text-gray-400 hover:text-white transition rounded hover:bg-gray-800 cursor-pointer"
             >
               <FiX className="text-xl" />
             </button>
@@ -572,14 +568,14 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
                     <img
                       src={worker.profileImage.url} 
                       alt={worker.name} 
-                      className="w-20 h-20 rounded-full object-cover border-2 border-[#DFAC43] shadow-md" 
+                      className="w-20 h-20 rounded object-cover border-2 border-[#DFAC43] shadow-md" 
                     />
                   ) : (
-                    <div className="w-20 h-20 rounded-full bg-[#0F172A] text-[#DFAC43] flex items-center justify-center text-2xl font-black uppercase shadow-md border-2 border-[#DFAC43]">
+                    <div className="w-20 h-20 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center text-2xl font-black uppercase shadow-md border-2 border-[#DFAC43]">
                       {worker.name ? worker.name[0] : 'W'}
                     </div>
                   )}
-                  <span className={`absolute bottom-0 right-0 w-5 h-5 rounded-full border-2 border-white flex items-center justify-center ${
+                  <span className={`absolute bottom-0 right-0 w-5 h-5 rounded border-2 border-white flex items-center justify-center ${
                     worker.isActive ? 'bg-green-500' : 'bg-red-500'
                   }`} title={worker.isActive ? 'Active Worker' : 'Inactive Worker'} />
                 </div>
@@ -653,7 +649,7 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
                         ? 'bg-amber-50 border-amber-300 text-amber-900' 
                         : 'bg-gray-100 border-gray-200 text-gray-500'
                     }`}>
-                      <span className="text-sm">📝</span>
+                      <FiFileText className="text-base shrink-0" />
                       <div>
                         <p className="font-bold text-[11px]">Book / Create Orders</p>
                         <p className="text-[9px] opacity-75">{worker.canCreateOrder ? 'Allowed on Portal' : 'No Permission'}</p>
@@ -665,7 +661,7 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
                         ? 'bg-emerald-50 border-emerald-300 text-emerald-900' 
                         : 'bg-gray-100 border-gray-200 text-gray-500'
                     }`}>
-                      <span className="text-sm">🚚</span>
+                      <FiTruck className="text-base shrink-0" />
                       <div>
                         <p className="font-bold text-[11px]">Deliver & Cash Collection</p>
                         <p className="text-[9px] opacity-75">{worker.canDeliverOrder ? 'Allowed on Portal' : 'No Permission'}</p>
@@ -707,7 +703,7 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
                   }}
                   className="bg-amber-50 hover:bg-amber-100 text-amber-950 font-bold p-2.5 rounded text-xs transition flex items-center justify-center gap-2 border border-amber-200 cursor-pointer"
                 >
-                  ± Manage Worker Advance
+                  <FaMoneyBillWave className="shrink-0" /> Manage Worker Advance
                 </button>
               </div>
 
@@ -722,10 +718,10 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
                   <img
                     src={previewImage} 
                     alt="Preview" 
-                    className="w-16 h-16 rounded-full object-cover border-2 border-[#DFAC43] shadow-xs shrink-0" 
+                    className="w-16 h-16 rounded object-cover border-2 border-[#DFAC43] shadow-xs shrink-0" 
                   />
                 ) : (
-                  <div className="w-16 h-16 rounded-full bg-[#0F172A] text-[#DFAC43] flex items-center justify-center text-xl font-black uppercase shrink-0">
+                  <div className="w-16 h-16 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center text-xl font-black uppercase shrink-0">
                     {formData.name ? formData.name[0] : 'W'}
                   </div>
                 )}
@@ -972,7 +968,6 @@ const WorkerFormModal = ({ worker, closeModal }) => {
     phone: worker?.phone ? formatPhone(worker.phone) : '',
     password: '', // Password is required on create, optional on edit
     perSuitWage: worker?.perSuitWage || '',
-    advanceAmount: worker?.advanceAmount || '0',
     address: worker?.address || '',
     specialization: worker?.specialization || 'Complete Suit Stitcher',
     isActive: worker?.isActive !== undefined ? worker.isActive : true,
@@ -1019,7 +1014,6 @@ const WorkerFormModal = ({ worker, closeModal }) => {
       payload.append('password', formData.password);
     }
     payload.append('perSuitWage', formData.perSuitWage);
-    payload.append('advanceAmount', formData.advanceAmount);
     payload.append('address', formData.address);
     payload.append('specialization', formData.specialization);
     payload.append('isActive', formData.isActive);
@@ -1049,7 +1043,7 @@ const WorkerFormModal = ({ worker, closeModal }) => {
           <h2 className="text-xl font-black text-black">
             {isEditMode ? `Edit Karigar: ${worker.name}` : 'Create Karigar Profile'}
           </h2>
-          <button onClick={closeModal} className="p-2 text-gray-400 hover:text-black transition rounded-full hover:bg-gray-200">
+          <button onClick={closeModal} className="p-2 text-gray-400 hover:text-black transition rounded hover:bg-gray-200">
             <FiX className="text-xl" />
           </button>
         </div>
@@ -1067,7 +1061,7 @@ const WorkerFormModal = ({ worker, closeModal }) => {
                     required 
                     type="text" 
                     name="name" 
-                    className="w-full pl-10 pr-3 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none font-semibold text-sm" 
+                    className="w-full pl-10 pr-3 py-2 border-2 border-gray-200 focus:border-black rounded outline-none font-semibold text-sm" 
                     value={formData.name} 
                     onChange={handleInputChange} 
                   />
@@ -1083,7 +1077,7 @@ const WorkerFormModal = ({ worker, closeModal }) => {
                     type="tel" 
                     name="phone" 
                     placeholder="e.g. 03001234567"
-                    className="w-full pl-10 pr-3 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none font-semibold text-sm" 
+                    className="w-full pl-10 pr-3 py-2 border-2 border-gray-200 focus:border-black rounded outline-none font-semibold text-sm" 
                     value={formData.phone} 
                     onChange={handleInputChange} 
                   />
@@ -1104,7 +1098,7 @@ const WorkerFormModal = ({ worker, closeModal }) => {
                     type="text" 
                     name="password" 
                     placeholder="Set simple login pin/pass"
-                    className="w-full pl-10 pr-3 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none font-semibold text-sm" 
+                    className="w-full pl-10 pr-3 py-2 border-2 border-gray-200 focus:border-black rounded outline-none font-semibold text-sm" 
                     value={formData.password} 
                     onChange={handleInputChange} 
                   />
@@ -1116,13 +1110,13 @@ const WorkerFormModal = ({ worker, closeModal }) => {
                 <input 
                   type="file" 
                   accept="image/*" 
-                  className="w-full px-2 py-1 border-2 border-gray-200 rounded-lg outline-none text-xs file:mr-4 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:bg-gray-100 hover:file:bg-gray-200" 
+                  className="w-full px-2 py-1 border-2 border-gray-200 rounded outline-none text-xs file:mr-4 file:py-1 file:px-2.5 file:rounded file:border-0 file:bg-gray-100 hover:file:bg-gray-200" 
                   onChange={handleFileChange} 
                 />
               </div>
             </div>
             {/* Financial Details */}
-            <div className="bg-gray-55 p-4 rounded-xl border border-gray-100 bg-gray-50">
+            <div className="bg-gray-55 p-4 rounded border border-gray-100 bg-gray-50">
               <div>
                 <label className="block text-xs font-bold text-gray-500 mb-1">Stitching Wage (Rs/Suit)</label>
                 <div className="relative">
@@ -1133,7 +1127,7 @@ const WorkerFormModal = ({ worker, closeModal }) => {
                     name="perSuitWage" 
                     min="0"
                     placeholder="e.g. 800"
-                    className="w-full pl-12 pr-3 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none font-bold text-sm" 
+                    className="w-full pl-12 pr-3 py-2 border-2 border-gray-200 focus:border-black rounded outline-none font-bold text-sm" 
                     value={formData.perSuitWage} 
                     onChange={handleInputChange} 
                   />
@@ -1150,7 +1144,7 @@ const WorkerFormModal = ({ worker, closeModal }) => {
                   <select 
                     name="specialization" 
                     required
-                    className="w-full pl-10 pr-3 py-2.5 border-2 border-gray-200 focus:border-black rounded-lg outline-none font-bold text-xs bg-white" 
+                    className="w-full pl-10 pr-3 py-2.5 border-2 border-gray-200 focus:border-black rounded outline-none font-bold text-xs bg-white" 
                     value={formData.specialization} 
                     onChange={handleInputChange} 
                   >
@@ -1171,7 +1165,7 @@ const WorkerFormModal = ({ worker, closeModal }) => {
                     type="text" 
                     name="address" 
                     placeholder="Residential Address"
-                    className="w-full pl-10 pr-3 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none font-semibold text-sm" 
+                    className="w-full pl-10 pr-3 py-2 border-2 border-gray-200 focus:border-black rounded outline-none font-semibold text-sm" 
                     value={formData.address} 
                     onChange={handleInputChange} 
                   />
@@ -1180,7 +1174,7 @@ const WorkerFormModal = ({ worker, closeModal }) => {
             </div>
 
             {/* Portal Permissions & Status */}
-            <div className="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-3">
+            <div className="bg-gray-50 p-4 rounded border border-gray-200 space-y-3">
               <p className="text-xs font-black text-gray-900">Portal Permissions (اختیارات):</p>
               
               <div className="flex items-start gap-2">
@@ -1233,11 +1227,11 @@ const WorkerFormModal = ({ worker, closeModal }) => {
           </form>
         </div>
 
-        <div className="p-6 border-t border-gray-100 bg-gray-50/50 rounded-b-xl flex justify-end gap-3">
+        <div className="p-6 border-t border-gray-100 bg-gray-50/50 rounded-b flex justify-end gap-3">
           <button 
             type="button" 
             onClick={closeModal} 
-            className="px-6 py-2 text-gray-600 font-bold hover:bg-gray-200 rounded-lg transition text-sm"
+            className="px-6 py-2 text-gray-600 font-bold hover:bg-gray-200 rounded transition text-sm"
           >
             Cancel
           </button>
@@ -1245,7 +1239,7 @@ const WorkerFormModal = ({ worker, closeModal }) => {
             type="submit" 
             form="workerForm" 
             disabled={isPending} 
-            className="bg-[#D4AF37] hover:bg-black text-black hover:text-[#D4AF37] px-8 py-2.5 font-black rounded-lg transition shadow-md text-sm"
+            className="bg-[#D4AF37] hover:bg-black text-black hover:text-[#D4AF37] px-8 py-2.5 font-black rounded transition shadow-md text-sm"
           >
             {isPending ? 'Saving...' : 'Save Karigar'}
           </button>
@@ -1295,7 +1289,7 @@ const WorkerAdvanceModal = ({ worker, closeModal }) => {
             <h2 className="text-lg font-black text-black">Record Advance (Kharcha): {worker.name}</h2>
             <p className="text-xs text-gray-500 font-bold mt-0.5">Current Advance Balance: Rs {worker.advanceAmount}</p>
           </div>
-          <button onClick={closeModal} className="p-2 text-gray-400 hover:text-black transition rounded-full hover:bg-gray-200">
+          <button onClick={closeModal} className="p-2 text-gray-400 hover:text-black transition rounded hover:bg-gray-200">
             <FiX className="text-xl" />
           </button>
         </div>
@@ -1312,7 +1306,7 @@ const WorkerAdvanceModal = ({ worker, closeModal }) => {
                 type="number" 
                 min="1"
                 placeholder="e.g. 500"
-                className="w-full pl-12 pr-3 py-3 border-2 border-gray-200 focus:border-black rounded-lg outline-none font-black text-lg" 
+                className="w-full pl-12 pr-3 py-3 border-2 border-gray-200 focus:border-black rounded outline-none font-black text-lg" 
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
               />
@@ -1325,7 +1319,7 @@ const WorkerAdvanceModal = ({ worker, closeModal }) => {
             <input 
               required
               type="date"
-              className="w-full px-3 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none font-bold text-sm bg-white"
+              className="w-full px-3 py-2 border-2 border-gray-200 focus:border-black rounded outline-none font-bold text-sm bg-white"
               value={date}
               onChange={(e) => setDate(e.target.value)}
             />
@@ -1337,7 +1331,7 @@ const WorkerAdvanceModal = ({ worker, closeModal }) => {
             <input 
               type="text"
               placeholder="e.g. Daily kharcha, emergency cash"
-              className="w-full px-3 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none font-semibold text-sm"
+              className="w-full px-3 py-2 border-2 border-gray-200 focus:border-black rounded outline-none font-semibold text-sm"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
             />
@@ -1347,14 +1341,14 @@ const WorkerAdvanceModal = ({ worker, closeModal }) => {
             <button 
               type="button" 
               onClick={closeModal} 
-              className="px-4 py-2.5 text-gray-500 font-bold hover:bg-gray-100 rounded-lg transition text-xs"
+              className="px-4 py-2.5 text-gray-500 font-bold hover:bg-gray-100 rounded transition text-xs"
             >
               Cancel
             </button>
             <button 
               type="submit" 
               disabled={isPending}
-              className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded-lg font-bold transition text-xs"
+              className="bg-black hover:bg-gray-800 text-white px-6 py-2.5 rounded font-bold transition text-xs"
             >
               {isPending ? 'Logging Kharcha...' : 'Save Advance'}
             </button>
@@ -1710,13 +1704,13 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
           {/* CALCULATOR TAB */}
           {activeSubTab === 'calculator' && (
             <div className="space-y-6">
-              <form onSubmit={handleCalculate} className="grid grid-cols-1 md:grid-cols-3 items-end gap-4 bg-gray-55 p-4 rounded-xl border border-gray-150 bg-gray-50">
+              <form onSubmit={handleCalculate} className="grid grid-cols-1 md:grid-cols-3 items-end gap-4 bg-gray-55 p-4 rounded border border-gray-150 bg-gray-50">
                 <div>
                   <label className="block text-xs font-bold text-gray-500 mb-1">Start Date</label>
                   <input
                     type="date"
                     required
-                    className="w-full px-3 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none font-bold text-xs"
+                    className="w-full px-3 py-2 border-2 border-gray-200 focus:border-black rounded outline-none font-bold text-xs"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
                   />
@@ -1726,7 +1720,7 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
                   <input
                     type="date"
                     required
-                    className="w-full px-3 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none font-bold text-xs"
+                    className="w-full px-3 py-2 border-2 border-gray-200 focus:border-black rounded outline-none font-bold text-xs"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
                   />
@@ -1734,7 +1728,7 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
                 <button
                   type="submit"
                   disabled={calculateSalaryMutation.isPending}
-                  className="bg-black hover:bg-gray-800 text-white font-bold py-2 px-4 rounded-lg text-xs uppercase tracking-wider shadow cursor-pointer"
+                  className="bg-black hover:bg-gray-800 text-white font-bold py-2 px-4 rounded text-xs uppercase tracking-wider shadow cursor-pointer"
                 >
                   {calculateSalaryMutation.isPending ? 'Calculating...' : 'Calculate Wages'}
                 </button>
@@ -1743,11 +1737,11 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
               {calcResult && (
                 <div className="border border-gray-200 rounded p-6 bg-white shadow-sm space-y-6">
                   <div className="grid grid-cols-3 gap-4 text-center animate-fade-in">
-                    <div className="bg-green-50 p-4 border border-green-100 rounded-xl">
+                    <div className="bg-green-50 p-4 border border-green-100 rounded">
                       <span className="text-[10px] text-gray-400 font-bold uppercase block">Total Stitching Credit</span>
                       <span className="text-xl font-black text-green-700 font-sans">Rs {calcResult.totalEarned}</span>
                     </div>
-                    <div className="bg-red-50 p-4 border border-red-100 rounded-xl">
+                    <div className="bg-red-50 p-4 border border-red-100 rounded">
                       <span className="text-[10px] text-gray-400 font-bold uppercase block">Advances Deducted</span>
                       <span className="text-xl font-black text-red-700 font-sans">
                         Rs {calcResult.deductedAdvance ?? calcResult.totalAdvance}
@@ -1758,14 +1752,14 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
                         </span>
                       )}
                     </div>
-                    <div className="bg-blue-50 p-4 border border-blue-100 rounded-xl">
+                    <div className="bg-blue-50 p-4 border border-blue-100 rounded">
                       <span className="text-[10px] text-gray-400 font-bold uppercase block">Net Salary Payout</span>
                       <span className="text-xl font-black text-blue-700 font-sans">Rs {calcResult.netPaid}</span>
                     </div>
                   </div>
 
                   {(calcResult.carryForwardAdvance || 0) > 0 && (
-                    <div className="bg-amber-50 border border-amber-300 rounded-lg p-3 text-xs text-amber-900 font-semibold">
+                    <div className="bg-amber-50 border border-amber-300 rounded p-3 text-xs text-amber-900 font-semibold">
                       {calcResult.totalEarned <= 0
                         ? `No suit earnings in this period to deduct advance from. Full advance of Rs ${calcResult.carryForwardAdvance.toLocaleString()} remains pending.`
                         : `Advance exceeds earnings: Rs ${(calcResult.deductedAdvance ?? 0).toLocaleString()} will be deducted from wages and remaining Rs ${calcResult.carryForwardAdvance.toLocaleString()} will automatically carry forward as pending advance.`}
@@ -1811,7 +1805,7 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
                       <input
                         type="text"
                         placeholder="e.g. Settle wages for June first fortnight"
-                        className="w-full px-3 py-2 border border-gray-200 focus:border-black rounded-lg outline-none text-xs"
+                        className="w-full px-3 py-2 border border-gray-200 focus:border-black rounded outline-none text-xs"
                         value={paymentNotes}
                         onChange={(e) => setPaymentNotes(e.target.value)}
                       />
@@ -1819,7 +1813,7 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
                     <button
                       onClick={handlePaySalary}
                       disabled={paySalaryMutation.isPending || (calcResult.totalEarned <= 0 && calcResult.totalAdvance > 0)}
-                      className="bg-green-600 hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-black py-2.5 px-6 rounded-lg text-xs uppercase tracking-wider shadow whitespace-nowrap cursor-pointer"
+                      className="bg-green-600 hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-black py-2.5 px-6 rounded text-xs uppercase tracking-wider shadow whitespace-nowrap cursor-pointer"
                     >
                       {paySalaryMutation.isPending ? 'Processing...' : 'Mark Paid & Archive'}
                     </button>
@@ -1896,7 +1890,7 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
         )}
 
         {viewingPayment && (
-          <PaymentReceiptModal
+          <SalarySlipPrintModal
             payment={viewingPayment}
             worker={worker}
             closeModal={() => setViewingPayment(null)}
@@ -1945,7 +1939,7 @@ const EditLedgerModal = ({ entry, closeModal, refetchLedger, refetchDetails }) =
       <div className="bg-white rounded shadow-2xl w-full max-w-md border border-gray-150 overflow-hidden">
         <div className="flex justify-between items-center p-5 border-b border-gray-100 bg-gray-50/50">
           <h3 className="text-sm font-black text-black uppercase tracking-wider">Edit Ledger Entry</h3>
-          <button onClick={closeModal} className="p-1.5 text-gray-400 hover:text-black transition rounded-full hover:bg-gray-200">
+          <button onClick={closeModal} className="p-1.5 text-gray-400 hover:text-black transition rounded hover:bg-gray-200">
             <FiX className="text-lg" />
           </button>
         </div>
@@ -1957,7 +1951,7 @@ const EditLedgerModal = ({ entry, closeModal, refetchLedger, refetchDetails }) =
               required
               type="number"
               min="0"
-              className="w-full px-3 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none font-bold text-sm"
+              className="w-full px-3 py-2 border-2 border-gray-200 focus:border-black rounded outline-none font-bold text-sm"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
             />
@@ -1968,7 +1962,7 @@ const EditLedgerModal = ({ entry, closeModal, refetchLedger, refetchDetails }) =
             <input
               required
               type="date"
-              className="w-full px-3 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none font-bold text-sm bg-white"
+              className="w-full px-3 py-2 border-2 border-gray-200 focus:border-black rounded outline-none font-bold text-sm bg-white"
               value={date}
               onChange={(e) => setDate(e.target.value)}
             />
@@ -1979,7 +1973,7 @@ const EditLedgerModal = ({ entry, closeModal, refetchLedger, refetchDetails }) =
             <input
               required
               type="text"
-              className="w-full px-3 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none font-semibold text-sm"
+              className="w-full px-3 py-2 border-2 border-gray-200 focus:border-black rounded outline-none font-semibold text-sm"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
             />
@@ -1989,327 +1983,19 @@ const EditLedgerModal = ({ entry, closeModal, refetchLedger, refetchDetails }) =
             <button
               type="button"
               onClick={closeModal}
-              className="px-4 py-2 text-gray-500 font-bold hover:bg-gray-100 rounded-lg transition text-xs"
+              className="px-4 py-2 text-gray-500 font-bold hover:bg-gray-100 rounded transition text-xs"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isPending}
-              className="bg-black hover:bg-gray-800 text-white px-5 py-2 rounded-lg font-bold transition text-xs"
+              className="bg-black hover:bg-gray-800 text-white px-5 py-2 rounded font-bold transition text-xs"
             >
               {isPending ? 'Saving...' : 'Save Changes'}
             </button>
           </div>
         </form>
-      </div>
-    </div>
-  );
-};
-
-// -------------------------------------------------------------
-// COMPONENT: PAYMENT INVOICE RECEIPT MODAL (PRINT FRIENDLY)
-// -------------------------------------------------------------
-// COMPONENT: PAYMENT INVOICE RECEIPT MODAL (PRINT FRIENDLY - ADMIN)
-// -------------------------------------------------------------
-const PaymentReceiptModal = ({ payment, worker, closeModal }) => {
-  const { data: shopSettings } = useGetShopSettings();
-  const [paperSize, setPaperSize] = useState('80mm'); // '56mm' | '80mm' | 'a4'
-
-  const currentLogo = shopSettings?.logoUrl || defaultLogo;
-  const shopName = shopSettings?.shopName || 'Balouch Tailors';
-  const tagline = shopSettings?.tagline || 'Gents Shalwar Qameez Specialist';
-  const proprietor = shopSettings?.proprietor || 'Zubair Balouch';
-  const primaryPhone = shopSettings?.primaryPhone || '0313-4389192';
-  const secondaryPhone = shopSettings?.secondaryPhone || '0306-7379919';
-  const address = shopSettings?.address || 'Hazori Bagh Road, Street 1, Muhallah Muhammadi, Near Peer Muhammad Murad Masjid, Multan';
-
-  const receiptNum = `#SR-${payment._id.substring(payment._id.length - 6).toUpperCase()}`;
-
-  const handlePrint = () => {
-    try {
-      const originalTitle = document.title;
-      document.title = `SalaryReceipt_${receiptNum}`;
-      window.print();
-      setTimeout(() => {
-        document.title = originalTitle;
-      }, 1500);
-    } catch (err) {
-      console.error('Print error:', err);
-      window.print();
-    }
-  };
-
-  const containerWidthClass = 
-    paperSize === '56mm' ? 'w-[56mm] max-w-[56mm] text-[10px] p-2.5' :
-    paperSize === '80mm' ? 'w-[80mm] max-w-[80mm] text-xs p-4' :
-    'w-full max-w-xl text-xs p-6';
-
-  return (
-    <div className="fixed inset-0 z-80 flex items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4 font-sans overflow-y-auto">
-      
-      {/* Print Specific CSS */}
-      <style>{`
-        @media print {
-          @page {
-            size: ${paperSize === '56mm' ? '56mm auto' : paperSize === '80mm' ? '80mm auto' : 'A4 portrait'};
-            margin: ${paperSize === '56mm' ? '0mm' : paperSize === '80mm' ? '0mm' : '8mm'};
-          }
-          *, *:before, *:after {
-            box-shadow: none !important;
-            text-shadow: none !important;
-          }
-          html, body {
-            background: #ffffff !important;
-            color: #000000 !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            width: 100% !important;
-            height: auto !important;
-            overflow: visible !important;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-          }
-          header, nav, aside, footer, .no-print, .Toastify {
-            display: none !important;
-          }
-          body * {
-            visibility: hidden !important;
-          }
-          #admin-salary-payment-slip, #admin-salary-payment-slip * {
-            visibility: visible !important;
-          }
-          #admin-salary-payment-slip {
-            position: absolute !important;
-            left: 0 !important;
-            top: 0 !important;
-            right: 0 !important;
-            margin: 0 auto !important;
-            box-shadow: none !important;
-            border: none !important;
-            width: ${paperSize === '56mm' ? '54mm' : paperSize === '80mm' ? '76mm' : '100%'} !important;
-            max-width: ${paperSize === '56mm' ? '54mm' : paperSize === '80mm' ? '76mm' : '100%'} !important;
-            padding: ${paperSize === '56mm' ? '1.5mm' : paperSize === '80mm' ? '2.5mm' : '0mm'} !important;
-            background: #ffffff !important;
-          }
-        }
-      `}</style>
-
-      <div className="bg-white rounded shadow-2xl max-w-2xl w-full border overflow-hidden flex flex-col max-h-[92vh] animate-scale-up">
-        
-        {/* TOP CONTROLS BAR (SCREEN ONLY) */}
-        <div className="bg-[#0F172A] text-white p-4 flex flex-wrap justify-between items-center gap-3 no-print">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-5 bg-[#DFAC43] rounded"></span>
-            <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-1.5">
-              <FiPrinter className="text-[#DFAC43]" /> Salary Payment Receipt Details
-            </h3>
-          </div>
-
-          <div className="flex items-center gap-2">
-            {/* Paper Size Selector */}
-            <div className="flex bg-gray-800 p-0.5 rounded border border-gray-700 text-xs">
-              <button
-                type="button"
-                onClick={() => setPaperSize('56mm')}
-                className={`px-2.5 py-1 rounded font-bold transition cursor-pointer ${
-                  paperSize === '56mm' ? 'bg-[#DFAC43] text-[#0F172A]' : 'text-gray-300 hover:text-white'
-                }`}
-              >
-                56mm
-              </button>
-              <button
-                type="button"
-                onClick={() => setPaperSize('80mm')}
-                className={`px-2.5 py-1 rounded font-bold transition cursor-pointer ${
-                  paperSize === '80mm' ? 'bg-[#DFAC43] text-[#0F172A]' : 'text-gray-300 hover:text-white'
-                }`}
-              >
-                80mm
-              </button>
-              <button
-                type="button"
-                onClick={() => setPaperSize('a4')}
-                className={`px-2.5 py-1 rounded font-bold transition cursor-pointer ${
-                  paperSize === 'a4' ? 'bg-[#DFAC43] text-[#0F172A]' : 'text-gray-300 hover:text-white'
-                }`}
-              >
-                A4 (Standard)
-              </button>
-            </div>
-{/* 
-            <button
-              type="button"
-              onClick={handlePrint}
-              className="bg-[#DFAC43] hover:bg-yellow-500 text-[#0F172A] font-black text-xs px-3.5 py-1.5 rounded transition flex items-center gap-1.5 cursor-pointer shadow"
-            >
-              <FiPrinter /> Print Slip
-            </button> */}
-
-            <button
-              type="button"
-              onClick={closeModal}
-              className="text-gray-400 hover:text-white p-1 text-xl leading-none transition cursor-pointer"
-            >
-              <FiX />
-            </button>
-          </div>
-        </div>
-
-        {/* PRINTABLE SLIP CONTAINER */}
-        <div className="p-4 sm:p-6 overflow-y-auto flex-1 bg-gray-100 flex justify-center items-start">
-          <div 
-            id="admin-salary-payment-slip"
-            className={`bg-white shadow-md border border-gray-300 text-black rounded space-y-3 ${containerWidthClass}`}
-          >
-            {/* SLIP BRAND HEADER */}
-            <div className="text-center space-y-1 pb-2.5 border-b-2 border-black">
-              {currentLogo && (
-                <div className="flex justify-center mb-1">
-                  <img 
-                    src={currentLogo} 
-                    alt={shopName} 
-                    className={paperSize === '56mm' ? 'h-8 max-w-[90px] object-contain' : paperSize === '80mm' ? 'h-10 max-w-[120px] object-contain' : 'h-12 max-w-[140px] object-contain'} 
-                  />
-                </div>
-              )}
-              
-              <h2 className={`font-black tracking-wider uppercase text-black leading-tight ${
-                paperSize === '56mm' ? 'text-xs sm:text-sm' : paperSize === '80mm' ? 'text-base sm:text-lg' : 'text-xl sm:text-2xl'
-              }`}>
-                {shopName}
-              </h2>
-              
-              <p className={`font-bold tracking-widest text-gray-500 uppercase -mt-0.5 ${
-                paperSize === '56mm' ? 'text-[7px]' : paperSize === '80mm' ? 'text-[8px]' : 'text-xs'
-              }`}>
-                {tagline}
-              </p>
-              
-              <div className="pt-1">
-                <span className="inline-block bg-[#0F172A] text-white text-[9px] sm:text-[10px] font-black px-3 py-0.5 uppercase tracking-widest rounded-xs">
-                  KARIGAR SALARY PAYMENT RECEIPT
-                </span>
-              </div>
-            </div>
-
-            {/* RECEIPT & SETTLEMENT METADATA */}
-            <div className="py-2 border-b border-dashed border-gray-400 space-y-1 text-[11px]">
-              <div className="flex justify-between font-bold">
-                <span className="text-gray-600">Receipt No:</span>
-                <span className="font-black font-sans bg-gray-100 px-1.5 py-0.2 rounded border border-gray-300">
-                  {receiptNum}
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-600">Payment Date:</span>
-                <span className="font-black font-sans text-gray-900">{new Date(payment.paymentDate).toLocaleDateString()}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-600">Settlement Period:</span>
-                <span className="font-bold font-sans">
-                  {new Date(payment.startDate).toLocaleDateString()} - {new Date(payment.endDate).toLocaleDateString()}
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-600">Karigar Name:</span>
-                <span className="font-black text-gray-900">{worker.name}</span>
-              </div>
-              {worker.specialization && (
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Specialization:</span>
-                  <span className="font-bold text-gray-800">{worker.specialization}</span>
-                </div>
-              )}
-            </div>
-
-            {/* WAGES & DEDUCTIONS SUMMARY TABLE */}
-            <div className="py-2 border-b border-dashed border-gray-400 space-y-1 text-[11px]">
-              <div className="font-black uppercase text-[10px] tracking-wider text-gray-700 pb-1">
-                Wages & Deductions Summary
-              </div>
-              <table className="w-full text-left border-collapse font-medium">
-                <thead>
-                  <tr className="border-b border-black font-bold uppercase text-[9px] text-gray-600">
-                    <th className="py-1">Description</th>
-                    <th className="py-1 text-right">Amount</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100">
-                  <tr>
-                    <td className="py-1.5 text-gray-800">Total Stitching Wages Earned</td>
-                    <td className="py-1.5 text-right font-black text-green-700 font-sans">+ Rs {Number(payment.totalEarned || 0).toLocaleString()}</td>
-                  </tr>
-                  <tr>
-                    <td className="py-1.5 text-gray-800">Advance Deductions</td>
-                    <td className="py-1.5 text-right font-black text-red-600 font-sans">- Rs {Number(payment.totalAdvance || 0).toLocaleString()}</td>
-                  </tr>
-                  <tr className="border-t-2 border-black font-black bg-gray-50 text-xs">
-                    <td className="py-2 pl-1 uppercase font-black text-gray-900">Net Cash Paid Out</td>
-                    <td className="py-2 pr-1 text-right font-black font-sans text-black">Rs {Number(payment.netPaid || 0).toLocaleString()}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            {/* NOTES (IF ANY) */}
-            {payment.notes && (
-              <div className="py-2 border-b border-dashed border-gray-400 space-y-0.5 bg-amber-50/40 p-2 rounded text-[10px]">
-                <span className="font-black uppercase text-amber-900 block tracking-wider text-[9px]">
-                  Payment Notes:
-                </span>
-                <p className="font-semibold text-gray-800 italic leading-relaxed">
-                  {payment.notes}
-                </p>
-              </div>
-            )}
-
-            {/* AUTHENTIC OFFICIAL PAID STAMP */}
-            <div className="flex justify-center my-2.5 py-1">
-              <div className="border-2 border-dashed border-green-600 text-green-700 font-black text-[11px] sm:text-xs uppercase px-4 py-1.5 rounded-lg tracking-widest inline-flex items-center gap-1.5 rotate-[-2deg] bg-green-50/70 shadow-2xs">
-                <FiCheckCircle className="text-sm text-green-600" />
-                <span>PAID & SETTLED</span>
-              </div>
-            </div>
-
-            {/* SHOP & PROPRIETOR FOOTER */}
-            <div className="pt-2.5 border-t-2 border-black text-center space-y-0.5 text-black pb-1">
-              <p className="font-black text-[10px] uppercase tracking-wider">
-                Proprietor: {proprietor}
-              </p>
-              <p className="font-black text-[10px] font-sans flex items-center justify-center gap-1">
-                <FiPhone className="text-gray-700 text-[10px]" /> {primaryPhone}{secondaryPhone ? ` | ${secondaryPhone}` : ''}
-              </p>
-              <p className="text-[8px] text-gray-600 leading-tight">
-                {address}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* SCREEN FOOTER */}
-        <div className="p-3.5 border-t border-gray-200 bg-gray-50 flex justify-between items-center gap-2 shrink-0 no-print">
-          <span className="text-[11px] text-gray-500 font-semibold">
-            Status: <strong className="text-green-700 uppercase">Paid & Settled</strong>
-          </span>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={closeModal}
-              className="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded font-bold text-xs transition cursor-pointer"
-            >
-              Close
-            </button>
-            <button
-              type="button"
-              onClick={handlePrint}
-              className="bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-black px-4 py-2 rounded text-xs transition flex items-center gap-1.5 cursor-pointer shadow"
-            >
-              <FiPrinter /> Print Slip
-            </button>
-          </div>
-        </div>
-
       </div>
     </div>
   );

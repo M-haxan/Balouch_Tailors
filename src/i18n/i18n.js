@@ -19,11 +19,12 @@ i18n
     },
   });
 
-// Synchronize document direction and language attribute
+// Set the page language. The layout stays left-to-right in Urdu too (sidebar on the left);
+// index.css gives each Urdu sentence its own right-to-left reading order.
 export const applyLanguageSettings = (lang) => {
   if (typeof document !== 'undefined') {
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
+    document.documentElement.dir = 'ltr';
     if (lang === 'ur') {
       document.body.classList.add('font-urdu');
     } else {

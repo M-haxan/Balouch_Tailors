@@ -1,5 +1,6 @@
 import React from 'react';
 import { formatPhone } from '../utils/formatters';
+import PartlyDeliveredBadge from './PartlyDeliveredBadge';
 import { 
   FiUser, 
   FiCheck, 
@@ -32,7 +33,7 @@ const OrderMobileCards = ({
         return (
           <div
             key={order._id}
-            className={`bg-white rounded-xl border border-gray-200 shadow-2xs p-3.5 space-y-3 transition hover:border-gray-300 ${
+            className={`bg-white rounded border border-gray-200 shadow-2xs p-3.5 space-y-3 transition hover:border-gray-300 ${
               hasPendingQC ? 'bg-amber-50/30 ring-1 ring-[#DFAC43]/40' : ''
             }`}
           >
@@ -55,7 +56,7 @@ const OrderMobileCards = ({
                   disabled={['Delivered', 'Cancelled'].includes(order.orderStatus)}
                   onChange={(e) => handleStatusChange(order, e.target.value)}
                   title={['Delivered', 'Cancelled'].includes(order.orderStatus) ? `${order.orderStatus} orders are locked` : ''}
-                  className={`text-[11px] font-black px-2 py-1 rounded-md border outline-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-75 text-center ${getStatusColor(order.orderStatus)}`}
+                  className={`text-[11px] font-black px-2 py-1 rounded border outline-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-75 text-center ${getStatusColor(order.orderStatus)}`}
                 >
                   {statusOptions.map(opt => <option key={opt} value={opt} className="bg-white text-black">{opt}</option>)}
                 </select>
@@ -74,6 +75,7 @@ const OrderMobileCards = ({
                 <span className="inline-block bg-gray-100 text-gray-800 font-bold px-2 py-0.5 rounded text-xs">
                   {order.suits?.length || 0} Suits
                 </span>
+                <div><PartlyDeliveredBadge order={order} /></div>
                 {hasPendingQC && (
                   <span className="block bg-[#DFAC43] text-[#0F172A] text-[9px] font-black px-1.5 py-0.5 rounded uppercase">
                     Needs QC Pass
@@ -100,7 +102,7 @@ const OrderMobileCards = ({
             </div>
 
             {/* Financials Grid */}
-            <div className="grid grid-cols-3 gap-1.5 text-center bg-gray-50/90 p-2.5 rounded-lg border border-gray-150 text-xs">
+            <div className="grid grid-cols-3 gap-1.5 text-center bg-gray-50/90 p-2.5 rounded border border-gray-150 text-xs">
               <div>
                 <span className="text-[9px] font-bold text-gray-400 uppercase block">Total Bill</span>
                 <span className="font-black text-gray-900 text-[11px] font-sans">Rs {total.toLocaleString()}</span>
@@ -128,7 +130,7 @@ const OrderMobileCards = ({
                   type="button"
                   disabled={order.orderStatus === 'Cancelled'}
                   onClick={() => order.orderStatus !== 'Cancelled' && setDeliveryModalOrder(order)}
-                  className={`flex-1 py-2 font-black rounded-lg text-xs transition shadow-2xs flex items-center justify-center gap-1 ${
+                  className={`flex-1 py-2 font-black rounded text-xs transition shadow-2xs flex items-center justify-center gap-1 ${
                     order.orderStatus === 'Cancelled'
                       ? 'bg-gray-100 text-gray-400 cursor-not-allowed opacity-60'
                       : 'bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] cursor-pointer'
@@ -141,7 +143,7 @@ const OrderMobileCards = ({
 
               <button
                 onClick={() => handleOpenViewOrder(order)}
-                className={`flex-1 py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer ${
+                className={`flex-1 py-2 rounded text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer ${
                   hasPendingQC 
                     ? 'bg-[#DFAC43] text-[#0F172A] ring-1 ring-[#DFAC43]' 
                     : 'bg-gray-100 hover:bg-gray-200 text-gray-800'
@@ -154,7 +156,7 @@ const OrderMobileCards = ({
                 type="button"
                 disabled={order.orderStatus === 'Cancelled'}
                 onClick={() => order.orderStatus !== 'Cancelled' && navigate(`/admin/print/${order._id}`)}
-                className={`p-2 rounded-lg transition border shrink-0 ${
+                className={`p-2 rounded transition border shrink-0 ${
                   order.orderStatus === 'Cancelled'
                     ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-60'
                     : 'bg-gray-100 hover:bg-[#0F172A] text-gray-700 hover:text-[#DFAC43] border-gray-200 cursor-pointer'
@@ -167,7 +169,7 @@ const OrderMobileCards = ({
               <button
                 onClick={() => handleDelete(order._id)}
                 disabled={isDeleting}
-                className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition text-xs border border-red-100 cursor-pointer shrink-0"
+                className="p-2 text-red-600 hover:bg-red-50 rounded transition text-xs border border-red-100 cursor-pointer shrink-0"
                 title="Delete Order"
               >
                 <FiTrash2 className="text-xs" />

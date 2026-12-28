@@ -82,7 +82,7 @@ const ResetPassword = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Min. 8 chars with special symbol"
-                  className="w-full border border-gray-200 rounded-lg pl-3.5 pr-11 py-2.5 sm:pl-4 sm:pr-12 sm:py-3 text-xs sm:text-sm text-gray-800 focus:outline-none focus:border-black transition-colors"
+                  className="w-full border border-gray-200 rounded pl-3.5 pr-11 py-2.5 sm:pl-4 sm:pr-12 sm:py-3 text-xs sm:text-sm text-gray-800 focus:outline-none focus:border-black transition-colors"
                 />
                 <button
                   type="button"
@@ -106,7 +106,7 @@ const ResetPassword = () => {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter new password"
-                  className="w-full border border-gray-200 rounded-lg pl-3.5 pr-11 py-2.5 sm:pl-4 sm:pr-12 sm:py-3 text-xs sm:text-sm text-gray-800 focus:outline-none focus:border-black transition-colors"
+                  className="w-full border border-gray-200 rounded pl-3.5 pr-11 py-2.5 sm:pl-4 sm:pr-12 sm:py-3 text-xs sm:text-sm text-gray-800 focus:outline-none focus:border-black transition-colors"
                 />
                 <button
                   type="button"
@@ -119,7 +119,7 @@ const ResetPassword = () => {
             </div>
 
             {/* Live Password Requirements Checklist */}
-            <div className="bg-gray-50 p-3.5 rounded-lg border border-gray-200 space-y-1.5 text-[11px]">
+            <div className="bg-gray-50 p-3.5 rounded border border-gray-200 space-y-1.5 text-[11px]">
               <span className="text-gray-500 font-bold uppercase tracking-wider text-[10px] block mb-1">
                 Password Security Checklist:
               </span>
@@ -161,7 +161,7 @@ const ResetPassword = () => {
             <button
               type="submit"
               disabled={resetPasswordMutation.isPending || !passwordStatus.isValid || (confirmPassword && !passwordsMatch)}
-              className={`w-full bg-black text-white text-xs sm:text-sm font-bold py-3 sm:py-3.5 rounded-lg hover:bg-gray-800 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed`}
+              className={`w-full bg-black text-white text-xs sm:text-sm font-bold py-3 sm:py-3.5 rounded hover:bg-gray-800 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed`}
             >
               {resetPasswordMutation.isPending ? 'Resetting Password...' : 'Save New Password & Sign In'}
             </button>

@@ -43,3 +43,9 @@ export const getCleanPhoneForWA = (phone) => {
   }
   return clean;
 };
+
+/**
+ * Checks the output of getCleanPhoneForWA. Pakistani numbers must be complete mobiles (923 + 9 digits).
+ */
+export const isValidWANumber = (number) =>
+  number.startsWith('92') ? /^923\d{9}$/.test(number) : /^[1-9]\d{10,14}$/.test(number);

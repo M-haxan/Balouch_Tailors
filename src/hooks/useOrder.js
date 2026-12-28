@@ -130,6 +130,7 @@ export const useDeliverOrder = () => {
     },
     onSuccess: (res) => {
       toast.success(res.message || 'Order delivered successfully!');
+      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
       queryClient.invalidateQueries({ queryKey: ['orders'] });
       queryClient.invalidateQueries({ queryKey: ['order'] });
       queryClient.invalidateQueries({ queryKey: ['customers'] });
@@ -156,6 +157,7 @@ export const useAddOrderPayment = () => {
     },
     onSuccess: () => {
       toast.success('Payment added successfully!');
+      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
       queryClient.invalidateQueries({ queryKey: ['orders'] });
       queryClient.invalidateQueries({ queryKey: ['order'] });
       queryClient.invalidateQueries({ queryKey: ['orderPayments'] });

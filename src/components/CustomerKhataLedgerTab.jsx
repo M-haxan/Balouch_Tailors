@@ -177,7 +177,7 @@ const CustomerKhataLedgerTab = ({
           </div>
 
           {ledger.length === 0 ? (
-            <div className="text-center py-12 bg-gray-50 border border-dashed border-gray-200 rounded-xl text-xs text-gray-400">
+            <div className="text-center py-12 bg-gray-50 border border-dashed border-gray-200 rounded text-xs text-gray-400">
               No khata transactions or settlements recorded yet for this customer.
             </div>
           ) : (
@@ -188,7 +188,7 @@ const CustomerKhataLedgerTab = ({
                   {ledger.map((entry) => (
                     <div 
                       key={entry._id || entry.id} 
-                      className="bg-white rounded-xl border border-gray-200 shadow-sm p-3.5 space-y-2.5 transition hover:border-gray-300"
+                      className="bg-white rounded border border-gray-200 shadow-sm p-3.5 space-y-2.5 transition hover:border-gray-300"
                     >
                       <div className="flex items-center justify-between gap-2 border-b border-gray-100 pb-2">
                         <span className="text-[11px] text-gray-500 font-medium">
@@ -231,7 +231,7 @@ const CustomerKhataLedgerTab = ({
                 </div>
               ) : (
                 /* 2. DESKTOP VIEW (TABLE) */
-                <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+                <div className="border border-gray-200 rounded overflow-hidden shadow-sm">
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>

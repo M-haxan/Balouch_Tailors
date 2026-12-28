@@ -7,9 +7,9 @@ import {
   FiX, 
   FiImage, 
   FiCamera, 
-  FiMic 
+  FiMic,
+  FiUserPlus
 } from 'react-icons/fi';
-import { formatPhone } from '../utils/formatters';
 
 export const COMMON_TAGS = [
   'Half Bain', 
@@ -33,7 +33,10 @@ const OrderSuitCard = ({
   suitsLength,
   garmentServices,
   customizationList,
-  customers,
+  selectedCustomer,
+  wearers = [],
+  handleWearerChange,
+  onAddMember,
   commonTags = COMMON_TAGS,
   handleCopySpecs,
   handleRemoveSuit,
@@ -44,6 +47,15 @@ const OrderSuitCard = ({
   startCamera,
   startListening
 }) => {
+  if (suit.deliveredAt) {
+    return (
+      <p className="border border-green-200 bg-green-50 rounded p-3 text-xs font-bold text-green-900">
+        Suit #{index + 1} ({suit.serviceType}) for {wearers.find(w => w._id === suit.wearer)?.name || selectedCustomer?.name} was
+        delivered on {new Date(suit.deliveredAt).toLocaleDateString()} and is locked. Rs {Number(suit.price || 0).toLocaleString()}
+      </p>
+    );
+  }
+
   const suitCustoms = suit.customizations || [];
   const customTotal = suitCustoms.reduce((sum, c) => sum + (Number(c.price) || 0), 0);
   const currentBasePrice = Number(suit.basePrice) || 0;
@@ -92,6 +104,32 @@ const OrderSuitCard = ({
               title="Remove Suit"
             >
               <FiTrash2 className="text-sm" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Who is this suit for? Sizes on the job card come from this person. */}
+      <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 mb-3">
+        <label className="block text-[11px] font-bold text-gray-700 mb-1">Suit For:</label>
+        <div className="flex gap-2">
+          <select
+            value={suit.wearer || ''}
+            onChange={(e) => handleWearerChange(index, e.target.value)}
+            className="w-full h-10 px-3 border border-gray-300 focus:border-[#DFAC43] rounded text-xs sm:text-sm font-medium bg-white outline-none"
+          >
+            <option value="">{selectedCustomer?.name || 'Customer'} (Self)</option>
+            {wearers.map(w => (
+              <option key={w._id} value={w._id}>{w.name}{w.relation ? ` (${w.relation})` : ''}</option>
+            ))}
+          </select>
+          {onAddMember && (
+            <button
+              type="button"
+              onClick={onAddMember}
+              className="h-10 px-3 bg-amber-50 hover:bg-[#DFAC43] border border-amber-300 rounded text-[11px] font-black text-[#0F172A] whitespace-nowrap flex items-center gap-1 cursor-pointer"
+            >
+              <FiUserPlus /> Family Member
             </button>
           )}
         </div>
@@ -291,23 +329,6 @@ const OrderSuitCard = ({
             </div>
           )}
         </div>
-      </div>
-
-      {/* Wearer Dropdown */}
-      <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 mb-3">
-        <label className="block text-[11px] font-bold text-gray-600 mb-1">
-          Wearer Assignment:
-        </label>
-        <select
-          value={suit.wearer || ''}
-          onChange={(e) => handleSuitChange(index, 'wearer', e.target.value)}
-          className="w-full h-10 px-3 border border-gray-300 focus:border-[#DFAC43] rounded text-xs sm:text-sm font-medium bg-gray-50 outline-none"
-        >
-          <option value="">-- Main Customer (Default) --</option>
-          {customers.map(c => (
-            <option key={c._id} value={c._id}>{c.name} - {formatPhone(c.phone)}</option>
-          ))}
-        </select>
       </div>
 
       {/* Smart Tags & Voice Note */}

@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useUrlState } from '../hooks/useNavigationState';
+import StickyBar from '../components/StickyBar';
 import { formatPhone } from '../utils/formatters';
 import { 
   useGetSuppliers, 
@@ -37,7 +39,7 @@ const PAGE_SIZE = 10;
 
 const AdminExpenses = () => {
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState('suppliers'); // 'suppliers' | 'direct' | 'all'
+  const [activeTab, setActiveTab] = useUrlState('tab', ['suppliers', 'direct'], 'suppliers');
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   
@@ -137,7 +139,7 @@ const AdminExpenses = () => {
               className="bg-[#DFAC43] hover:bg-white text-[#0F172A] font-black px-3.5 sm:px-4 py-2.5 rounded text-xs sm:text-sm transition shadow-md flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <FiPlus className="text-base shrink-0" /> 
-              <span> {t('expenses.addExpense')}</span>
+              <span>{t('expenses.addExpense')}</span>
             </button>
             <button
               onClick={() => setIsDirectExpenseOpen(true)}
@@ -183,16 +185,17 @@ const AdminExpenses = () => {
       </div>
 
       {/* 2. TAB CONTROLS & SEARCH */}
-      <div className="bg-white rounded border border-gray-200 shadow-sm p-3.5 sm:p-4 flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-3 sm:gap-4">
+      <StickyBar active={activeTab} className="bg-white rounded border border-gray-200 shadow-sm p-2.5 sm:p-4 flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-2.5 sm:gap-4">
         
         {/* Navigation Tabs (Equal-width Grid on Mobile / Flex on Desktop) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full lg:w-auto">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar w-full lg:w-auto">
           <button
+            aria-current={activeTab === 'suppliers'}
             onClick={() => {
               setActiveTab('suppliers');
               setCurrentPage(1);
             }}
-            className={`py-2.5 px-3.5 rounded text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 text-center whitespace-nowrap cursor-pointer ${
+            className={`flex-1 py-2.5 px-3.5 rounded text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 text-center whitespace-nowrap cursor-pointer ${
               activeTab === 'suppliers'
                 ? 'bg-[#0F172A] text-[#DFAC43] shadow-sm ring-1 ring-[#DFAC43]/40'
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -203,11 +206,12 @@ const AdminExpenses = () => {
           </button>
           
           <button
+            aria-current={activeTab === 'direct'}
             onClick={() => {
               setActiveTab('direct');
               setCurrentPage(1);
             }}
-            className={`py-2.5 px-3.5 rounded text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 text-center whitespace-nowrap cursor-pointer ${
+            className={`flex-1 py-2.5 px-3.5 rounded text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 text-center whitespace-nowrap cursor-pointer ${
               activeTab === 'direct'
                 ? 'bg-[#0F172A] text-[#DFAC43] shadow-sm ring-1 ring-[#DFAC43]/40'
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -232,7 +236,7 @@ const AdminExpenses = () => {
             }}
           />
         </div>
-      </div>
+      </StickyBar>
 
       {/* 3. TAB CONTENT */}
       
@@ -244,7 +248,7 @@ const AdminExpenses = () => {
               <p>No material vendors registered yet.</p>
               <button
                 onClick={() => setIsAddSupplierOpen(true)}
-                className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-bold px-4 py-2.5 rounded-lg text-xs transition cursor-pointer"
+                className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-bold px-4 py-2.5 rounded text-xs transition cursor-pointer"
               >
                 Register First Vendor (Bukram, Kaj, Thread)
               </button>
@@ -307,12 +311,12 @@ const AdminExpenses = () => {
                           {/* Total Dues (Payable) */}
                           <td className="p-4 text-right whitespace-nowrap">
                             {payable > 0 ? (
-                              <span className="inline-flex items-center gap-1.5 bg-amber-50 border border-[#DFAC43]/40 text-amber-950 px-2.5 py-1 rounded-md text-xs font-black whitespace-nowrap font-sans">
+                              <span className="inline-flex items-center gap-1.5 bg-amber-50 border border-[#DFAC43]/40 text-amber-950 px-2.5 py-1 rounded text-xs font-black whitespace-nowrap font-sans">
                                 <FiAlertTriangle className="text-xs text-[#DFAC43] shrink-0" />
                                 Rs {payable.toLocaleString()}
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1.5 bg-gray-100 text-gray-600 px-2.5 py-1 rounded-md text-xs font-bold whitespace-nowrap">
+                              <span className="inline-flex items-center gap-1.5 bg-gray-100 text-gray-600 px-2.5 py-1 rounded text-xs font-bold whitespace-nowrap">
                                 <FiCheckCircle className="text-xs text-green-600 shrink-0" /> Settled (Rs 0)
                               </span>
                             )}
@@ -325,7 +329,7 @@ const AdminExpenses = () => {
                               {/* + Purchase Goods Button */}
                               <button
                                 onClick={() => openPurchaseModal(supplier)}
-                                className="bg-[#DFAC43] hover:bg-black hover:text-[#DFAC43] text-[#0F172A] font-black px-2.5 py-1.5 rounded-lg text-xs transition shadow-2xs flex items-center gap-1 shrink-0 cursor-pointer"
+                                className="bg-[#DFAC43] hover:bg-black hover:text-[#DFAC43] text-[#0F172A] font-black px-2.5 py-1.5 rounded text-xs transition shadow-2xs flex items-center gap-1 shrink-0 cursor-pointer"
                                 title="Purchase Material Entry"
                               >
                                 <FiPlus className="shrink-0" /> <span>Purchase</span>
@@ -334,7 +338,7 @@ const AdminExpenses = () => {
                               {/* Account Book Button */}
                               <button
                                 onClick={() => openLedgerModal(supplier)}
-                                className="bg-[#0F172A] hover:bg-gray-800 text-[#DFAC43] font-bold px-2.5 py-1.5 rounded-lg text-xs transition flex items-center gap-1 border border-gray-700 shrink-0 cursor-pointer shadow-2xs"
+                                className="bg-[#0F172A] hover:bg-gray-800 text-[#DFAC43] font-bold px-2.5 py-1.5 rounded text-xs transition flex items-center gap-1 border border-gray-700 shrink-0 cursor-pointer shadow-2xs"
                                 title="View Vendor Statement & Pay"
                               >
                                 <FiBook className="shrink-0" /> <span>Khata</span>
@@ -344,7 +348,7 @@ const AdminExpenses = () => {
                               <button
                                 onClick={() => handleDeleteSupplier(supplier._id)}
                                 disabled={deletingSupplier}
-                                className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition text-sm shrink-0 cursor-pointer border border-transparent hover:border-red-200"
+                                className="p-2 text-red-600 hover:bg-red-50 rounded transition text-sm shrink-0 cursor-pointer border border-transparent hover:border-red-200"
                                 title="Delete Vendor"
                               >
                                 <FiTrash2 />
@@ -366,7 +370,7 @@ const AdminExpenses = () => {
                   return (
                     <div 
                       key={supplier._id} 
-                      className="bg-white rounded-xl border border-gray-200 shadow-2xs p-3.5 space-y-3 transition hover:border-gray-300"
+                      className="bg-white rounded border border-gray-200 shadow-2xs p-3.5 space-y-3 transition hover:border-gray-300"
                     >
                       {/* Header: Shop Name & Category Badge */}
                       <div className="flex items-start justify-between gap-2 border-b border-gray-100 pb-2.5">
@@ -376,7 +380,7 @@ const AdminExpenses = () => {
                             <FiMapPin className="text-gray-400 shrink-0 text-xs" /> {supplier.address || 'Local Market'}
                           </p>
                         </div>
-                        <span className="bg-slate-100 text-gray-800 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border border-gray-200 shrink-0">
+                        <span className="bg-slate-100 text-gray-800 px-2 py-0.5 rounded text-[10px] font-bold uppercase border border-gray-200 shrink-0">
                           {supplier.category}
                         </span>
                       </div>
@@ -394,7 +398,7 @@ const AdminExpenses = () => {
                       </div>
 
                       {/* Financials Grid */}
-                      <div className="grid grid-cols-3 gap-1 text-center bg-gray-50/80 p-2 rounded-lg border border-gray-150 text-xs">
+                      <div className="grid grid-cols-3 gap-1 text-center bg-gray-50/80 p-2 rounded border border-gray-150 text-xs">
                         <div>
                           <span className="text-[9px] font-bold text-gray-400 uppercase block">Purchased</span>
                           <span className="font-bold text-gray-800 text-[11px] font-sans">Rs {(supplier.totalPurchases || 0).toLocaleString()}</span>
@@ -417,14 +421,14 @@ const AdminExpenses = () => {
                       <div className="flex items-center gap-1.5 pt-2 border-t border-gray-100">
                         <button
                           onClick={() => openPurchaseModal(supplier)}
-                          className="flex-1 py-2 bg-[#DFAC43] hover:bg-black hover:text-[#DFAC43] text-[#0F172A] font-black rounded-lg text-xs transition shadow-2xs flex items-center justify-center gap-1 cursor-pointer"
+                          className="flex-1 py-2 bg-[#DFAC43] hover:bg-black hover:text-[#DFAC43] text-[#0F172A] font-black rounded text-xs transition shadow-2xs flex items-center justify-center gap-1 cursor-pointer"
                         >
                           <FiPlus className="shrink-0" /> <span>Purchase</span>
                         </button>
 
                         <button
                           onClick={() => openLedgerModal(supplier)}
-                          className="flex-1 py-2 bg-[#0F172A] hover:bg-gray-800 text-[#DFAC43] font-bold rounded-lg text-xs transition flex items-center justify-center gap-1 border border-gray-700 cursor-pointer shadow-2xs"
+                          className="flex-1 py-2 bg-[#0F172A] hover:bg-gray-800 text-[#DFAC43] font-bold rounded text-xs transition flex items-center justify-center gap-1 border border-gray-700 cursor-pointer shadow-2xs"
                         >
                           <FiBook className="shrink-0" /> <span>Khata Book</span>
                         </button>
@@ -432,7 +436,7 @@ const AdminExpenses = () => {
                         <button
                           onClick={() => handleDeleteSupplier(supplier._id)}
                           disabled={deletingSupplier}
-                          className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition text-xs border border-red-100 cursor-pointer shrink-0"
+                          className="p-2 text-red-600 hover:bg-red-50 rounded transition text-xs border border-red-100 cursor-pointer shrink-0"
                           title="Delete Vendor"
                         >
                           <FiTrash2 />
@@ -456,13 +460,13 @@ const AdminExpenses = () => {
 
       {/* TAB 2: DIRECT OPERATIONAL SHOP EXPENSES */}
       {activeTab === 'direct' && (
-        <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden p-3.5 sm:p-5 space-y-4">
+        <div className="bg-white rounded border border-gray-200 shadow-sm overflow-hidden p-3.5 sm:p-5 space-y-4">
           {filteredExpenses.length === 0 ? (
             <div className="text-center py-16 text-gray-400 text-xs font-bold space-y-3">
               <p>No operational expenses recorded.</p>
               <button
                 onClick={() => setIsDirectExpenseOpen(true)}
-                className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-bold px-4 py-2.5 rounded-lg text-xs transition cursor-pointer"
+                className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-bold px-4 py-2.5 rounded text-xs transition cursor-pointer"
               >
                 + Log Rent, Utility or Maintenance Expense
               </button>
@@ -470,7 +474,7 @@ const AdminExpenses = () => {
           ) : (
             <>
               {/* 1. DESKTOP VIEW (TABLE) */}
-              <div className="hidden md:block overflow-x-auto border border-gray-200 rounded-xl">
+              <div className="hidden md:block overflow-x-auto border border-gray-200 rounded">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-[#0F172A] text-[#DFAC43] uppercase text-[10px] tracking-wider whitespace-nowrap">
@@ -511,7 +515,7 @@ const AdminExpenses = () => {
                           <button
                             onClick={() => handleDeleteExpense(exp._id)}
                             disabled={deletingExpense}
-                            className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition text-sm cursor-pointer"
+                            className="p-2 text-red-600 hover:bg-red-50 rounded transition text-sm cursor-pointer"
                             title="Delete Expense"
                           >
                             <FiTrash2 />
@@ -528,19 +532,19 @@ const AdminExpenses = () => {
                 {filteredExpenses.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE).map((exp) => (
                   <div 
                     key={exp._id} 
-                    className="bg-white rounded-xl border border-gray-200 shadow-2xs p-3.5 space-y-2.5 transition hover:border-gray-300"
+                    className="bg-white rounded border border-gray-200 shadow-2xs p-3.5 space-y-2.5 transition hover:border-gray-300"
                   >
                     <div className="flex items-start justify-between gap-2 border-b border-gray-100 pb-2">
                       <div>
                         <h4 className="font-black text-gray-900 text-sm">{exp.title}</h4>
                         <span className="text-[11px] text-gray-500 font-bold block mt-0.5">{new Date(exp.date).toLocaleDateString()}</span>
                       </div>
-                      <span className="bg-slate-100 text-gray-800 px-2 py-0.5 rounded-md text-[10px] font-bold border border-gray-200 shrink-0">
+                      <span className="bg-slate-100 text-gray-800 px-2 py-0.5 rounded text-[10px] font-bold border border-gray-200 shrink-0">
                         {exp.category}
                       </span>
                     </div>
 
-                    {exp.notes && <p className="text-xs text-gray-600 bg-gray-50 p-2 rounded-lg border border-gray-150">{exp.notes}</p>}
+                    {exp.notes && <p className="text-xs text-gray-600 bg-gray-50 p-2 rounded border border-gray-150">{exp.notes}</p>}
 
                     <div className="flex items-center justify-between gap-2 pt-1 text-xs">
                       <div>
@@ -553,7 +557,7 @@ const AdminExpenses = () => {
                         <button
                           onClick={() => handleDeleteExpense(exp._id)}
                           disabled={deletingExpense}
-                          className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition text-xs border border-red-100 cursor-pointer"
+                          className="p-1.5 text-red-600 hover:bg-red-50 rounded transition text-xs border border-red-100 cursor-pointer"
                         >
                           <FiTrash2 />
                         </button>

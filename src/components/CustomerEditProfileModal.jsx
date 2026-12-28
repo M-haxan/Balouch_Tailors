@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useUpdateCustomer } from '../hooks/useCustomers';
 import { formatPhone } from '../utils/formatters';
 import { FiX } from 'react-icons/fi';
+import { RELATIONS } from './FamilyMemberFormModal';
 
 // ====================================================================
 // MODAL: EDIT CUSTOMER PROFILE
@@ -16,6 +17,7 @@ const CustomerEditProfileModal = ({ customer, closeModal }) => {
     city: customer.city || '',
     cnic: customer.cnic || '',
     address: customer.address || '',
+    relation: customer.relation || '',
   });
 
   const [imageFile, setImageFile] = useState(null);
@@ -29,6 +31,7 @@ const CustomerEditProfileModal = ({ customer, closeModal }) => {
     data.append('city', formData.city);
     data.append('cnic', formData.cnic);
     data.append('address', formData.address);
+    if (customer.familyHead) data.append('relation', formData.relation);
     if (imageFile) {
       data.append('profileImage', imageFile);
     }
@@ -62,10 +65,10 @@ const CustomerEditProfileModal = ({ customer, closeModal }) => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-500 mb-1">Phone Number *</label>
+              <label className="block text-xs font-bold text-gray-500 mb-1">Phone Number {customer.familyHead ? "(Optional, head's number is used)" : '*'}</label>
               <input
                 type="text"
-                required
+                required={!customer.familyHead}
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 className="w-full border-2 border-gray-200 focus:border-black rounded p-2.5 text-xs font-bold outline-none"
@@ -114,6 +117,20 @@ const CustomerEditProfileModal = ({ customer, closeModal }) => {
                 className="w-full border-2 border-gray-200 rounded p-1 text-xs outline-none"
               />
             </div>
+
+            {customer.familyHead && (
+              <div>
+                <label className="block text-xs font-bold text-gray-500 mb-1">Relation to {customer.familyHead.name || 'Head'}</label>
+                <select
+                  value={formData.relation}
+                  onChange={(e) => setFormData({ ...formData, relation: e.target.value })}
+                  className="w-full border-2 border-gray-200 focus:border-black rounded p-2.5 text-xs font-bold outline-none bg-white"
+                >
+                  <option value="">-</option>
+                  {RELATIONS.map((r) => <option key={r}>{r}</option>)}
+                </select>
+              </div>
+            )}
 
             <div className="sm:col-span-2">
               <label className="block text-xs font-bold text-gray-500 mb-1">Street Address</label>

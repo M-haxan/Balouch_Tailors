@@ -465,7 +465,7 @@ const PublicOrderTrack = () => {
                     suit.stitchingStatus === 'Assigned' ? 'bg-blue-950/40 border-blue-800/50 text-blue-400' :
                     'bg-yellow-950/40 border-yellow-800/50 text-yellow-400'
                   }`}>
-                    {suit.stitchingStatus === 'Submitted for Inspection' ? 'Under QC' : suit.stitchingStatus}
+                    {suit.deliveredAt ? 'Delivered' : suit.stitchingStatus === 'Submitted for Inspection' ? 'Under QC' : suit.stitchingStatus}
                   </span>
                 </div>
               </div>

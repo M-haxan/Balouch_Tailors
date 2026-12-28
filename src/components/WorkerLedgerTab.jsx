@@ -74,7 +74,7 @@ const WorkerLedgerTab = ({
         ) : (
           <div className="space-y-3">
             {paginatedPayments.map(p => (
-              <div key={p._id} className="border border-gray-150 rounded-xl p-3 bg-gray-50/50 flex flex-col sm:flex-row justify-between gap-3 text-xs">
+              <div key={p._id} className="border border-gray-150 rounded p-3 bg-gray-50/50 flex flex-col sm:flex-row justify-between gap-3 text-xs">
                 <div>
                   <p className="font-bold text-gray-900">Period: {new Date(p.startDate).toLocaleDateString()} to {new Date(p.endDate).toLocaleDateString()}</p>
                   {p.notes && <p className="text-gray-500 text-[11px] mt-0.5">Notes: {p.notes}</p>}
@@ -85,7 +85,7 @@ const WorkerLedgerTab = ({
                     <span className="text-gray-450 block font-semibold text-[9px] uppercase text-gray-400">Earned / Advance</span>
                     <span className="font-bold text-gray-750 font-sans">Rs {p.totalEarned} / Rs {p.totalAdvance}</span>
                   </div>
-                  <div className="bg-green-105 border border-green-200 text-green-800 px-3 py-1 rounded-lg font-black text-xs font-sans">
+                  <div className="bg-green-105 border border-green-200 text-green-800 px-3 py-1 rounded font-black text-xs font-sans">
                     Net Paid: Rs {p.netPaid}
                   </div>
                   <button

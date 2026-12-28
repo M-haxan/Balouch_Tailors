@@ -5,8 +5,20 @@ import { FiCornerDownRight } from 'react-icons/fi';
 const OrderSummaryTable = ({
   suits,
   alterations,
+  wearerName = () => '',
   rawSubtotal
 }) => {
+  // With suits for more than one person, show whose is whose and a total per person
+  const memberTotals = new Map();
+  suits.forEach(s => {
+    const customs = (s.customizations || []).reduce((sum, c) => sum + (Number(c.price) || 0), 0);
+    memberTotals.set(s.wearer || '', (memberTotals.get(s.wearer || '') || 0) + (Number(s.price) || 0) + customs);
+  });
+  alterations.forEach(a => {
+    memberTotals.set(a.wearer || '', (memberTotals.get(a.wearer || '') || 0) + (Number(a.price) || 0));
+  });
+  const isFamilyBill = [...memberTotals.keys()].some(Boolean);
+
   return (
     <div className="bg-white p-3.5 sm:p-5 rounded border border-gray-200 shadow-sm">
       <div className="flex items-center justify-between mb-2.5 sm:mb-3">
@@ -42,7 +54,7 @@ const OrderSummaryTable = ({
                     <tr className="hover:bg-gray-50 transition bg-white">
                       <td className="py-2.5 px-2.5 sm:px-3">
                         <div className="font-bold text-gray-900 text-xs">
-                          Suit #{suitIdx + 1}: {suit.serviceType || 'Garment'}
+                          Suit #{suitIdx + 1}: {suit.serviceType || 'Garment'}{isFamilyBill ? ` — ${wearerName(suit.wearer)}` : ''}
                         </div>
                         {suit.fabricDetails && (
                           <div className="text-[10px] text-gray-500">
@@ -77,7 +89,7 @@ const OrderSummaryTable = ({
                 <tr key={`alt-${idx}`} className="hover:bg-gray-50 transition bg-white">
                   <td className="py-2.5 px-2.5 sm:px-3">
                     <span className="font-bold text-gray-800 text-xs">
-                      Alteration: {alt.description || 'Alteration Work'}
+                      Alteration: {alt.description || 'Alteration Work'}{isFamilyBill ? ` — ${wearerName(alt.wearer)}` : ''}
                     </span>
                   </td>
                   <td className="py-2.5 px-2 text-center font-bold text-gray-600 text-xs">1</td>
@@ -88,6 +100,12 @@ const OrderSummaryTable = ({
               ))}
             </tbody>
             <tfoot className="bg-gray-50 font-black text-xs border-t border-gray-200">
+              {isFamilyBill && [...memberTotals].map(([id, total]) => (
+                <tr key={id || 'self'}>
+                  <td colSpan="2" className="pt-2 px-2.5 sm:px-3 text-right text-gray-500 font-bold">{wearerName(id)}:</td>
+                  <td className="pt-2 px-2.5 sm:px-3 text-right text-gray-700 font-sans font-bold">Rs {total.toLocaleString()}</td>
+                </tr>
+              ))}
               <tr>
                 <td colSpan="2" className="py-2.5 px-2.5 sm:px-3 text-right text-gray-600">Gross Subtotal:</td>
                 <td className="py-2.5 px-2.5 sm:px-3 text-right text-xs sm:text-sm text-[#0F172A] font-sans font-black">

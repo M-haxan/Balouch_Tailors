@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useUrlState } from '../hooks/useNavigationState';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useGetOrders } from '../hooks/useOrder';
@@ -32,7 +33,7 @@ import { formatPhone } from '../utils/formatters';
 const AdminDashboard = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [deliveryFilter, setDeliveryFilter] = useState('today'); // 'today' | 'in3days' | 'nextWeek' | 'overdue' | 'all'
+  const [deliveryFilter, setDeliveryFilter] = useUrlState('deliveries', ['today', 'in3days', 'nextWeek', 'overdue', 'all'], 'today');
   const [currentPage, setCurrentPage] = useState(1);
   const PAGE_SIZE = 10;
   
@@ -175,14 +176,14 @@ const AdminDashboard = () => {
           {/* Quick Action Buttons */}
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2 w-full xl:w-auto shrink-0">
             <button
-              onClick={() => navigate('/admin/orders/create')}
+              onClick={() => navigate('/admin/customers')}
               className="min-h-[40px] sm:min-h-[44px] py-2 bg-[#DFAC43] hover:bg-white text-[#0F172A] font-black px-2 sm:px-3 rounded text-[11px] sm:text-xs transition shadow-md flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <FiPlus className="text-xs sm:text-sm shrink-0" /> 
               <span>{t('dashboard.bookNewOrder')}</span>
             </button>
             <button
-              onClick={() => navigate('/admin/allorders')}
+              onClick={() => navigate('/admin/allorders?status=PendingQC')}
               className={`min-h-[40px] sm:min-h-[44px] py-2 px-2 sm:px-3 rounded text-[11px] sm:text-xs font-black transition border flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
                 counts.pendingInspectionCount > 0 
                   ? 'bg-[#DFAC43] text-[#0F172A] border-[#DFAC43] shadow-md animate-pulse' 
@@ -303,7 +304,7 @@ const AdminDashboard = () => {
         </div>
 
         {/* Segmented Delivery Tabs (Responsive Grid on Small Screens / Flex on Desktop) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap items-center gap-1.5 sm:gap-2 bg-gray-50 p-1.5 sm:p-2 rounded-lg border border-gray-200 w-full">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap items-center gap-1.5 sm:gap-2 bg-gray-50 p-1.5 sm:p-2 rounded border border-gray-200 w-full">
           
           {/* Tab 1: Today's Deliveries */}
           <button
@@ -317,7 +318,7 @@ const AdminDashboard = () => {
             }`}
           >
             <span className="whitespace-nowrap">{t('dashboard.todayDeliveries')}</span>
-            <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${
+            <span className={`text-[10px] px-1.5 py-0.2 rounded font-black ${
               todayOrders.length > 0 ? 'bg-[#DFAC43] text-[#0F172A]' : 'bg-gray-200 text-gray-700'
             }`}>
               {todayOrders.length}
@@ -334,7 +335,7 @@ const AdminDashboard = () => {
             }`}
           >
             <span className="whitespace-nowrap">{t('dashboard.in3Days')}</span>
-            <span className="text-[10px] px-1.5 py-0.2 bg-gray-200 text-gray-800 rounded-full font-bold">
+            <span className="text-[10px] px-1.5 py-0.2 bg-gray-200 text-gray-800 rounded font-bold">
               {in3DaysOrders.length}
             </span>
           </button>
@@ -349,7 +350,7 @@ const AdminDashboard = () => {
             }`}
           >
             <span className="whitespace-nowrap">{t('dashboard.nextWeek')}</span>
-            <span className="text-[10px] px-1.5 py-0.2 bg-gray-200 text-gray-800 rounded-full font-bold">
+            <span className="text-[10px] px-1.5 py-0.2 bg-gray-200 text-gray-800 rounded font-bold">
               {nextWeekOrders.length}
             </span>
           </button>
@@ -368,7 +369,7 @@ const AdminDashboard = () => {
                 <FiAlertCircle />
                 <span className="whitespace-nowrap">{t('dashboard.overdue')}</span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.2 bg-red-200 text-red-900 rounded-full font-black">
+              <span className="text-[10px] px-1.5 py-0.2 bg-red-200 text-red-900 rounded font-black">
                 {overdueOrders.length}
               </span>
             </button>
@@ -384,7 +385,7 @@ const AdminDashboard = () => {
             }`}
           >
             <span className="whitespace-nowrap">{t('dashboard.allOrders')}</span>
-            <span className="text-[10px] px-1.5 py-0.2 bg-gray-200 text-gray-800 rounded-full font-bold">
+            <span className="text-[10px] px-1.5 py-0.2 bg-gray-200 text-gray-800 rounded font-bold">
               {activeOrders.length}
             </span>
           </button>
@@ -407,7 +408,7 @@ const AdminDashboard = () => {
           <div className="space-y-4">
             
             {/* 1. DESKTOP & TABLET VIEW (TABLE) */}
-            <div className="hidden md:block border border-gray-200 rounded-xl overflow-hidden bg-white shadow-2xs">
+            <div className="hidden md:block border border-gray-200 rounded overflow-hidden bg-white shadow-2xs">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead className="bg-gray-50 text-gray-600 font-black uppercase text-[10px] border-b border-gray-200">
@@ -510,7 +511,7 @@ const AdminDashboard = () => {
                           {/* Action */}
                           <td className="p-3 text-center">
                             <button
-                              onClick={() => navigate('/admin/allorders')}
+                              onClick={() => navigate(`/admin/allorders?viewOrderId=${ord._id}`)}
                               className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-black px-3 py-1.5 rounded text-[10px] uppercase transition shadow-sm cursor-pointer"
                             >
                               {t('common.view')}
@@ -536,7 +537,7 @@ const AdminDashboard = () => {
                 return (
                   <div 
                     key={ord._id} 
-                    className="bg-white rounded-xl border border-gray-200 shadow-2xs p-4 space-y-3 transition hover:border-gray-300"
+                    className="bg-white rounded border border-gray-200 shadow-2xs p-4 space-y-3 transition hover:border-gray-300"
                   >
                     {/* Header: Order ID & Status */}
                     <div className="flex items-center justify-between gap-2 border-b border-gray-100 pb-2.5">
@@ -563,7 +564,7 @@ const AdminDashboard = () => {
                         <button
                           onClick={() => handleOpenWhatsApp(ord.customer)}
                           title="Chat on WhatsApp"
-                          className="p-2 text-green-600 hover:text-green-700 bg-green-50 rounded-lg transition shrink-0 cursor-pointer"
+                          className="p-2 text-green-600 hover:text-green-700 bg-green-50 rounded transition shrink-0 cursor-pointer"
                         >
                           <FiPhone className="text-sm" />
                         </button>
@@ -571,7 +572,7 @@ const AdminDashboard = () => {
                     </div>
 
                     {/* Due Date & Financial Details */}
-                    <div className="grid grid-cols-2 gap-2 text-xs bg-gray-50/70 p-2.5 rounded-lg border border-gray-150">
+                    <div className="grid grid-cols-2 gap-2 text-xs bg-gray-50/70 p-2.5 rounded border border-gray-150">
                       <div>
                         <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">{t('orders.deliveryDate')}</span>
                         <div className="flex items-center gap-1 mt-0.5">
@@ -603,8 +604,8 @@ const AdminDashboard = () => {
 
                     {/* Action */}
                     <button
-                      onClick={() => navigate('/admin/allorders')}
-                      className="w-full bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-black py-2 rounded-lg text-xs uppercase transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                      onClick={() => navigate(`/admin/allorders?viewOrderId=${ord._id}`)}
+                      className="w-full bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-black py-2 rounded text-xs uppercase transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <FiEye className="text-xs" /> {t('common.view')}
                     </button>

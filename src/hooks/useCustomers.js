@@ -43,6 +43,7 @@ export const useUpdateCustomer = () => {
     },
     onSuccess: () => {
       toast.success('Customer profile updated!');
+      queryClient.invalidateQueries({ queryKey: ['family'] });
       queryClient.invalidateQueries({ queryKey: ['customers'] });
       queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
     },
@@ -64,6 +65,7 @@ export const useUpdateMeasurements = () => {
     },
     onSuccess: () => {
       toast.success('Measurements updated successfully!');
+      queryClient.invalidateQueries({ queryKey: ['family'] });
       queryClient.invalidateQueries({ queryKey: ['customers'] });
       queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
     },
@@ -136,6 +138,7 @@ export const useSettleCustomerKhata = () => {
     },
     onSuccess: (res) => {
       toast.success(res.message || 'Khata updated successfully!');
+      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
       queryClient.invalidateQueries({ queryKey: ['orders'] });
       queryClient.invalidateQueries({ queryKey: ['customers'] });
       queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
@@ -204,7 +207,14 @@ export const useCustomerDues = (customerId, options = {}) => {
     queryFn: async () => {
       if (!customerId) return null;
       const response = await API.get(`/customer/${customerId}/dues`);
-      return response.data;
+      const { account = {}, openOrders = [] } = response.data;
+      return {
+        ...response.data,
+        openOrders,
+        creditBalance: Number(account.creditBalance) || 0,
+        totalDues: Number(account.duesBalance) || 0,
+        openOrdersCount: openOrders.length
+      };
     },
     enabled: Boolean(customerId) && options.enabled !== false
   });

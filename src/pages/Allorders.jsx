@@ -1,7 +1,10 @@
+import { tr } from '../i18n/translate';
 import React, { useState } from 'react';
+import { useUrlState } from '../hooks/useNavigationState';
 import { useGetOrders, useUpdateOrderStatus, useDeleteOrder } from '../hooks/useOrder';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'react-toastify';
 import { 
   FiSearch, 
   FiBox, 
@@ -20,6 +23,8 @@ import { getStatusColor } from '../utils/orderStatus';
 
 export { getStatusColor };
 
+const STATUS_FILTERS = ['All', 'Active', 'PartlyDelivered', 'PendingQC', 'Pending', 'In Progress', 'Completed', 'Delivered', 'Cancelled'];
+
 const Allorders = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -27,7 +32,7 @@ const Allorders = () => {
 
   // Filters & Server Pagination State
   const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState('All');
+  const [statusFilter, setStatusFilter] = useUrlState('status', STATUS_FILTERS, 'All');
   const [currentPage, setCurrentPage] = useState(1);
   const PAGE_SIZE = 10;
   const [viewingOrder, setViewingOrder] = useState(null);
@@ -120,12 +125,12 @@ const Allorders = () => {
   const handleDelete = (id) => {
     const targetOrder = (Array.isArray(orders) ? orders : (orders?.orders || [])).find(o => o._id === id);
     if (targetOrder) {
-      if (Number(targetOrder.paidAmount || targetOrder.advancePaid || 0) > 0 || targetOrder.orderStatus === 'Delivered') {
+      if (Number(targetOrder.paidAmount || targetOrder.advancePaid || 0) > 0 || targetOrder.orderStatus === 'Delivered' || targetOrder.deliveries?.length > 0) {
         toast.error('Cannot delete order with active payments or delivered status. Please cancel the order instead.');
         return;
       }
     }
-    if (window.confirm('Are you sure you want to delete this order?')) {
+    if (window.confirm(tr('Are you sure you want to delete this order?'))) {
       deleteOrder(id);
     }
   };
@@ -155,6 +160,7 @@ const Allorders = () => {
               <option value="All">{t('orders.filterByStatus')}</option>
               <option value="Active">{t('dashboard.activeOrders')}</option>
               <option value="Delivered">{t('orders.delivered')}</option>
+              <option value="PartlyDelivered">{t('orders.partlyDelivered')}</option>
               <option value="PendingQC">{t('orders.qcInspection')} ({totalPendingQC})</option>
               {statusOptions.map(opt => <option key={opt} value={opt}>{opt}</option>)}
             </select>
@@ -173,7 +179,7 @@ const Allorders = () => {
             {searchTerm && (
               <button 
                 onClick={() => { setSearchTerm(''); setCurrentPage(1); }}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-black p-0.5 rounded-full cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-black p-0.5 rounded cursor-pointer"
                 title={t('common.clear')}
               >
                 <FiX className="text-xs" />
@@ -205,7 +211,7 @@ const Allorders = () => {
                 <span className="truncate">{tab.label}</span>
               </div>
               {tab.count !== undefined && (
-                <span className={`px-1.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold shrink-0 ${
+                <span className={`px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold shrink-0 ${
                   isActive 
                     ? 'bg-[#DFAC43] text-[#0F172A]' 
                     : tab.isAlert

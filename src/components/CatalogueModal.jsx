@@ -1,3 +1,4 @@
+import { tr } from '../i18n/translate';
 import React, { useState, useEffect } from 'react';
 import { FiX } from 'react-icons/fi';
 import { useAddCatalogue, useUpdateCatalogue } from '../hooks/useCatalogue';
@@ -48,7 +49,7 @@ const CatalogueModal = ({ item = null, closeModal, categories = [], defaultCateg
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!isEdit && !image) {
-      return alert('Please select a design image!');
+      return alert(tr('Please select a design image!'));
     }
 
     const finalTitle = form.title.trim() || 'Vol. Design';
@@ -129,7 +130,7 @@ const CatalogueModal = ({ item = null, closeModal, categories = [], defaultCateg
               required={!isEdit}
               type="file"
               accept="image/*"
-              className="w-full border border-gray-300 p-2 rounded text-xs bg-gray-50 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#0F172A] file:text-white hover:file:bg-[#DFAC43] hover:file:text-black cursor-pointer"
+              className="w-full border border-gray-300 p-2 rounded text-xs bg-gray-50 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-[#0F172A] file:text-white hover:file:bg-[#DFAC43] hover:file:text-black cursor-pointer"
               onChange={handleImageChange}
             />
             <p className="text-[11px] text-gray-500 mt-1 font-medium">

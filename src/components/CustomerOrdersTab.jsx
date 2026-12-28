@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiPlus, FiShoppingBag, FiCalendar, FiPrinter } from 'react-icons/fi';
 import { useIsMobile } from '../hooks/useIsMobile';
+import PartlyDeliveredBadge from './PartlyDeliveredBadge';
 
 // ====================================================================
 // SUB-COMPONENT: ORDERS TAB
@@ -63,8 +64,14 @@ const CustomerOrdersTab = ({ orders = [], customer, newOrderUrl }) => {
         </div>
       </div>
 
+      {customer?.familyHead && (
+        <p className="bg-amber-50 border border-amber-200 rounded p-2.5 text-xs font-semibold text-amber-950">
+          Family orders are on the family head: <Link to={`/admin/customers/${customer.familyHead._id}`} className="font-black underline">{customer.familyHead.name}</Link>. Only this person's own older orders appear here.
+        </p>
+      )}
+
       {filteredOrders.length === 0 ? (
-        <div className="text-center py-12 sm:py-16 bg-gray-50 border-2 border-dashed border-gray-200 rounded-xl p-4">
+        <div className="text-center py-12 sm:py-16 bg-gray-50 border-2 border-dashed border-gray-200 rounded p-4">
           <FiShoppingBag className="text-4xl text-gray-400 mx-auto mb-3" />
           <p className="text-gray-600 font-bold text-sm">No orders matching selected filter.</p>
         </div>
@@ -81,11 +88,11 @@ const CustomerOrdersTab = ({ orders = [], customer, newOrderUrl }) => {
                 return (
                   <div 
                     key={order._id} 
-                    className="bg-white rounded-xl border border-gray-200 shadow-sm p-3.5 space-y-3 transition hover:border-gray-300"
+                    className="bg-white rounded border border-gray-200 shadow-sm p-3.5 space-y-3 transition hover:border-gray-300"
                   >
                     {/* Order # & Status */}
                     <div className="flex items-center justify-between gap-2 border-b border-gray-100 pb-2.5">
-                      <span className="font-black text-gray-900 text-xs bg-gray-100 border border-gray-200 px-2 py-0.5 rounded-md font-sans">
+                      <span className="font-black text-gray-900 text-xs bg-gray-100 border border-gray-200 px-2 py-0.5 rounded font-sans">
                         #BT-{order.orderNumber}
                       </span>
                       <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${getStatusBadgeClass(order.orderStatus)}`}>
@@ -111,15 +118,15 @@ const CustomerOrdersTab = ({ orders = [], customer, newOrderUrl }) => {
                     </div>
 
                     {/* Suits & Fabric */}
-                    <div className="text-xs bg-gray-50 p-2 rounded-lg border border-gray-150">
-                      <span className="font-bold text-gray-800">{order.suits?.length || 0} Suits</span>
+                    <div className="text-xs bg-gray-50 p-2 rounded border border-gray-150">
+                      <span className="font-bold text-gray-800">{order.suits?.length || 0} Suits</span> <PartlyDeliveredBadge order={order} />
                       {order.suits?.[0]?.fabricDetails && (
                         <span className="text-gray-500 ml-1">({order.suits[0].fabricDetails})</span>
                       )}
                     </div>
 
                     {/* Financial Breakdown */}
-                    <div className="grid grid-cols-3 gap-1 text-center bg-gray-50/70 p-2 rounded-lg border border-gray-150 text-xs">
+                    <div className="grid grid-cols-3 gap-1 text-center bg-gray-50/70 p-2 rounded border border-gray-150 text-xs">
                       <div>
                         <span className="text-[9px] font-bold text-gray-400 uppercase block">Total</span>
                         <span className="font-black text-gray-900 text-xs font-sans">Rs {total.toLocaleString()}</span>
@@ -141,7 +148,7 @@ const CustomerOrdersTab = ({ orders = [], customer, newOrderUrl }) => {
                       <button
                         type="button"
                         disabled
-                        className="w-full py-2 bg-gray-100 text-gray-400 font-bold rounded-lg text-xs flex items-center justify-center gap-1.5 border border-gray-200 cursor-not-allowed opacity-60"
+                        className="w-full py-2 bg-gray-100 text-gray-400 font-bold rounded text-xs flex items-center justify-center gap-1.5 border border-gray-200 cursor-not-allowed opacity-60"
                         title="Cancelled order invoice cannot be printed"
                       >
                         <FiPrinter className="text-xs" />
@@ -150,7 +157,7 @@ const CustomerOrdersTab = ({ orders = [], customer, newOrderUrl }) => {
                     ) : (
                       <Link
                         to={`/admin/print/${order._id}`}
-                        className="w-full py-2 bg-gray-100 hover:bg-[#0F172A] hover:text-[#DFAC43] text-gray-800 font-bold rounded-lg transition text-xs flex items-center justify-center gap-1.5 border border-gray-200 shadow-2xs"
+                        className="w-full py-2 bg-gray-100 hover:bg-[#0F172A] hover:text-[#DFAC43] text-gray-800 font-bold rounded transition text-xs flex items-center justify-center gap-1.5 border border-gray-200 shadow-2xs"
                       >
                         <FiPrinter className="text-xs" />
                         <span>Print / View Invoice</span>
@@ -209,6 +216,7 @@ const CustomerOrdersTab = ({ orders = [], customer, newOrderUrl }) => {
                             <span className={`px-2.5 py-0.5 rounded text-[10px] font-black uppercase ${getStatusBadgeClass(order.orderStatus)}`}>
                               {order.orderStatus || 'Pending'}
                             </span>
+                            <div className="mt-1"><PartlyDeliveredBadge order={order} /></div>
                           </td>
                           <td className="p-3.5 text-right font-black text-gray-900 font-sans whitespace-nowrap">
                             Rs {total.toLocaleString()}

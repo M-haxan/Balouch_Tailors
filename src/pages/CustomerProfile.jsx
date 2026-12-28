@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useUrlState } from '../hooks/useNavigationState';
+import StickyBar from '../components/StickyBar';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import defaultLogo from '../assets/BT_Logo.png';
 import { useGetShopSettings } from '../hooks/useShopSettings';
@@ -9,6 +11,8 @@ import {
   useRefundCredit
 } from '../hooks/useCustomers';
 import CustomerMeasurementsTab from '../components/CustomerMeasurementsTab';
+import CustomerFamilyTab from '../components/CustomerFamilyTab';
+import { contactOf, familyCode, newOrderPath } from '../utils/family';
 import CustomerOrdersTab from '../components/CustomerOrdersTab';
 import CustomerKhataLedgerTab from '../components/CustomerKhataLedgerTab';
 import CustomerEditProfileModal from '../components/CustomerEditProfileModal';
@@ -17,6 +21,7 @@ import CustomerSettleKhataModal from '../components/CustomerSettleKhataModal';
 import CustomerStitchingPreferencesModal from '../components/CustomerStitchingPreferencesModal';
 import {
   FiUser,
+  FiUsers,
   FiPhone,
   FiMapPin,
   FiShoppingBag,
@@ -47,6 +52,8 @@ import { FaMoneyBillWave } from 'react-icons/fa';
 import { FaWhatsapp } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 
+const CUSTOMER_TABS = ['overview', 'family', 'measurements', 'orders', 'khata'];
+
 const CustomerProfile = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -56,7 +63,7 @@ const CustomerProfile = () => {
   const { data: shopSettings } = useGetShopSettings();
   const shopName = shopSettings?.shopName || 'Balouch Tailors';
 
-  const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'measurements' | 'orders' | 'khata'
+  const [activeTab, setActiveTab] = useUrlState('tab', CUSTOMER_TABS, 'overview');
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
   const [isEditPreferencesOpen, setIsEditPreferencesOpen] = useState(false);
 
@@ -156,11 +163,13 @@ const CustomerProfile = () => {
     });
   };
 
+  const contact = contactOf(customer); // a family member without own number shows the head's
+
   const formattedCustomerId = customer.customerNumber ? `#C-${customer.customerNumber}` : `#C-${customer._id.slice(-4).toUpperCase()}`;
 
   // Direct WhatsApp chat handler
   const handleOpenWhatsApp = () => {
-    const rawNum = customer.whatsapp || customer.phone;
+    const rawNum = contact.whatsapp || contact.phone;
     if (!rawNum) {
       toast.warning('No phone or WhatsApp number available.');
       return;
@@ -181,24 +190,10 @@ const CustomerProfile = () => {
   };
 
   return (
-    <div className="bg-white min-h-[90vh] p-3 sm:p-6 md:p-8 space-y-4 sm:space-y-6 max-w-full overflow-x-hidden">
+    <div className="bg-white min-h-[90vh] p-3 sm:p-6 md:p-8 space-y-4 sm:space-y-6 max-w-full overflow-x-clip">
 
-      {/* 1. TOP NAVIGATION & BREADCRUMB */}
-      <div className="flex flex-wrap justify-between items-center gap-3 pb-2 border-b border-gray-100">
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <button
-            onClick={() => navigate('/admin/customers')}
-            className="p-2 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 transition flex items-center gap-1.5 text-xs font-bold"
-          >
-            <FiArrowLeft className="text-base" /> Customers Directory
-          </button>
-          <span className="text-gray-300">/</span>
-          <span className="text-xs font-black text-gray-500 uppercase tracking-wider">Profile</span>
-          <span className="bg-black text-[#DFAC43] text-xs font-black px-2.5 py-0.5 rounded">
-            {formattedCustomerId}
-          </span>
-        </div>
-
+      {/* 1. DELETE BUTTON */}
+      <div className="flex justify-end items-center gap-3 pb-2 border-b border-gray-100">
         <div className="flex items-center gap-2">
           {/* <button
             onClick={() => refetch()}
@@ -227,10 +222,10 @@ const CustomerProfile = () => {
               <img
                 src={customer.profileImage.url}
                 alt={customer.name}
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-[#DFAC43] shadow-md shrink-0"
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded object-cover border-2 border-[#DFAC43] shadow-md shrink-0"
               />
             ) : (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#0F172A] text-[#DFAC43] flex items-center justify-center font-black text-2xl sm:text-3xl shadow-md shrink-0 border-2 border-[#DFAC43]/40">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center font-black text-2xl sm:text-3xl shadow-md shrink-0 border-2 border-[#DFAC43]/40">
                 {customer.name?.[0]?.toUpperCase() || 'C'}
               </div>
             )}
@@ -241,6 +236,15 @@ const CustomerProfile = () => {
                 <span className="bg-black text-[#DFAC43] text-xs font-black px-2.5 py-1 rounded">
                   {formattedCustomerId}
                 </span>
+                {customer.familyNumber && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('family')}
+                    className="bg-amber-100 text-amber-950 border border-amber-300 text-xs font-black px-2.5 py-0.5 rounded flex items-center gap-1 cursor-pointer"
+                  >
+                    <FiUsers /> {familyCode(customer)}{customer.familyHead ? ` • ${customer.relation || 'Member'} of ${customer.familyHead.name}` : ' • Family Head'}
+                  </button>
+                )}
                 {customer.city && (
                   <span className="bg-gray-100 text-gray-700 text-xs font-bold px-2.5 py-0.5 rounded flex items-center gap-1">
                     <FiMapPin className="text-gray-400 text-xs shrink-0" />
@@ -252,17 +256,17 @@ const CustomerProfile = () => {
               <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 text-xs sm:text-sm text-gray-600 font-medium pt-1">
                 <div className="flex items-center gap-1.5">
                   <FiPhone className="text-[#DFAC43] shrink-0" />
-                  <span className="font-semibold text-gray-900">{formatPhone(customer.phone)}</span>
+                  <span className="font-semibold text-gray-900">{formatPhone(contact.phone)}</span>
                 </div>
 
-                {customer.whatsapp && (
+                {contact.whatsapp && (
                   <button
                     onClick={handleOpenWhatsApp}
                     className="flex items-center gap-1.5 text-green-700 bg-green-50 hover:bg-green-100 px-2.5 py-0.5 rounded font-bold transition border border-green-200"
                     title="Send WhatsApp Message"
                   >
                     <FaWhatsapp className="text-green-600 text-sm" />
-                    <span>{customer.whatsapp}</span>
+                    <span>{contact.whatsapp}</span>
                     <FiExternalLink className="text-[10px]" />
                   </button>
                 )}
@@ -277,7 +281,7 @@ const CustomerProfile = () => {
 
               <div className="flex items-center gap-1.5 text-xs text-gray-500 pt-0.5">
                 <FiMapPin className="text-gray-400 shrink-0" />
-                <span className="break-words">{customer.address || 'No street address recorded'}</span>
+                <span className="break-words">{contact.address || 'No street address recorded'}</span>
               </div>
             </div>
           </div>
@@ -297,7 +301,7 @@ const CustomerProfile = () => {
               <FiScissors /> Record Measurement
             </button>
             <button
-              onClick={() => navigate(`/admin/orders/create?customerId=${customer._id}`)}
+              onClick={() => navigate(newOrderPath(customer))}
               className="w-full sm:w-auto justify-center px-4 sm:px-5 py-2.5 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-black text-xs rounded transition flex items-center gap-2 shadow-md whitespace-nowrap"
             >
               <FiPlus className="text-base" /> New Order
@@ -382,11 +386,12 @@ const CustomerProfile = () => {
 
       </div>
 
-      {/* 4. TAB HEADERS (EQUAL SIZE GRID ON MOBILE & DESKTOP) */}
-      <div className="border-b border-gray-200 pb-2">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+      {/* 4. TAB HEADERS (stay on the screen while scrolling) */}
+      <StickyBar active={activeTab} className="bg-white border-b border-gray-200 py-2">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar">
           {[
             { id: 'overview', label: 'Overview', icon: FiUser },
+            { id: 'family', label: 'Family', icon: FiUsers },
             { id: 'measurements', label: `Measurements (${customer.measurements?.length || 0})`, icon: FiScissors },
             { id: 'orders', label: `Orders (${orders.length})`, icon: FiShoppingBag },
             { id: 'khata', label: 'Payments', icon: FiBook },
@@ -396,20 +401,21 @@ const CustomerProfile = () => {
             return (
               <button
                 key={tab.id}
+                aria-current={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`py-2.5 sm:py-3 px-2 sm:px-4 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 rounded border transition cursor-pointer text-center ${
+                className={`flex-1 whitespace-nowrap py-2.5 sm:py-3 px-2 sm:px-4 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 rounded border transition cursor-pointer text-center ${
                   isActive
                     ? 'border-[#DFAC43] text-[#0F172A] bg-amber-50 shadow-xs'
                     : 'border-gray-200 text-gray-600 hover:text-black hover:bg-gray-50'
                 }`}
               >
                 <Icon className={`text-sm shrink-0 ${isActive ? 'text-[#DFAC43]' : 'text-gray-400'}`} />
-                <span className="truncate">{tab.label}</span>
+                <span>{tab.label}</span>
               </button>
             );
           })}
         </div>
-      </div>
+      </StickyBar>
 
       {/* 5. TAB CONTENT PANELS */}
       <div className="space-y-4 sm:space-y-6">
@@ -454,20 +460,20 @@ const CustomerProfile = () => {
                     <span className="text-[10px] font-black uppercase text-gray-400 block tracking-wider">Primary Mobile Contact</span>
                     <p className="text-base font-bold text-gray-900 flex items-center gap-2">
                       <FiPhone className="text-gray-500 text-sm" />
-                      <span>{formatPhone(customer.phone)}</span>
+                      <span>{formatPhone(contact.phone)}</span>
                     </p>
                   </div>
 
                   <div className="p-4 rounded bg-gray-50 border border-gray-100 space-y-1">
                     <span className="text-[10px] font-black uppercase text-gray-400 block tracking-wider">WhatsApp Number</span>
                     <p className="text-base font-bold text-gray-900">
-                      {customer.whatsapp ? (
+                      {contact.whatsapp ? (
                         <button
                           onClick={handleOpenWhatsApp}
                           className="text-green-700 font-bold flex items-center gap-1.5 hover:underline"
                         >
                           <FaWhatsapp className="text-green-600 text-base" />
-                          <span>{customer.whatsapp}</span>
+                          <span>{contact.whatsapp}</span>
                         </button>
                       ) : (
                         <span className="text-gray-400 font-normal italic text-sm">Not specified</span>
@@ -492,7 +498,7 @@ const CustomerProfile = () => {
 
                   <div className="p-4 rounded bg-gray-50 border border-gray-100 space-y-1">
                     <span className="text-[10px] font-black uppercase text-gray-400 block tracking-wider">Street / Delivery Address</span>
-                    <p className="text-sm font-medium text-gray-800 leading-relaxed">{customer.address || 'No street address provided'}</p>
+                    <p className="text-sm font-medium text-gray-800 leading-relaxed">{contact.address || 'No street address provided'}</p>
                   </div>
 
                   <div className="p-4 rounded bg-gray-50 border border-gray-100 space-y-1">
@@ -618,6 +624,8 @@ const CustomerProfile = () => {
         {/* ============================================================ */}
         {/* TAB 2: MEASUREMENTS */}
         {/* ============================================================ */}
+        {activeTab === 'family' && <CustomerFamilyTab customer={customer} />}
+
         {activeTab === 'measurements' && (
           <CustomerMeasurementsTab
             customer={customer}
@@ -635,7 +643,7 @@ const CustomerProfile = () => {
           <CustomerOrdersTab
             orders={orders}
             customer={customer}
-            newOrderUrl={`/admin/orders/create?customerId=${customer._id}`}
+            newOrderUrl={newOrderPath(customer)}
           />
         )}
 

@@ -16,6 +16,7 @@ import {
   useUpdateShopSettings 
 } from '../hooks/useShopSettings';
 import { 
+  FiCalendar,
   FiEdit, 
   FiTrash2, 
   FiPlus, 
@@ -39,11 +40,14 @@ import {
 import { FaMoneyBillWave } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
+import { useUrlState } from '../hooks/useNavigationState';
+import StickyBar from '../components/StickyBar';
+import CapacitySettings from '../components/CapacitySettings';
 
 const AdminSettings = () => {
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState('rates'); // 'rates' | 'templates' | 'general'
-  const [rateSection, setRateSection] = useState('services'); // 'services' (Garment Categories) | 'customizations' (Add-ons)
+  const [activeTab, setActiveTab] = useUrlState('tab', ['rates', 'templates', 'general', 'capacity'], 'rates');
+  const [rateSection, setRateSection] = useUrlState('section', ['services', 'customizations'], 'services'); // 'services' (Garment Categories) | 'customizations' (Add-ons)
   
   // --- TEMPLATES DATA ---
   const { data: templates = [], isLoading: loadingTemplates } = useGetTemplates();
@@ -102,9 +106,9 @@ const AdminSettings = () => {
   return (
     <div className="space-y-6">
       
-      {/* TOP HEADER & RESPONSIVE TABS ROW */}
+      {/* TOP HEADER */}
       <div className="bg-white rounded shadow-sm border border-gray-200/90 p-4 sm:p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 sm:pb-5 border-b border-gray-100">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="text-lg sm:text-2xl md:text-3xl font-black text-gray-900 tracking-tight flex items-center gap-2">
               <FiSettings className="text-[#DFAC43] shrink-0 text-lg sm:text-2xl" /> {t('settings.title')}
@@ -114,12 +118,15 @@ const AdminSettings = () => {
             </p>
           </div>
         </div>
+      </div>
 
-        {/* Navigation Tabs (Single Line, Never Wraps) */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 pt-4 w-full">
+      {/* Navigation Tabs (one line, stay on the screen while scrolling) */}
+      <StickyBar active={activeTab} className="bg-white rounded shadow-sm border border-gray-200/90 p-2">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar">
           <button 
+            aria-current={activeTab === 'rates'}
             onClick={() => setActiveTab('rates')}
-            className={`w-full flex items-center justify-between gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded text-xs sm:text-sm font-black transition-all cursor-pointer ${
+            className={`flex-1 flex items-center justify-between gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === 'rates' 
                 ? 'bg-[#0F172A] text-[#DFAC43] shadow-md' 
                 : 'bg-gray-50 text-gray-600 hover:bg-gray-100 hover:text-black border border-gray-200'
@@ -137,8 +144,9 @@ const AdminSettings = () => {
           </button>
           
           <button 
+            aria-current={activeTab === 'templates'}
             onClick={() => setActiveTab('templates')}
-            className={`w-full flex items-center justify-between gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded text-xs sm:text-sm font-black transition-all cursor-pointer ${
+            className={`flex-1 flex items-center justify-between gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === 'templates' 
                 ? 'bg-[#0F172A] text-[#DFAC43] shadow-md' 
                 : 'bg-gray-50 text-gray-600 hover:bg-gray-100 hover:text-black border border-gray-200'
@@ -156,8 +164,9 @@ const AdminSettings = () => {
           </button>
           
           <button 
+            aria-current={activeTab === 'general'}
             onClick={() => setActiveTab('general')}
-            className={`w-full flex items-center justify-between gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded text-xs sm:text-sm font-black transition-all cursor-pointer ${
+            className={`flex-1 flex items-center justify-between gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === 'general' 
                 ? 'bg-[#0F172A] text-[#DFAC43] shadow-md' 
                 : 'bg-gray-50 text-gray-600 hover:bg-gray-100 hover:text-black border border-gray-200'
@@ -168,8 +177,23 @@ const AdminSettings = () => {
               <span className="whitespace-nowrap tracking-tight">{t('settings.shopDetails')}</span>
             </div>
           </button>
+
+          <button 
+            aria-current={activeTab === 'capacity'}
+            onClick={() => setActiveTab('capacity')}
+            className={`flex-1 flex items-center justify-between gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded text-xs sm:text-sm font-black transition-all cursor-pointer ${
+              activeTab === 'capacity' 
+                ? 'bg-[#0F172A] text-[#DFAC43] shadow-md' 
+                : 'bg-gray-50 text-gray-600 hover:bg-gray-100 hover:text-black border border-gray-200'
+            }`}
+          >
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              <FiCalendar className="text-sm sm:text-base shrink-0" />
+              <span className="whitespace-nowrap tracking-tight">{t('capacity.tab')}</span>
+            </div>
+          </button>
         </div>
-      </div>
+      </StickyBar>
 
       {/* FULL-WIDTH CONTENT CARD */}
       <div className="bg-white rounded shadow-sm border border-gray-200/90 p-4 sm:p-6 md:p-8 min-w-0">
@@ -298,6 +322,9 @@ const AdminSettings = () => {
                                 <span className="font-black text-gray-900 text-sm sm:text-base">
                                   {item.serviceName}
                                 </span>
+                                {(item.capacityUnits ?? 1) !== 1 && (
+                                  <span className="block text-[11px] text-gray-500 font-semibold">Counts as {item.capacityUnits} suits of work</span>
+                                )}
                               </td>
                               <td className="py-3.5 px-4 text-right font-black font-sans text-sm sm:text-base text-gray-900">
                                 Rs {Number(item.price || 0).toLocaleString()}
@@ -478,6 +505,9 @@ const AdminSettings = () => {
         {activeTab === 'general' && (
           <ShopGeneralSettings />
         )}
+
+        {/* TAB 4: CAPACITY (HOW MANY SUITS PER DAY) */}
+        {activeTab === 'capacity' && <CapacitySettings />}
       </div>
 
       {/* --- STREAMLINED 2-FIELD PRICING MODAL --- */}
@@ -513,6 +543,7 @@ const PricingModal = ({ item, initialType = 'service', closeModal }) => {
 
   const [serviceName, setServiceName] = useState(item?.serviceName || '');
   const [price, setPrice] = useState(item?.price !== undefined ? item.price : '');
+  const [capacityUnits, setCapacityUnits] = useState(item?.capacityUnits ?? 1);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -528,7 +559,8 @@ const PricingModal = ({ item, initialType = 'service', closeModal }) => {
     const payload = {
       itemType: isService ? 'service' : 'customization',
       serviceName: serviceName.trim(),
-      price: Number(price)
+      price: Number(price),
+      ...(isService ? { capacityUnits: capacityUnits === '' ? 1 : Number(capacityUnits) } : {})
     };
 
     if (isEditMode) {
@@ -564,7 +596,7 @@ const PricingModal = ({ item, initialType = 'service', closeModal }) => {
           </button>
         </div>
 
-        {/* Form Body - Exactly 2 Fields */}
+        {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4">
           
           <div>
@@ -598,6 +630,22 @@ const PricingModal = ({ item, initialType = 'service', closeModal }) => {
               />
             </div>
           </div>
+
+          {isService && (
+            <label className="block">
+              <span className="block text-xs font-black text-gray-700 uppercase tracking-wider mb-1.5">Counts as how many suits?</span>
+              <input
+                type="number"
+                min="0"
+                max="100"
+                step="any"
+                value={capacityUnits}
+                onChange={(e) => setCapacityUnits(e.target.value)}
+                className="w-full border-2 border-gray-200 focus:border-[#DFAC43] rounded p-3 outline-none text-base font-black text-black transition"
+              />
+              <span className="block text-[11px] text-gray-500 font-medium mt-1">For the booking calendar. Normal suit = 1. If a Sherwani takes the time of 4 suits, write 4.</span>
+            </label>
+          )}
 
           {/* Footer Actions */}
           <div className="flex justify-end gap-3 pt-4 border-t border-gray-100 mt-6">
@@ -1021,7 +1069,7 @@ const ShopGeneralSettings = () => {
                 Proprietor: {form.proprietor || 'Zubair Balouch'}
               </p>
               <p className="font-black text-[9px] font-sans">
-                📞 {form.primaryPhone || '0313-4389192'}{form.secondaryPhone ? ` | ${form.secondaryPhone}` : ''}
+                <FiPhone className="inline align-[-0.125em]" /> {form.primaryPhone || '0313-4389192'}{form.secondaryPhone ? ` | ${form.secondaryPhone}` : ''}
               </p>
               <p className="text-[8px] text-gray-600 leading-tight px-2">
                 {form.address || 'Hazori Bagh Road, Street 1, Muhallah Muhammadi, Multan'}

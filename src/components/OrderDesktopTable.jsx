@@ -1,5 +1,6 @@
 import React from 'react';
 import { formatPhone } from '../utils/formatters';
+import PartlyDeliveredBadge from './PartlyDeliveredBadge';
 import { 
   FiUser, 
   FiCheck, 
@@ -87,9 +88,10 @@ const OrderDesktopTable = ({
                 {/* Suit Count & QC Badges */}
                 <td className="py-3 px-3 text-center">
                   <div className="inline-flex flex-col items-center gap-0.5">
-                    <span className="bg-gray-100 text-black font-bold px-2 py-0.5 rounded-md text-[11px] sm:text-xs">
+                    <span className="bg-gray-100 text-black font-bold px-2 py-0.5 rounded text-[11px] sm:text-xs">
                       {order.suits?.length || 0} Suits
                     </span>
+                    <PartlyDeliveredBadge order={order} />
                     {hasPendingQC && (
                       <span className="bg-[#DFAC43] text-[#0F172A] text-[8px] sm:text-[9px] font-black px-1 py-0.5 rounded uppercase inline-flex items-center gap-0.5 animate-pulse whitespace-nowrap">
                         <FiClock /> Needs QC
@@ -122,7 +124,7 @@ const OrderDesktopTable = ({
                     disabled={['Delivered', 'Cancelled'].includes(order.orderStatus)}
                     onChange={(e) => handleStatusChange(order, e.target.value)}
                     title={['Delivered', 'Cancelled'].includes(order.orderStatus) ? `${order.orderStatus} orders are locked` : ''}
-                    className={`text-[11px] sm:text-xs font-bold px-2 py-1 sm:py-1.5 rounded-lg border outline-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-75 text-center ${getStatusColor(order.orderStatus)}`}
+                    className={`text-[11px] sm:text-xs font-bold px-2 py-1 sm:py-1.5 rounded border outline-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-75 text-center ${getStatusColor(order.orderStatus)}`}
                   >
                     {statusOptions.map(opt => <option key={opt} value={opt} className="bg-white text-black">{opt}</option>)}
                   </select>
@@ -137,7 +139,7 @@ const OrderDesktopTable = ({
                         type="button"
                         disabled={order.orderStatus === 'Cancelled'}
                         onClick={() => order.orderStatus !== 'Cancelled' && setDeliveryModalOrder(order)}
-                        className={`text-[11px] sm:text-xs font-black px-2 py-1 sm:py-1.5 rounded-lg transition shadow-2xs flex items-center gap-1 shrink-0 ${
+                        className={`text-[11px] sm:text-xs font-black px-2 py-1 sm:py-1.5 rounded transition shadow-2xs flex items-center gap-1 shrink-0 ${
                           order.orderStatus === 'Cancelled'
                             ? 'bg-gray-100 text-gray-400 cursor-not-allowed opacity-60'
                             : 'bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] cursor-pointer'
@@ -150,7 +152,7 @@ const OrderDesktopTable = ({
 
                     <button 
                       onClick={() => handleOpenViewOrder(order)}
-                      className={`p-1 sm:p-1.5 rounded-lg transition shadow-2xs cursor-pointer ${
+                      className={`p-1 sm:p-1.5 rounded transition shadow-2xs cursor-pointer ${
                         hasPendingQC 
                           ? 'bg-[#DFAC43] text-[#0F172A] font-bold hover:bg-white ring-1 ring-[#DFAC43]' 
                           : 'bg-gray-100 hover:bg-gray-200 text-gray-800'
@@ -163,7 +165,7 @@ const OrderDesktopTable = ({
                       type="button"
                       disabled={order.orderStatus === 'Cancelled'}
                       onClick={() => order.orderStatus !== 'Cancelled' && navigate(`/admin/print/${order._id}`)}
-                      className={`p-1 sm:p-1.5 rounded-lg transition shadow-2xs ${
+                      className={`p-1 sm:p-1.5 rounded transition shadow-2xs ${
                         order.orderStatus === 'Cancelled'
                           ? 'bg-gray-100 text-gray-400 cursor-not-allowed opacity-60'
                           : 'bg-[#0F172A] hover:bg-gray-800 text-[#DFAC43] cursor-pointer'
@@ -175,7 +177,7 @@ const OrderDesktopTable = ({
                     <button 
                       onClick={() => handleDelete(order._id)}
                       disabled={isDeleting}
-                      className="bg-red-50 hover:bg-red-100 text-red-600 p-1 sm:p-1.5 rounded-lg transition shadow-2xs cursor-pointer"
+                      className="bg-red-50 hover:bg-red-100 text-red-600 p-1 sm:p-1.5 rounded transition shadow-2xs cursor-pointer"
                       title="Delete Order"
                     >
                       <FiTrash2 className="text-xs sm:text-sm" />

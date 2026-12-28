@@ -1,3 +1,4 @@
+import { tr } from '../i18n/translate';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useAuthStore from '../Store/authStore';
@@ -8,6 +9,11 @@ import { newIdempotencyKey } from '../utils/idempotency';
 // import { getStatusColor } from '../utils/orderStatus';
 import { toast } from 'react-toastify';
 import { useGetOrderById, useGetOrders, useUpdateOrderStatus, useOrderPayments, useVoidPayment, useCancelOrder, useRefundOrder } from '../hooks/useOrder';
+import PartlyDeliveredBadge from './PartlyDeliveredBadge';
+import SectionNav from './SectionNav';
+import DeliveryReceiptModal from './DeliveryReceiptModal';
+import { rs, slipDate, slipTime } from '../utils/slip';
+import { deliveredValue, isPartlyDelivered, pendingItems } from '../utils/orderDelivery';
 import { getStatusColor, ORDER_STATUS_OPTIONS, ORDER_STATUS_FLOW } from '../utils/orderStatus';
 import { 
   FiUser, 
@@ -151,6 +157,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
   const [workerDrafts, setWorkerDrafts] = useState({});
   // State for printing individual suit job card / parchi
   const [printJobSuit, setPrintJobSuit] = useState(null);
+  const [printDelivery, setPrintDelivery] = useState(null);
 
   const ordersList = Array.isArray(ordersResponse) ? ordersResponse : (ordersResponse?.data || []);
   const order = orderByIdData || ordersList.find(o => o._id === orderId);
@@ -159,7 +166,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
     if (isLoadingOrder) {
       return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 font-sans">
-          <div className="bg-white rounded-xl p-8 text-center space-y-3 max-w-sm w-full shadow-2xl border border-gray-200">
+          <div className="bg-white rounded p-8 text-center space-y-3 max-w-sm w-full shadow-2xl border border-gray-200">
             <div className="w-9 h-9 border-4 border-[#0F172A] border-t-[#DFAC43] rounded-full animate-spin mx-auto"></div>
             <p className="text-xs font-bold text-gray-800">Loading Order Details...</p>
           </div>
@@ -218,11 +225,16 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
 
     // ---- Assign button state (prevents repeated / useless assign requests) ----
   const isCancelled = order.orderStatus === 'Cancelled';
+  // A delivered suit is locked even while the rest of its order is still open
   const orderLocked = ['Delivered', 'Cancelled'].includes(order.orderStatus);
+  const suitLocked = orderLocked || Boolean(activeSuit.deliveredAt);
+  // Partly delivered: cancelling drops only the remaining suits, and only extra money is returned
+  const cancelsRemaining = isPartlyDelivered(order);
+  const refundableAmount = Math.max(0, Number(order.paidAmount || 0) - (cancelsRemaining ? deliveredValue(order) : 0));
   const isStitchLocked = isStitched || isUnderInspection;          // QC / stitched suits cannot be re-assigned
   const isSuitAssigned = Boolean(currentAssignedId);
   const assignmentChanged = draftValue !== currentAssignedId;       // nothing new selected => nothing to send
-  const canAssign = !orderLocked && !isStitchLocked && !isAssigningStage && assignmentChanged;
+  const canAssign = !suitLocked && !isStitchLocked && !isAssigningStage && assignmentChanged;
 
   const assignButtonLabel = isAssigningStage
     ? 'Assigning...'
@@ -301,9 +313,14 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
       return;
     }
 
+    if (newStatus === 'Cancelled' && cancelsRemaining) {
+      toast.info('Some suits are already delivered. Use "Cancel Remaining Suits" below.');
+      return;
+    }
+
     if (newStatus === 'Cancelled') {
       const ok = window.confirm(
-        `Cancel order #BT-${order.orderNumber}? A cancelled order is locked and cannot be edited or assigned again.`
+        tr(`Cancel order #BT-${order.orderNumber}? A cancelled order is locked and cannot be edited or assigned again.`)
       );
       if (!ok) return;
     }
@@ -348,9 +365,8 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
       return;
     }
 
-    const paidAmt = Number(order.paidAmount || 0);
     const refundPayload =
-      paidAmt > 0
+      refundableAmount > 0
         ? {
             mode: cancelRefundMode === 'cash' ? 'cash' : 'credit',
             ...(cancelRefundMode === 'cash' ? { method: cancelRefundMethod } : {})
@@ -428,6 +444,20 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
             </button>
           </div>
 
+          {!isCancelled && (
+            <SectionNav
+              className="shrink-0 !rounded-none !border-0 !border-b"
+              sections={[
+                { id: 'order-info', label: 'Summary' },
+                { id: 'order-suit', label: 'Suit Details' },
+                { id: 'order-actions', label: 'Photo, Status & Karigar' },
+                ...(order.alterations?.length > 0 ? [{ id: 'order-alterations', label: 'Alterations' }] : []),
+                ...(order.deliveries?.length > 0 ? [{ id: 'order-deliveries', label: 'Deliveries' }] : []),
+                { id: 'order-payments', label: 'Payments' }
+              ]}
+            />
+          )}
+
           {/* Modal Body */}
           <div className="overflow-y-auto p-3 sm:p-4 space-y-3 flex-1 bg-gray-100/70">
             
@@ -473,7 +503,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
             ) : (
               <>
             {/* 1. TOP 4 SUMMARY CARDS: Customer, Timeline, Financials, Staff Handling */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <div id="order-info" className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
               
               {/* Customer Details Card */}
               <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 shadow-2xs space-y-1 hover:border-[#DFAC43] transition">
@@ -514,9 +544,9 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                   <span className="text-black font-black font-sans">Rs {order.totalAmount}</span>
                 </div>
                 <div className="flex justify-between text-[11px] font-semibold">
-                  <span className="text-gray-500">Advance / Bal:</span>
+                  <span className="text-gray-500">Paid / Bal:</span>
                   <span>
-                    <span className="text-green-600 font-bold font-sans">Rs {order.advancePaid || 0}</span>
+                    <span className="text-green-600 font-bold font-sans">Rs {order.paidAmount ?? order.advancePaid ?? 0}</span>
                     <span className="text-gray-300 mx-1">/</span>
                     <span className="text-red-500 font-black font-sans">Rs {order.balanceAmount || 0}</span>
                   </span>
@@ -540,6 +570,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                       : 'Not Delivered'}
                   </span>
                 </div>
+                <PartlyDeliveredBadge order={order} />
               </div>
 
             </div>
@@ -560,7 +591,8 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                     }`}
                   >
                     <span>Suit #{sIdx + 1} ({s.suitNumber || `BT-${order.orderNumber}-${sIdx + 1}`})</span>
-                    {s.fabricDetails && <span className="text-[10px] opacity-75">[{s.fabricDetails}]</span>}
+                    <span className="text-[10px] opacity-75">[{s.wearer?.name || s.fabricDetails}]</span>
+                    {s.deliveredAt && <FiCheckCircle className="text-green-500" title="Delivered" />}
                   </button>
                 ))}
               </div>
@@ -570,7 +602,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
               
               {/* LEFT SIDE (lg:col-span-7): AUTHENTIC JOB PARCHI / NAAP DETAIL CARD */}
-              <div className="lg:col-span-7 bg-white rounded border-2 border-black overflow-hidden shadow-xs">
+              <div id="order-suit" className="lg:col-span-7 bg-white rounded border-2 border-black overflow-hidden shadow-xs">
                 
                 {/* Parchi Top Header Bar */}
                 <div className="bg-[#0F172A] text-white px-3.5 py-2 flex flex-wrap justify-between items-center gap-2 border-b-2 border-black">
@@ -581,6 +613,16 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                     <span className="font-bold text-xs text-gray-200">
                       {activeSuit.serviceType || 'Shalwar Qameez'}
                     </span>
+                    {wearer.name && (
+                      <span className="text-xs font-black text-[#DFAC43]">
+                        For: {wearer.name}{wearer.relation ? ` (${wearer.relation})` : ''}
+                      </span>
+                    )}
+                    {activeSuit.deliveredAt && (
+                      <span className="bg-green-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded">
+                        Delivered {new Date(activeSuit.deliveredAt).toLocaleDateString()}
+                      </span>
+                    )}
                   </div>
 
                   <div className="flex items-center gap-2.5">
@@ -697,7 +739,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
               </div>
 
               {/* RIGHT SIDE (lg:col-span-5): FABRIC IMAGE + LIVE STATUS CHANGER + EDIT FORM LINK + ASSIGN KARIGAR */}
-              <div className="lg:col-span-5 space-y-3">
+              <div id="order-actions" className="lg:col-span-5 space-y-3">
                 
                 {/* 1. FABRIC / SUIT IMAGE CARD (Compact) */}
                 <div className="bg-white rounded border border-gray-200 p-2.5 sm:p-3 shadow-2xs space-y-2">
@@ -814,12 +856,12 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                                     <div className="space-y-1.5">
                     <select
                       value={draftValue}
-                      disabled={orderLocked || isStitchLocked || isAssigningStage}
+                      disabled={suitLocked || isStitchLocked || isAssigningStage}
                       onChange={(e) => handleWorkerDraftChange(suitKey, e.target.value)}
                       className="w-full border-2 border-gray-200 focus:border-black rounded p-2 outline-none text-xs font-bold bg-white disabled:bg-gray-200 disabled:cursor-not-allowed cursor-pointer"
                     >
                       <option value="">-- Select Karigar (Unassigned) --</option>
-                      <option value="self">★ Owner / Self (In-House Stitched)</option>
+                      <option value="self">Owner / Self (In-House Stitched)</option>
                       <optgroup label="Registered Karigars">
                         {workers.filter(w => w.isActive).map(w => (
                           <option key={w._id} value={w._id}>{w.name} - Wage: Rs {w.perSuitWage}</option>
@@ -837,7 +879,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                         <FiUserCheck /> {assignButtonLabel}
                       </button>
 
-                      {!isStitched && !isUnderInspection && !orderLocked && (
+                      {!isStitched && !isUnderInspection && !suitLocked && (
                         <button
                           type="button"
                           onClick={() => handleApprove(activeSuit._id)}
@@ -884,19 +926,19 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
 
             {/* Alterations if any */}
             {order.alterations && order.alterations.length > 0 && (
-              <div className="space-y-2">
+              <div id="order-alterations" className="space-y-2">
                 <h3 className="text-xs font-black text-gray-900 uppercase tracking-wider border-b border-gray-200 pb-1">
                   Alterations Details
                 </h3>
                 
-                <div className="bg-white border border-gray-200 rounded-xl p-3 shadow-2xs space-y-1.5">
+                <div className="bg-white border border-gray-200 rounded p-3 shadow-2xs space-y-1.5">
                   {order.alterations.map((alt, idx) => (
                     <div key={idx} className="flex justify-between items-center text-xs py-1 border-b border-gray-100 last:border-b-0 last:pb-0">
                       <div className="flex flex-col">
                         <span className="font-bold text-gray-800">{alt.description || 'Alteration'}</span>
-                        {alt.wearer && (
-                          <span className="text-[10px] text-gray-400 font-semibold">For Wearer ID: {alt.wearer}</span>
-                        )}
+                        <span className="text-[10px] text-gray-500 font-semibold">
+                          For: {alt.wearer?.name || order.customer?.name}{alt.deliveredAt ? ' • Delivered' : ''}
+                        </span>
                       </div>
                       <span className="font-black text-black">Rs {alt.price || 0}</span>
                     </div>
@@ -905,14 +947,44 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
               </div>
             )}
 
+            {/* Every hand-over, with its slip */}
+            {order.deliveries?.length > 0 && (
+              <div id="order-deliveries" className="space-y-2">
+                <h3 className="text-xs font-black text-gray-900 uppercase tracking-wider border-b border-gray-200 pb-1 flex items-center gap-1.5">
+                  <FiCheckCircle className="text-[#DFAC43]" /> Deliveries ({order.deliveries.length})
+                </h3>
+                <div className="bg-white border border-gray-200 rounded shadow-2xs divide-y divide-gray-100">
+                  {order.deliveries.map((delivery) => (
+                    <div key={delivery._id} className="p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="min-w-0 space-y-0.5">
+                        <p className="font-black text-gray-900">{slipDate(delivery.date)}, {slipTime(delivery.date)}</p>
+                        <p className="text-gray-600">{delivery.items.map((item) => item.suitNumber || item.label).join(', ')}</p>
+                        <p className="text-gray-500">Delivered By: <strong>{delivery.by || 'Admin'}</strong></p>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <span className="font-black">{rs(delivery.amount)}</span>
+                        <button
+                          type="button"
+                          onClick={() => setPrintDelivery(delivery)}
+                          className="bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] px-3 py-2 rounded font-black transition flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <FiPrinter /> Print Delivery Slip
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Payments History Section */}
-            <div className="space-y-2">
+            <div id="order-payments" className="space-y-2">
               <div className="flex justify-between items-center border-b border-gray-200 pb-1">
                 <h3 className="text-xs font-black text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
                   <FiCreditCard className="text-[#DFAC43]" /> Payments History ({payments.length})
                 </h3>
               </div>
-              <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-2xs">
+              <div className="bg-white border border-gray-200 rounded overflow-hidden shadow-2xs">
                 {payments.length === 0 ? (
                   <p className="text-gray-400 text-xs p-3 text-center">No payment receipts recorded for this order.</p>
                 ) : (
@@ -1002,12 +1074,12 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                   setCancelReason('');
                   setCancelRefundMode('credit');
                   setCancelRefundMethod('Cash');
-                  setCancelRefundAmount(String(order.paidAmount || 0));
+                  setCancelRefundAmount(String(refundableAmount));
                   setShowCancelModal(true);
                 }}
-                className="bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 px-3.5 py-2 rounded-lg text-xs font-black transition flex items-center gap-1 cursor-pointer"
+                className="bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 px-3.5 py-2 rounded text-xs font-black transition flex items-center gap-1 cursor-pointer"
               >
-                Cancel Order
+                {cancelsRemaining ? 'Cancel Remaining Suits' : 'Cancel Order'}
               </button>
             )}
             {!['Delivered', 'Cancelled'].includes(order.orderStatus) && onOpenDelivery && (
@@ -1016,14 +1088,14 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                   closeModal();
                   onOpenDelivery(order);
                 }}
-                className="bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] px-4 py-2 rounded-lg text-xs font-black transition shadow flex items-center gap-1.5 cursor-pointer"
+                className="bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] px-4 py-2 rounded text-xs font-black transition shadow flex items-center gap-1.5 cursor-pointer"
               >
                 <FiCheckCircle /> Deliver & Settle Payment
               </button>
             )}
             <button 
               onClick={closeModal} 
-              className="bg-black hover:bg-gray-900 text-white px-5 py-2 rounded-lg text-xs font-bold transition shadow cursor-pointer"
+              className="bg-black hover:bg-gray-900 text-white px-5 py-2 rounded text-xs font-bold transition shadow cursor-pointer"
             >
               Close Details
             </button>
@@ -1034,7 +1106,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
         {/* REWORK NOTES POPUP MODAL */}
         {reworkModalSuit && (
           <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-            <div className="bg-white rounded-xl shadow-2xl w-full max-w-md p-6 space-y-4 border border-red-200 animate-scale-up">
+            <div className="bg-white rounded shadow-2xl w-full max-w-md p-6 space-y-4 border border-red-200 animate-scale-up">
               <div className="flex items-center gap-2 text-red-600">
                 <FiAlertTriangle className="text-2xl" />
                 <h3 className="text-base font-black uppercase tracking-wider">Send Suit for Rework / Alteration</h3>
@@ -1090,17 +1162,22 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
           order={printJobSuit.order}
           suit={printJobSuit.suit}
           suitIndex={printJobSuit.suitIndex}
+          worker={workers.find((w) => w._id === (printJobSuit.suit.assignedWorker?._id || printJobSuit.suit.assignedWorker))}
           closeModal={() => setPrintJobSuit(null)}
         />
+      )}
+
+      {printDelivery && (
+        <DeliveryReceiptModal order={order} delivery={printDelivery} isCopy closeModal={() => setPrintDelivery(null)} />
       )}
 
       {/* CANCEL ORDER MODAL */}
       {showCancelModal && (
         <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 font-sans">
-          <div className="bg-white rounded-xl shadow-2xl w-full max-w-md p-6 space-y-4 border border-red-200 animate-scale-up">
+          <div className="bg-white rounded shadow-2xl w-full max-w-md p-6 space-y-4 border border-red-200 animate-scale-up">
             <div className="flex items-center justify-between pb-2 border-b border-gray-100">
               <h3 className="text-base font-black text-red-600 flex items-center gap-2">
-                <FiAlertTriangle /> Cancel Order #BT-{order.orderNumber}
+                <FiAlertTriangle /> {cancelsRemaining ? `Cancel ${pendingItems(order).length} Remaining Item(s)` : 'Cancel Order'} #BT-{order.orderNumber}
               </h3>
               <button onClick={() => setShowCancelModal(false)} className="text-gray-400 hover:text-black">
                 <FiX />
@@ -1108,6 +1185,11 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
             </div>
 
             <form onSubmit={handleCancelSubmit} className="space-y-3 text-xs">
+              {cancelsRemaining && (
+                <p className="bg-gray-50 border border-gray-200 rounded p-2 font-semibold text-gray-700">
+                  Suits already delivered (Rs {deliveredValue(order).toLocaleString()}) stay on the bill. Only the suits not yet delivered are cancelled.
+                </p>
+              )}
               <div>
                 <label className="block text-gray-700 font-bold mb-1">Cancellation Reason *</label>
                 <textarea
@@ -1120,10 +1202,10 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                 />
               </div>
 
-              {Number(order.paidAmount || 0) > 0 && (
+              {refundableAmount > 0 && (
                 <div className="p-3 bg-amber-50 border border-amber-200 rounded space-y-2">
                   <span className="text-[11px] font-bold text-amber-900 block">
-                    Advance Paid on Order: <strong>Rs {Number(order.paidAmount || 0).toLocaleString()}</strong>
+                    {cancelsRemaining ? 'Extra Money to Return' : 'Advance Paid on Order'}: <strong>Rs {refundableAmount.toLocaleString()}</strong>
                   </span>
                   <div>
                     <label className="block text-gray-700 font-bold mb-1">Refund Handling</label>
@@ -1179,7 +1261,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                   disabled={isCancelling}
                   className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded disabled:opacity-50"
                 >
-                  {isCancelling ? 'Processing...' : 'Confirm Order Cancellation'}
+                  {isCancelling ? 'Processing...' : cancelsRemaining ? 'Confirm Cancel Remaining' : 'Confirm Order Cancellation'}
                 </button>
               </div>
             </form>
@@ -1190,7 +1272,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
       {/* VOID PAYMENT MODAL */}
       {voidPaymentModal && (
         <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 font-sans">
-          <div className="bg-white rounded-xl shadow-2xl w-full max-w-sm p-5 space-y-3 border border-red-200 animate-scale-up">
+          <div className="bg-white rounded shadow-2xl w-full max-w-sm p-5 space-y-3 border border-red-200 animate-scale-up">
             <div className="flex items-center justify-between pb-2 border-b border-gray-100">
               <h3 className="text-sm font-black text-red-600 flex items-center gap-1.5">
                 <FiAlertTriangle /> Void Payment ({voidPaymentModal.receiptNumber})

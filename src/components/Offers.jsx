@@ -67,13 +67,13 @@ const Offers = () => {
                     <h2 className="text-4xl md:text-5xl font-bold text-gray-900 font-serif">
                         What we offer our Clients
                     </h2>
-                    <div className="w-24 h-1 bg-gradient-to-r from-[#D4AF37] to-[#f4d160] mx-auto mt-8 rounded-full"></div>
+                    <div className="w-24 h-1 bg-gradient-to-r from-[#D4AF37] to-[#f4d160] mx-auto mt-8 rounded"></div>
                 </div>
                 
                 {isLoading && offers.length === 0 ? (
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
                         {[1, 2, 3].map((n) => (
-                            <div key={n} className="bg-white rounded-xl overflow-hidden shadow-sm animate-pulse h-96 flex flex-col">
+                            <div key={n} className="bg-white rounded overflow-hidden shadow-sm animate-pulse h-96 flex flex-col">
                                 <div className="h-60 bg-gray-200"></div>
                                 <div className="p-6 space-y-4">
                                     <div className="h-6 bg-gray-200 rounded w-3/4"></div>
@@ -90,7 +90,7 @@ const Offers = () => {
                             return (
                                 <div 
                                     key={offer._id || offer.id} 
-                                    className="group bg-white rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_10px_40px_rgba(212,175,55,0.15)] transition-all duration-500 flex flex-col h-full border border-gray-100 hover:border-[#D4AF37]/30 hover:-translate-y-2"
+                                    className="group bg-white rounded overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_10px_40px_rgba(212,175,55,0.15)] transition-all duration-500 flex flex-col h-full border border-gray-100 hover:border-[#D4AF37]/30 hover:-translate-y-2"
                                 >
                                     <div className="relative h-80 overflow-hidden bg-gray-100">
                                         <img 
@@ -138,10 +138,10 @@ const Offers = () => {
                     ></div>
                     
                     {/* Modal Content */}
-                    <div className="relative bg-white rounded-xl shadow-2xl max-w-4xl w-full flex flex-col md:flex-row overflow-hidden z-10 max-h-[90vh] sm:max-h-[85vh] animate-[fadeIn_0.3s_ease-out]">
+                    <div className="relative bg-white rounded shadow-2xl max-w-4xl w-full flex flex-col md:flex-row overflow-hidden z-10 max-h-[90vh] sm:max-h-[85vh] animate-[fadeIn_0.3s_ease-out]">
                         <button 
                             onClick={() => setSelectedOffer(null)}
-                            className="absolute top-4 right-4 z-20 bg-white/80 hover:bg-white rounded-full p-2 text-gray-800 transition-colors shadow-sm"
+                            className="absolute top-4 right-4 z-20 bg-white/80 hover:bg-white rounded p-2 text-gray-800 transition-colors shadow-sm"
                             aria-label="Close modal"
                         >
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

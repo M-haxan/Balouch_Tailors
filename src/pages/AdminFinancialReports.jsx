@@ -16,6 +16,14 @@ import {
 } from 'react-icons/fi';
 import { FaMoneyBillWave } from 'react-icons/fa';
 import Preloader from '../components/Preloader';
+import SectionNav from '../components/SectionNav';
+
+const SECTIONS = [
+  { id: 'report-period', label: 'Report Period' },
+  { id: 'report-profit', label: 'Sales & Profit' },
+  { id: 'report-cash', label: 'Cash Flow & Debts' },
+  { id: 'report-orders', label: 'Active Orders' }
+];
 
 const toKarachiDateStr = (d = new Date()) => {
   const k = new Date(d.getTime() + 5 * 60 * 60 * 1000);
@@ -190,8 +198,10 @@ const AdminFinancialReports = () => {
         </div>
       </section>
 
+      <SectionNav sections={SECTIONS} className="sticky top-0 z-20 shadow-sm" />
+
       {/* 2. DATE FILTER CONTROL BAR (DEFAULT: MONTH WISE, YEARLY, CUSTOM, ALL TIME) */}
-      <section className="bg-white rounded border border-gray-200 shadow-sm p-4 sm:p-5 space-y-4">
+      <section id="report-period" className="bg-white rounded border border-gray-200 shadow-sm p-4 sm:p-5 space-y-4">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-gray-100 pb-3">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded bg-amber-50 text-[#DFAC43] flex items-center justify-center font-bold">
@@ -201,7 +211,7 @@ const AdminFinancialReports = () => {
               <h2 className="text-sm sm:text-base font-black text-gray-900 tracking-tight flex items-center gap-2">
                 Report Period & Date Filter
                 {isFetching && (
-                  <span className="text-[10px] text-amber-600 font-semibold bg-amber-50 px-2 py-0.5 rounded-full animate-pulse border border-amber-200">
+                  <span className="text-[10px] text-amber-600 font-semibold bg-amber-50 px-2 py-0.5 rounded animate-pulse border border-amber-200">
                     Updating...
                   </span>
                 )}
@@ -213,11 +223,11 @@ const AdminFinancialReports = () => {
           </div>
 
           {/* Preset Mode Tabs */}
-          <div className="flex items-center gap-1.5 bg-gray-100 p-1 rounded-lg w-full md:w-auto overflow-x-auto">
+          <div className="flex items-center gap-1.5 bg-gray-100 p-1 rounded w-full md:w-auto overflow-x-auto">
             <button
               type="button"
               onClick={() => setFilterType('today')}
-              className={`px-3 py-1.5 rounded-md text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                 filterType === 'today'
                   ? 'bg-[#0F172A] text-white shadow-sm'
                   : 'text-gray-600 hover:text-black hover:bg-gray-200'
@@ -230,7 +240,7 @@ const AdminFinancialReports = () => {
             <button
               type="button"
               onClick={() => setFilterType('month')}
-              className={`px-3 py-1.5 rounded-md text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                 filterType === 'month'
                   ? 'bg-[#0F172A] text-white shadow-sm'
                   : 'text-gray-600 hover:text-black hover:bg-gray-200'
@@ -243,7 +253,7 @@ const AdminFinancialReports = () => {
             <button
               type="button"
               onClick={() => setFilterType('year')}
-              className={`px-3 py-1.5 rounded-md text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                 filterType === 'year'
                   ? 'bg-[#0F172A] text-white shadow-sm'
                   : 'text-gray-600 hover:text-black hover:bg-gray-200'
@@ -255,7 +265,7 @@ const AdminFinancialReports = () => {
             <button
               type="button"
               onClick={() => setFilterType('custom')}
-              className={`px-3 py-1.5 rounded-md text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                 filterType === 'custom'
                   ? 'bg-[#0F172A] text-white shadow-sm'
                   : 'text-gray-600 hover:text-black hover:bg-gray-200'
@@ -267,7 +277,7 @@ const AdminFinancialReports = () => {
             <button
               type="button"
               onClick={() => setFilterType('all')}
-              className={`px-3 py-1.5 rounded-md text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                 filterType === 'all'
                   ? 'bg-[#0F172A] text-white shadow-sm'
                   : 'text-gray-600 hover:text-black hover:bg-gray-200'
@@ -404,7 +414,7 @@ const AdminFinancialReports = () => {
       </section>
 
       {/* 3. PRIMARY 3-METRIC FINANCIAL ROW */}
-      <section className="space-y-4">
+      <section id="report-profit" className="space-y-4">
         <div className="flex justify-between items-center px-1">
           <h2 className="text-xs sm:text-sm font-black uppercase text-gray-800 tracking-wider flex items-center gap-2">
             <span className="w-1.5 h-3.5 bg-[#DFAC43] rounded-sm"></span>
@@ -421,7 +431,7 @@ const AdminFinancialReports = () => {
           <div className="bg-white p-4 sm:p-5 rounded border border-gray-200 shadow-sm space-y-3 hover:border-[#DFAC43]/40 transition">
             <div className="flex justify-between items-start">
               <span className="text-[10px] font-black text-gray-400 uppercase tracking-wider">Total Work / Sales</span>
-              <span className="p-2 bg-amber-50 text-[#DFAC43] rounded-lg text-sm shrink-0"><FiCreditCard /></span>
+              <span className="p-2 bg-amber-50 text-[#DFAC43] rounded text-sm shrink-0"><FiCreditCard /></span>
             </div>
             <div>
               <p className="text-2xl sm:text-3xl font-black text-[#0F172A] font-sans">Rs {totalRevenue.toLocaleString()}</p>
@@ -435,7 +445,7 @@ const AdminFinancialReports = () => {
           <div className="bg-white p-4 sm:p-5 rounded border border-gray-200 shadow-sm space-y-3 hover:border-gray-400 transition">
             <div className="flex justify-between items-start">
               <span className="text-[10px] font-black text-gray-400 uppercase tracking-wider">Total Expenses</span>
-              <span className="p-2 bg-gray-100 text-gray-700 rounded-lg text-sm shrink-0"><FiScissors /></span>
+              <span className="p-2 bg-gray-100 text-gray-700 rounded text-sm shrink-0"><FiScissors /></span>
             </div>
             <div>
               <p className="text-2xl sm:text-3xl font-black text-gray-900 font-sans">
@@ -452,7 +462,7 @@ const AdminFinancialReports = () => {
           <div className="bg-[#0F172A] text-white p-4 sm:p-5 rounded border border-gray-800 shadow-sm space-y-3 hover:border-[#DFAC43]/40 transition relative overflow-hidden sm:col-span-2 lg:col-span-1">
             <div className="flex justify-between items-start">
               <span className="text-[10px] font-black text-gray-300 uppercase tracking-wider">Net Business Profit</span>
-              <span className="p-2 bg-[#DFAC43]/10 text-[#DFAC43] border border-[#DFAC43]/20 rounded-lg text-sm shrink-0"><FiTrendingUp /></span>
+              <span className="p-2 bg-[#DFAC43]/10 text-[#DFAC43] border border-[#DFAC43]/20 rounded text-sm shrink-0"><FiTrendingUp /></span>
             </div>
             <div>
               <p className="text-2xl sm:text-3xl font-black text-[#DFAC43] font-sans">
@@ -468,7 +478,7 @@ const AdminFinancialReports = () => {
       </section>
 
       {/* 4. CASH FLOW & BALANCE RECEIVABLE / PAYABLE MATRIX */}
-      <section className="space-y-4">
+      <section id="report-cash" className="space-y-4">
         <div className="flex justify-between items-center px-1">
           <h2 className="text-xs sm:text-sm font-black uppercase text-gray-800 tracking-wider flex items-center gap-2">
             <span className="w-1.5 h-3.5 bg-[#DFAC43] rounded-sm"></span>
@@ -493,7 +503,7 @@ const AdminFinancialReports = () => {
           <div className="bg-white p-4 rounded border border-gray-200 shadow-sm space-y-2 hover:border-amber-300 transition">
             <div className="flex justify-between items-start">
               <span className="text-[10px] font-black text-amber-900 uppercase tracking-wider">Amount Receivable</span>
-              <span className="text-[10px] bg-amber-50 text-amber-900 px-1.5 py-0.5 rounded-md font-black border border-amber-200">Customer Credits</span>
+              <span className="text-[10px] bg-amber-50 text-amber-900 px-1.5 py-0.5 rounded font-black border border-amber-200">Customer Credits</span>
             </div>
             <p className="text-xl font-black text-[#DFAC43] font-sans">Rs {totalBalanceReceivable.toLocaleString()}</p>
             <p className="text-[10px] text-gray-400 font-medium">Live customer khata dues (delivered orders + legacy opening dues)</p>
@@ -503,17 +513,22 @@ const AdminFinancialReports = () => {
           <div className="bg-white p-4 rounded border border-gray-200 shadow-sm space-y-2 hover:border-gray-300 transition">
             <div className="flex justify-between items-start">
               <span className="text-[10px] font-black text-gray-500 uppercase tracking-wider">Amount Payable</span>
-              <span className="text-[10px] bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded-md font-black">Karigar Wages</span>
+              <span className="text-[10px] bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded font-black">Karigar Wages</span>
             </div>
-            <p className="text-xl font-black text-gray-900 font-sans">Rs {(workerExpenses.totalWorkerWagesPending || 0).toLocaleString()}</p>
-            <p className="text-[10px] text-gray-400 font-medium">Unsettled Karigar wages earned in this period</p>
+            <p className="text-xl font-black text-gray-900 font-sans">Rs {(workerExpenses.totalWorkerNetPayable || 0).toLocaleString()}</p>
+            <p className="text-[10px] text-gray-400 font-medium">Live unpaid wages after deducting advances</p>
+            {workerExpenses.totalWorkerAdvanceOutstanding > 0 && (
+              <p className="text-[10px] text-red-600 font-bold">
+                Karigars owe shop (extra advance): Rs {workerExpenses.totalWorkerAdvanceOutstanding.toLocaleString()}
+              </p>
+            )}
           </div>
 
           {/* 7. Material Supplier Payable */}
           <div className="bg-white p-4 rounded border border-[#DFAC43]/30 shadow-sm space-y-2 hover:border-[#DFAC43] transition bg-gradient-to-br from-white to-amber-50/20">
             <div className="flex justify-between items-start">
               <span className="text-[10px] font-black text-amber-900 uppercase tracking-wider">Amount Payable</span>
-              <span className="text-[10px] bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded-md font-black border border-amber-300">Material</span>
+              <span className="text-[10px] bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded font-black border border-amber-300">Material</span>
             </div>
             <p className="text-xl font-black text-[#DFAC43] font-sans">
               Rs {(supplierExpenses.totalSupplierPayable || 0).toLocaleString()}
@@ -525,7 +540,7 @@ const AdminFinancialReports = () => {
       </section>
 
       {/* 4b. ACTIVE ORDERS PIPELINE (UNDELIVERED - INFORMATIONAL) */}
-      <section className="bg-slate-50 border border-slate-200 rounded p-4 sm:p-5 space-y-3">
+      <section id="report-orders" className="bg-slate-50 border border-slate-200 rounded p-4 sm:p-5 space-y-3">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 border-b border-slate-200 pb-2.5">
           <h2 className="text-xs sm:text-sm font-black uppercase text-slate-800 tracking-wider flex items-center gap-2">
             <span className="w-1.5 h-3.5 bg-[#0F172A] rounded-sm"></span>

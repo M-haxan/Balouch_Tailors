@@ -63,6 +63,7 @@ export const useDeleteWorker = () => {
     },
     onSuccess: () => {
       toast.success('Worker profile deleted successfully!');
+      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
       queryClient.invalidateQueries({ queryKey: ['workers'] });
     },
     onError: (error) => {
@@ -98,7 +99,8 @@ export const useGetWorkerDashboard = (params = {}) => {
     queryFn: async () => {
       const response = await API.get('/workers/dashboard', { params });
       return response.data;
-    }
+    },
+    placeholderData: (previous) => previous // keeps the page on screen while another tab or search loads
   });
 };
 
@@ -245,6 +247,7 @@ export const useAddWorkerAdvance = () => {
     },
     onSuccess: (data, variables) => {
       toast.success('Advance payment logged successfully!');
+      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
       queryClient.invalidateQueries({ queryKey: ['workers'] });
       queryClient.invalidateQueries({ queryKey: ['workerLedger', variables.id] });
       queryClient.invalidateQueries({ queryKey: ['workerDashboard'] });
@@ -281,6 +284,7 @@ export const usePaySalary = () => {
     },
     onSuccess: (data, variables) => {
       toast.success('Salary payment processed and archived successfully!');
+      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
       queryClient.invalidateQueries({ queryKey: ['workers'] });
       queryClient.invalidateQueries({ queryKey: ['workerLedger', variables.id] });
       queryClient.invalidateQueries({ queryKey: ['workerPayments', variables.id] });
@@ -327,6 +331,7 @@ export const useUpdateLedgerEntry = () => {
     },
     onSuccess: (data, variables) => {
       toast.success('Ledger entry updated successfully!');
+      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
       queryClient.invalidateQueries({ queryKey: ['workers'] });
       queryClient.invalidateQueries({ queryKey: ['workerLedger'] });
       queryClient.invalidateQueries({ queryKey: ['workerDetails'] });
@@ -349,6 +354,7 @@ export const useDeleteLedgerEntry = () => {
     },
     onSuccess: () => {
       toast.success('Ledger entry deleted successfully!');
+      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
       queryClient.invalidateQueries({ queryKey: ['workers'] });
       queryClient.invalidateQueries({ queryKey: ['workerLedger'] });
       queryClient.invalidateQueries({ queryKey: ['workerDetails'] });

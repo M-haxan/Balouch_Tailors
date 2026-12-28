@@ -34,7 +34,7 @@ const OrderSuccessScreen = ({
             {savedOrder.suits && savedOrder.suits.map((s, idx) => (
               <div key={idx} className="flex justify-between items-center bg-white p-2 rounded border border-gray-200 text-xs">
                 <span className="font-bold text-gray-800 truncate pr-2">
-                  Suit #{idx + 1} ({s.serviceType || 'Shalwar Qameez'}{s.fabricDetails ? ` - ${s.fabricDetails}` : ''})
+                  Suit #{idx + 1} ({s.serviceType || 'Shalwar Qameez'}{s.fabricDetails ? ` - ${s.fabricDetails}` : ''}){s.wearer?.name ? ` • ${s.wearer.name}` : ''}
                 </span>
                 <span className="bg-[#0F172A] text-[#DFAC43] font-mono font-black px-2 py-0.5 rounded text-xs shrink-0 shadow-xs">
                   {s.suitNumber || `BT-${savedOrder.orderNumber}-${idx + 1}`}
@@ -55,14 +55,14 @@ const OrderSuccessScreen = ({
           <button 
             onClick={() => {
               if (isEditMode) {
-                navigate(isWorker ? `/worker/allorders?viewOrderId=${savedOrder._id || editOrderId}` : `/admin/allorders?viewOrderId=${savedOrder._id || editOrderId}`);
+                navigate(isWorker ? '/worker/dashboard?tab=delivery_counter' : `/admin/allorders?viewOrderId=${savedOrder._id || editOrderId}`);
               } else {
                 navigate(isWorker ? '/worker/dashboard' : '/admin/allorders');
               }
             }}
             className="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold h-10 sm:h-11 rounded transition text-xs sm:text-sm cursor-pointer"
           >
-            ← {isEditMode ? 'Back to Order View Details' : `Back to ${isWorker ? 'Worker Portal' : 'All Orders'}`}
+            ← {isEditMode && !isWorker ? 'Back to Order View Details' : `Back to ${isWorker ? 'Worker Portal' : 'All Orders'}`}
           </button>
         </div>
       </div>

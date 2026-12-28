@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useUrlState } from '../hooks/useNavigationState';
 import { useTranslation } from 'react-i18next';
 import { useGetCatalogue, useDeleteCatalogue } from '../hooks/useCatalogue';
 import Preloader from '../components/Preloader';
@@ -6,19 +7,19 @@ import CatalogueCard from '../components/CatalogueCard';
 import CatalogueModal from '../components/CatalogueModal';
 import { FiPlus, FiLayers } from 'react-icons/fi';
 
+// 3 core categories
+const categories = ['Shalwar Qameez', 'Kurta', 'Shirts'];
+
 const AdminCatalogue = () => {
   const { t } = useTranslation();
   // Tabs aur Form ki state
-  const [activeTab, setActiveTab] = useState('Shalwar Qameez');
+  const [activeTab, setActiveTab] = useUrlState('tab', categories, 'Shalwar Qameez');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
   
   // API Hooks
   const { data: catalogueItems = [], isLoading, isError } = useGetCatalogue();
   const { mutate: deleteItem, isPending: isDeleting } = useDeleteCatalogue();
-
-  // Categories list (3 Core Categories)
-  const categories = ['Shalwar Qameez', 'Kurta', 'Shirts'];
 
   // Filtered Data: Sirf us category ka data dikhao jo tab open hai
   const filteredData = catalogueItems.filter((item) => item.category === activeTab);
@@ -83,7 +84,7 @@ const AdminCatalogue = () => {
                 }`}
               >
                 <span className="truncate">{cat}</span>
-                <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-black shrink-0 ${
+                <span className={`text-[10px] px-1.5 py-0.5 rounded font-black shrink-0 ${
                   isActive ? 'bg-[#DFAC43] text-[#0F172A]' : 'bg-gray-200 text-gray-700'
                 }`}>
                   {count}

@@ -92,12 +92,12 @@ const CustomerFormModal = ({ customer, closeModal }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-4">
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-3xl relative flex flex-col max-h-[95vh] overflow-hidden">
+      <div className="bg-white rounded shadow-2xl w-full max-w-3xl relative flex flex-col max-h-[95vh] overflow-hidden">
         <div className="flex justify-between items-center p-4 sm:p-6 border-b border-gray-100 bg-gray-50/50">
           <h2 className="text-base sm:text-xl font-black text-black">
             {isEditMode ? `Edit Profile: ${customer.name}` : 'New Customer Profile'}
           </h2>
-          <button onClick={closeModal} className="p-1.5 sm:p-2 text-gray-400 hover:text-black transition rounded-full hover:bg-gray-200 cursor-pointer">
+          <button onClick={closeModal} className="p-1.5 sm:p-2 text-gray-400 hover:text-black transition rounded hover:bg-gray-200 cursor-pointer">
             <FiX className="text-lg sm:text-xl" />
           </button>
         </div>
@@ -110,37 +110,37 @@ const CustomerFormModal = ({ customer, closeModal }) => {
                   <label className="block text-xs font-bold text-gray-500 mb-1">Full Name *</label>
                   <div className="relative">
                     <FiUser className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                    <input required type="text" name="name" className="w-full pl-10 pr-3 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none text-xs sm:text-sm" value={basicInfo.name} onChange={handleBasicInfoChange} />
+                    <input required type="text" name="name" className="w-full pl-10 pr-3 py-2 border-2 border-gray-200 focus:border-black rounded outline-none text-xs sm:text-sm" value={basicInfo.name} onChange={handleBasicInfoChange} />
                   </div>
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-gray-500 mb-1">Phone Number *</label>
                   <div className="relative">
                     <FiPhone className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                    <input required type="text" name="phone" className="w-full pl-10 pr-3 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none text-xs sm:text-sm" value={basicInfo.phone} onChange={handleBasicInfoChange} />
+                    <input required type="text" name="phone" className="w-full pl-10 pr-3 py-2 border-2 border-gray-200 focus:border-black rounded outline-none text-xs sm:text-sm" value={basicInfo.phone} onChange={handleBasicInfoChange} />
                   </div>
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-gray-500 mb-1">WhatsApp Number (Optional)</label>
-                  <input type="text" name="whatsapp" placeholder="e.g. 03001234567" className="w-full px-3.5 sm:px-4 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none text-xs sm:text-sm" value={basicInfo.whatsapp} onChange={handleBasicInfoChange} />
+                  <input type="text" name="whatsapp" placeholder="e.g. 03001234567" className="w-full px-3.5 sm:px-4 py-2 border-2 border-gray-200 focus:border-black rounded outline-none text-xs sm:text-sm" value={basicInfo.whatsapp} onChange={handleBasicInfoChange} />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-gray-500 mb-1">City / Town</label>
-                  <input type="text" name="city" placeholder="e.g. Quetta, Karachi" className="w-full px-3.5 sm:px-4 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none text-xs sm:text-sm" value={basicInfo.city} onChange={handleBasicInfoChange} />
+                  <input type="text" name="city" placeholder="e.g. Quetta, Karachi" className="w-full px-3.5 sm:px-4 py-2 border-2 border-gray-200 focus:border-black rounded outline-none text-xs sm:text-sm" value={basicInfo.city} onChange={handleBasicInfoChange} />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-gray-500 mb-1">CNIC (Optional)</label>
-                  <input type="text" name="cnic" placeholder="xxxxx-xxxxxxx-x" className="w-full px-3.5 sm:px-4 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none text-xs sm:text-sm" value={basicInfo.cnic} onChange={handleBasicInfoChange} />
+                  <input type="text" name="cnic" placeholder="xxxxx-xxxxxxx-x" className="w-full px-3.5 sm:px-4 py-2 border-2 border-gray-200 focus:border-black rounded outline-none text-xs sm:text-sm" value={basicInfo.cnic} onChange={handleBasicInfoChange} />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-gray-500 mb-1">Profile Photo (Optional)</label>
-                  <input type="file" accept="image/*" className="w-full px-2 py-1.5 border-2 border-gray-200 rounded-lg outline-none text-xs file:mr-3 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:bg-gray-100 hover:file:bg-gray-200" onChange={handleFileChange} />
+                  <input type="file" accept="image/*" className="w-full px-2 py-1.5 border-2 border-gray-200 rounded outline-none text-xs file:mr-3 file:py-1 file:px-2.5 file:rounded file:border-0 file:bg-gray-100 hover:file:bg-gray-200" onChange={handleFileChange} />
                 </div>
                 <div className="md:col-span-2">
                   <label className="block text-xs font-bold text-gray-500 mb-1">Address (Optional)</label>
                   <div className="relative">
                     <FiMapPin className="absolute left-3 top-3 text-gray-400" />
-                    <textarea name="address" rows="2" className="w-full pl-10 pr-3 py-2 border-2 border-gray-200 focus:border-black rounded-lg outline-none text-xs sm:text-sm" value={basicInfo.address} onChange={handleBasicInfoChange}></textarea>
+                    <textarea name="address" rows="2" className="w-full pl-10 pr-3 py-2 border-2 border-gray-200 focus:border-black rounded outline-none text-xs sm:text-sm" value={basicInfo.address} onChange={handleBasicInfoChange}></textarea>
                   </div>
                 </div>
               </div>
@@ -153,7 +153,7 @@ const CustomerFormModal = ({ customer, closeModal }) => {
                   <select 
                     value={selectedTemplateForNew} 
                     onChange={(e) => setSelectedTemplateForNew(e.target.value)} 
-                    className="flex-1 sm:flex-initial min-w-0 border-2 border-gray-200 focus:border-black rounded-lg px-2.5 py-1.5 text-xs sm:text-sm outline-none bg-white font-medium"
+                    className="flex-1 sm:flex-initial min-w-0 border-2 border-gray-200 focus:border-black rounded px-2.5 py-1.5 text-xs sm:text-sm outline-none bg-white font-medium"
                   >
                     <option value="">Select Template...</option>
                     {templates.map(t => <option key={t._id} value={t.categoryname}>{t.categoryname}</option>)}
@@ -161,18 +161,18 @@ const CustomerFormModal = ({ customer, closeModal }) => {
                   <button 
                     type="button" 
                     onClick={handleAddMeasurementCategory} 
-                    className="bg-[#0F172A] text-[#DFAC43] hover:text-white px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold hover:bg-gray-800 transition shrink-0 cursor-pointer shadow-xs"
+                    className="bg-[#0F172A] text-[#DFAC43] hover:text-white px-3.5 py-1.5 rounded text-xs sm:text-sm font-bold hover:bg-gray-800 transition shrink-0 cursor-pointer shadow-xs"
                   >
                     Add
                   </button>
                 </div>
               </div>
               {measurements.length === 0 ? (
-                <div className="text-center p-5 sm:p-6 border-2 border-dashed border-gray-200 rounded-xl text-gray-500 text-xs sm:text-sm font-medium">No measurements added yet.</div>
+                <div className="text-center p-5 sm:p-6 border-2 border-dashed border-gray-200 rounded text-gray-500 text-xs sm:text-sm font-medium">No measurements added yet.</div>
               ) : (
                 <div className="space-y-4">
                   {measurements.map((meas, catIndex) => (
-                    <div key={catIndex} className="bg-gray-50 border border-gray-200 p-3.5 sm:p-4 rounded-xl">
+                    <div key={catIndex} className="bg-gray-50 border border-gray-200 p-3.5 sm:p-4 rounded">
                       <div className="flex justify-between items-center mb-3 sm:mb-4 border-b border-gray-200 pb-2">
                         <h4 className="font-black text-black text-xs sm:text-sm uppercase">{meas.category}</h4>
                         <button
@@ -198,9 +198,9 @@ const CustomerFormModal = ({ customer, closeModal }) => {
             </div>
           </form>
         </div>
-        <div className="p-3.5 sm:p-6 border-t border-gray-100 bg-gray-50/50 rounded-b-xl flex justify-end gap-2.5 sm:gap-3">
-          <button type="button" onClick={closeModal} className="px-4 sm:px-6 py-2 text-xs sm:text-sm text-gray-600 font-bold hover:bg-gray-200 rounded-lg transition cursor-pointer">Cancel</button>
-          <button type="submit" form="customerForm" disabled={isPending} className="bg-[#DFAC43] hover:bg-[#0F172A] text-[#0F172A] hover:text-[#DFAC43] px-5 sm:px-8 py-2 text-xs sm:text-sm font-black rounded-lg transition shadow-md flex items-center gap-2 cursor-pointer disabled:opacity-50">
+        <div className="p-3.5 sm:p-6 border-t border-gray-100 bg-gray-50/50 rounded-b flex justify-end gap-2.5 sm:gap-3">
+          <button type="button" onClick={closeModal} className="px-4 sm:px-6 py-2 text-xs sm:text-sm text-gray-600 font-bold hover:bg-gray-200 rounded transition cursor-pointer">Cancel</button>
+          <button type="submit" form="customerForm" disabled={isPending} className="bg-[#DFAC43] hover:bg-[#0F172A] text-[#0F172A] hover:text-[#DFAC43] px-5 sm:px-8 py-2 text-xs sm:text-sm font-black rounded transition shadow-md flex items-center gap-2 cursor-pointer disabled:opacity-50">
             {isPending ? 'Saving...' : 'Save Profile'}
           </button>
         </div>

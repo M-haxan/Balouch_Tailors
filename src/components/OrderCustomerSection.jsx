@@ -1,6 +1,7 @@
 import React from 'react';
 import { FiUser, FiAlertCircle, FiCheckCircle, FiInfo } from 'react-icons/fi';
 import { formatPhone } from '../utils/formatters';
+import { familyCode } from '../utils/family';
 import { useCustomerDues } from '../hooks/useCustomers';
 import useAuthStore from '../Store/authStore';
 
@@ -9,7 +10,8 @@ const OrderCustomerSection = ({
   loadingCustomers,
   customerId,
   setCustomerId,
-  selectedCustomer
+  selectedCustomer,
+  isEditMode = false
 }) => {
   const user = useAuthStore((state) => state.user);
   const canSeeDues = Boolean(user?.role === 'admin' || user?.canDeliverOrder);
@@ -43,17 +45,19 @@ const OrderCustomerSection = ({
       ) : (
         <select 
           required
+          disabled={isEditMode}
           value={customerId}
           onChange={(e) => setCustomerId(e.target.value)}
           className="w-full h-10 px-3 border border-gray-300 focus:border-[#DFAC43] rounded text-xs sm:text-sm font-semibold text-gray-800 bg-white outline-none transition"
         >
           <option value="">-- Select Customer --</option>
-          {customers.map(c => {
+          {/* Family members are not listed: their orders go on the head */}
+          {customers.filter(c => !c.familyHead || c._id === customerId).map(c => {
             const bal = Number(c.duesBalance !== undefined ? (c.duesBalance - (c.creditBalance || 0)) : (c.khataBalance || 0));
             const balBadge = bal > 0 ? ` [Due: Rs ${bal}]` : bal < 0 ? ` [Credit: Rs ${Math.abs(bal)}]` : '';
             return (
               <option key={c._id} value={c._id}>
-                {c.name} - {formatPhone(c.phone)}{balBadge}
+                {c.name} - {formatPhone(c.phone)}{c.familyNumber ? ` (Family ${familyCode(c)})` : ''}{balBadge}
               </option>
             );
           })}

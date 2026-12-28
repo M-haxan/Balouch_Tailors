@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useUrlState } from '../hooks/useNavigationState';
+import StickyBar from '../components/StickyBar';
 import { useGetWorkerDashboard, useSubmitSuitForInspection, useGetWorkerLedger, useGetWorkerPayments } from '../hooks/useWorkers';
 import { useGetOrders } from '../hooks/useOrder';
 import useAuthStore from '../Store/authStore';
@@ -22,13 +24,15 @@ import WorkerPaymentReceiptModal from '../components/WorkerPaymentReceiptModal';
 import WorkerOrderDeliveryModal from '../components/WorkerOrderDeliveryModal';
 import { useLogout } from '../hooks/useLogout';
 
+const WORKER_TABS = ['assigned', 'inspection', 'rework', 'completed', 'ledger', 'delivery_counter'];
+
 const WorkerDashboard = () => {
   const navigate = useNavigate();
   const performLogout = useLogout();
   const user = useAuthStore((state) => state.user);
   
   const workerId = user?.id || user?._id;
-  const [activeTab, setActiveTab] = useState('assigned'); // 'assigned', 'inspection', 'rework', 'completed', 'ledger', or 'delivery_counter'
+  const [urlTab, setActiveTab] = useUrlState('tab', WORKER_TABS, 'assigned');
   const [viewingPayment, setViewingPayment] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [deliverySearchTerm, setDeliverySearchTerm] = useState('');
@@ -39,12 +43,11 @@ const WorkerDashboard = () => {
 
   // Delivery Modal States for counter delivery
   const [orderToDeliver, setOrderToDeliver] = useState(null);
-  const [deliverySettlementData, setDeliverySettlementData] = useState(null);
-  const [showDeliveryReceipt, setShowDeliveryReceipt] = useState(false);
+  const [newDelivery, setNewDelivery] = useState(null); // its slip opens after saving
 
   // Fetch only active tab records with server-side pagination & search
-  const { data: dashboardData, isLoading, refetch } = useGetWorkerDashboard({
-    tab: activeTab === 'delivery_counter' ? 'assigned' : activeTab,
+  const { data: dashboardData, isLoading, isPlaceholderData, refetch } = useGetWorkerDashboard({
+    tab: urlTab === 'delivery_counter' ? 'assigned' : urlTab,
     page: currentPage,
     limit: PAGE_SIZE,
     search: searchTerm
@@ -80,6 +83,9 @@ const WorkerDashboard = () => {
   // Check worker special permissions
   const canCreateOrder = Boolean(worker?.canCreateOrder ?? user?.canCreateOrder);
   const canDeliverOrder = Boolean(worker?.canDeliverOrder ?? user?.canDeliverOrder);
+
+  // The delivery counter needs a permission, also when its address is opened directly
+  const activeTab = urlTab === 'delivery_counter' && !canDeliverOrder ? 'assigned' : urlTab;
 
   const handleTabChange = (tabName) => {
     setActiveTab(tabName);
@@ -201,8 +207,10 @@ const WorkerDashboard = () => {
           </div>
 
           {/* TAB SELECTORS */}
-          <div className="flex overflow-x-auto bg-gray-200/80 p-1 rounded gap-1">
+          <StickyBar active={activeTab} underHeader className="bg-gray-50 py-1">
+          <div className="flex overflow-x-auto no-scrollbar bg-gray-200/80 p-1 rounded gap-1">
             <button
+              aria-current={activeTab === 'assigned'}
               onClick={() => handleTabChange('assigned')}
               className={`flex-1 min-w-[100px] py-2.5 px-3 text-xs md:text-sm font-black rounded transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 activeTab === 'assigned' ? 'bg-white text-black shadow-sm' : 'text-gray-600 hover:text-black'
@@ -211,6 +219,7 @@ const WorkerDashboard = () => {
               Assigned ({assignedCount})
             </button>
             <button
+              aria-current={activeTab === 'inspection'}
               onClick={() => handleTabChange('inspection')}
               className={`flex-1 min-w-[110px] py-2.5 px-3 text-xs md:text-sm font-black rounded transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 activeTab === 'inspection' ? 'bg-amber-400 text-black shadow-sm font-black' : 'text-gray-600 hover:text-black'
@@ -218,9 +227,10 @@ const WorkerDashboard = () => {
             >
               <FiClock /> In QC ({inspectionCount})
             </button>
-            {reworkCount > 0 && (
+            {(reworkCount > 0 || activeTab === 'rework') && (
               <button
-                onClick={() => handleTabChange('rework')}
+                aria-current={activeTab === 'rework'}
+              onClick={() => handleTabChange('rework')}
                 className={`flex-1 min-w-[110px] py-2.5 px-3 text-xs md:text-sm font-black rounded transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   activeTab === 'rework' ? 'bg-red-600 text-white shadow-sm font-black animate-pulse' : 'text-red-600 hover:bg-red-100'
                 }`}
@@ -229,6 +239,7 @@ const WorkerDashboard = () => {
               </button>
             )}
             <button
+              aria-current={activeTab === 'completed'}
               onClick={() => handleTabChange('completed')}
               className={`flex-1 min-w-[100px] py-2.5 px-3 text-xs md:text-sm font-black rounded transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 activeTab === 'completed' ? 'bg-white text-black shadow-sm' : 'text-gray-600 hover:text-black'
@@ -237,8 +248,9 @@ const WorkerDashboard = () => {
               Approved ({completedCount})
             </button>
             <button
+              aria-current={activeTab === 'ledger'}
               onClick={() => handleTabChange('ledger')}
-              className={`flex-1 min-w-[90px] py-2.5 px-3 text-xs md:text-sm font-black rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`flex-1 min-w-[90px] py-2.5 px-3 text-xs md:text-sm font-black rounded transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 activeTab === 'ledger' ? 'bg-white text-black shadow-sm' : 'text-gray-600 hover:text-black'
               }`}
             >
@@ -248,7 +260,8 @@ const WorkerDashboard = () => {
             {/* Special Permission: Delivery Counter Tab */}
             {canDeliverOrder && (
               <button
-                onClick={() => handleTabChange('delivery_counter')}
+                aria-current={activeTab === 'delivery_counter'}
+              onClick={() => handleTabChange('delivery_counter')}
                 className={`flex-1 min-w-[130px] py-2.5 px-3 text-xs md:text-sm font-black rounded transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   activeTab === 'delivery_counter' 
                     ? 'bg-[#0F172A] text-[#DFAC43] shadow-sm font-black' 
@@ -259,12 +272,13 @@ const WorkerDashboard = () => {
               </button>
             )}
           </div>
+          </StickyBar>
 
           {/* TAB CONTENT */}
           <div className="space-y-4">
             
             {/* 1-4. SUIT WORKFLOW TABS (ASSIGNED, INSPECTION, REWORK, COMPLETED) */}
-            {['assigned', 'inspection', 'rework', 'completed'].includes(activeTab) && (
+            {['assigned', 'inspection', 'rework', 'completed'].includes(activeTab) && (isPlaceholderData ? <Preloader /> : (
               <WorkerSuitsTab
                 activeTab={activeTab}
                 currentSuits={currentSuits}
@@ -282,7 +296,7 @@ const WorkerDashboard = () => {
                 setSelectedSuitForSpecs={setSelectedSuitForSpecs}
                 handleSubmitForQC={handleSubmitForQC}
               />
-            )}
+            ))}
 
             {/* 5. LEDGER TAB */}
             {activeTab === 'ledger' && (
@@ -350,22 +364,18 @@ const WorkerDashboard = () => {
           order={orderToDeliver}
           worker={worker}
           closeModal={() => setOrderToDeliver(null)}
-          onDelivered={(settlement) => {
-            setDeliverySettlementData(settlement);
-            setShowDeliveryReceipt(true);
-          }}
+          onDelivered={setNewDelivery}
         />
       )}
 
       {/* Official Delivery & Cash Receiving Slip */}
-      {showDeliveryReceipt && orderToDeliver && (
+      {newDelivery && orderToDeliver && (
         <DeliveryReceiptModal
           order={orderToDeliver}
-          settlementData={deliverySettlementData}
+          delivery={newDelivery}
           closeModal={() => {
-            setShowDeliveryReceipt(false);
+            setNewDelivery(null);
             setOrderToDeliver(null);
-            setDeliverySettlementData(null);
           }}
         />
       )}

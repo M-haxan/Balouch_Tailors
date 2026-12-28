@@ -105,7 +105,7 @@ const CustomerMeasurementsTab = ({
 
           {/* Measurements Display (Table on MD+, Cards Grid on Mobile) */}
           {/* 1. DESKTOP VIEW (TABLE) */}
-          <div className="hidden md:block border border-gray-200 rounded-xl overflow-hidden shadow-2xs">
+          <div className="hidden md:block border border-gray-200 rounded overflow-hidden shadow-2xs">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="bg-[#0F172A] text-[#DFAC43] font-black uppercase text-[10px]">
@@ -134,7 +134,7 @@ const CustomerMeasurementsTab = ({
           <div className="block md:hidden">
             <div className="grid grid-cols-2 gap-2">
               {Object.keys(currentMeas.data || {}).map((field) => (
-                <div key={field} className="bg-gray-50/80 border border-gray-200 rounded-xl p-3 text-center space-y-1 shadow-2xs">
+                <div key={field} className="bg-gray-50/80 border border-gray-200 rounded p-3 text-center space-y-1 shadow-2xs">
                   <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block truncate">{field}</span>
                   <span className="text-base font-black text-gray-900 font-sans block">{currentMeas.data[field] || '-'}</span>
                 </div>

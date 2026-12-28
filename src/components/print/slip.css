@@ -1,0 +1,64 @@
+/* Printed slips. Every size inside a slip is in em, so the content follows the paper size
+   and the text size chosen by the user. Only solid black is used: thermal printers
+   cannot print grey or coloured text clearly. */
+.slip {
+  box-sizing: border-box;
+  background: #fff;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+.slip * {
+  color: #000 !important;
+  border-color: #000 !important;
+}
+/* 80mm printers print 72mm and 58mm printers print 48mm; the padding keeps the text inside that */
+.slip-80mm { width: 80mm; padding: 2mm 4mm 4mm; }
+.slip-58mm { width: 58mm; padding: 2mm 5mm 4mm; }
+.slip-a4 { width: 190mm; }
+
+.slip-head { text-align: center; border-bottom: 2px solid; padding-bottom: 0.5em; }
+.slip-foot { text-align: center; border-top: 2px solid; margin-top: 0.5em; padding-top: 0.5em; break-inside: avoid; }
+.slip-logo { height: 11mm; max-width: 60%; object-fit: contain; margin: 0 auto 0.25em; }
+.slip-a4 .slip-logo { height: 18mm; }
+.slip-shop { font-size: 1.5em; font-weight: 900; line-height: 1.15; text-transform: uppercase; }
+.slip-a4 .slip-shop { font-size: 2em; }
+.slip-small { font-size: 0.88em; }
+.slip-title { display: inline-block; margin-top: 0.5em; border: 2px solid; padding: 0.1em 0.7em; font-weight: 900; text-transform: uppercase; }
+
+.slip-section { padding: 0.5em 0; border-bottom: 1px dashed; }
+.slip-section:last-child, .slip-section:has(+ .slip-foot) { border-bottom: 0; padding-bottom: 0; }
+.slip-heading { font-weight: 900; text-transform: uppercase; margin-bottom: 0.25em; break-after: avoid; }
+
+.slip-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75em; break-inside: avoid; }
+.slip-row > :last-child { text-align: right; font-weight: 800; }
+.slip-strong > * { font-weight: 900 !important; }
+.slip-total { border-top: 2px solid; margin-top: 0.25em; padding-top: 0.25em; font-size: 1.2em; }
+
+.slip-item { padding: 0.3em 0; break-inside: avoid; }
+.slip-item + .slip-item { border-top: 1px dotted; }
+.slip-a4 .slip-columns { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12mm; }
+
+.slip-table { width: 100%; border-collapse: collapse; }
+.slip-table th { border-bottom: 2px solid; font-weight: 900; }
+.slip-table td { border-bottom: 1px solid; vertical-align: top; }
+.slip-table th, .slip-table td { padding: 0.35em 0.5em; text-align: left; }
+.slip-table .slip-num { text-align: right; white-space: nowrap; }
+.slip-table tr { break-inside: avoid; }
+
+.slip-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid; border-left: 1px solid; }
+.slip-a4 .slip-grid { grid-template-columns: repeat(4, 1fr); }
+.slip-cell { display: flex; justify-content: space-between; align-items: center; gap: 0.4em; border-right: 1px solid; border-bottom: 1px solid; padding: 0.15em 0.4em; break-inside: avoid; }
+.slip-cell > :last-child { font-size: 1.35em; font-weight: 900; white-space: nowrap; }
+.slip-58mm .slip-cell { gap: 0.2em; padding: 0.15em 0.25em; }
+.slip-58mm .slip-cell > :last-child { font-size: 1.2em; }
+
+/* The copy that goes to the printer. On screen it is out of sight and only used to measure its height. */
+.print-root { position: absolute; left: -10000px; top: 0; visibility: hidden; }
+
+@media print {
+  body:has(> .print-root) > *:not(.print-root) { display: none !important; }
+  html:has(.print-root), body:has(> .print-root) { height: auto !important; min-height: 0 !important; overflow: visible !important; }
+  .print-root { position: static; visibility: visible; }
+  .print-root .slip-a4 { width: 100%; }
+}
