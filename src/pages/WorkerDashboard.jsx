@@ -54,14 +54,17 @@ const WorkerDashboard = () => {
   });
 
    // Orders for Delivery Counter: only fetched if this worker is allowed to deliver
-  const { data: ordersResponse, isLoading: loadingOrders } = useGetOrders(
+  // 'Active' = not delivered and not cancelled. The server pages through all of them, however old.
+  const { data: ordersResponse, isLoading: loadingOrders, isPlaceholderData: isOldDeliveryPage } = useGetOrders(
     {
-      page: 1,
-      limit: 100,
-      search: deliverySearchTerm
+      page: deliveryPage,
+      limit: PAGE_SIZE,
+      search: deliverySearchTerm,
+      status: 'Active'
     },
     {
-      enabled: Boolean(dashboardData?.worker?.canDeliverOrder ?? user?.canDeliverOrder)
+      enabled: Boolean(dashboardData?.worker?.canDeliverOrder ?? user?.canDeliverOrder),
+      placeholderData: (previous) => previous // keeps the tab count steady while a page loads
     }
   );
 
@@ -142,10 +145,12 @@ const WorkerDashboard = () => {
 
   const totalFilteredMatches = pagination.totalRecords || (assignedCount + inspectionCount + reworkCount + completedCount);
 
-  // Delivery Orders Filtering - Strictly filter out orders that are 'Delivered'
-  const allOrdersList = Array.isArray(ordersResponse) ? ordersResponse : (ordersResponse?.data || []);
-  const undeliveredOrders = allOrdersList.filter(o => !['Delivered', 'Cancelled'].includes(o.orderStatus));
-  const paginatedDeliveryOrders = undeliveredOrders.slice((deliveryPage - 1) * PAGE_SIZE, deliveryPage * PAGE_SIZE);
+  // One server page of orders still waiting for delivery
+  const deliveryOrders = ordersResponse?.data || [];
+  const totalDeliveryOrders = ordersResponse?.pagination?.totalRecords || 0;
+  const lastDeliveryPage = ordersResponse?.pagination?.totalPages || 1;
+  // Delivering the only order on the last page empties it: go back to the new last page
+  if (ordersResponse && !isOldDeliveryPage && deliveryPage > lastDeliveryPage) setDeliveryPage(lastDeliveryPage);
 
   return (
     <div className="min-h-screen bg-gray-50 pb-12 font-sans">
@@ -266,7 +271,7 @@ const WorkerDashboard = () => {
                     : 'bg-emerald-100/70 text-emerald-900 hover:bg-emerald-100'
                 }`}
               >
-                <FiTruck /> Delivery Counter ({undeliveredOrders.length})
+                <FiTruck /> Delivery Counter ({ordersResponse?.counts?.active || 0})
               </button>
             )}
           </div>
@@ -321,9 +326,9 @@ const WorkerDashboard = () => {
                 setDeliverySearchTerm={setDeliverySearchTerm}
                 deliveryPage={deliveryPage}
                 setDeliveryPage={setDeliveryPage}
-                loadingOrders={loadingOrders}
-                undeliveredOrders={undeliveredOrders}
-                paginatedDeliveryOrders={paginatedDeliveryOrders}
+                loadingOrders={loadingOrders || isOldDeliveryPage}
+                deliveryOrders={deliveryOrders}
+                totalDeliveryOrders={totalDeliveryOrders}
                 PAGE_SIZE={PAGE_SIZE}
                 setOrderToDeliver={setOrderToDeliver}
               />

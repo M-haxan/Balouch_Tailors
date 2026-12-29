@@ -13,8 +13,8 @@ const WorkerDeliveryCounterTab = ({
   deliveryPage = 1,
   setDeliveryPage,
   loadingOrders,
-  undeliveredOrders = [],
-  paginatedDeliveryOrders = [],
+  deliveryOrders = [],
+  totalDeliveryOrders = 0,
   PAGE_SIZE = 10,
   setOrderToDeliver
 }) => {
@@ -68,7 +68,7 @@ const WorkerDeliveryCounterTab = ({
 
       {loadingOrders ? (
         <Preloader size="section" label="Loading delivery counter orders..." />
-      ) : undeliveredOrders.length === 0 ? (
+      ) : totalDeliveryOrders === 0 ? (
         <div className="text-center py-16 bg-white border border-gray-200 rounded shadow-sm">
           <FiCheckCircle className="text-4xl text-green-500 mx-auto mb-2" />
           <p className="text-gray-700 font-bold text-sm">
@@ -92,7 +92,7 @@ const WorkerDeliveryCounterTab = ({
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 font-medium">
-              {paginatedDeliveryOrders.map((order) => {
+              {deliveryOrders.map((order) => {
                 const balanceDue = Number(order.balanceAmount) || 0;
                 return (
                   <tr key={order._id} className="hover:bg-gray-50/80 transition">
@@ -189,7 +189,7 @@ const WorkerDeliveryCounterTab = ({
           {/* Pagination */}
           <Pagination 
             currentPage={deliveryPage}
-            totalItems={undeliveredOrders.length}
+            totalItems={totalDeliveryOrders}
             pageSize={PAGE_SIZE}
             onPageChange={setDeliveryPage}
           />
