@@ -33,7 +33,7 @@ const DeliveryItemsPicker = ({ order, selectedIds, onChange }) => {
             <label
               key={item._id}
               className={`flex items-center gap-2.5 p-2 rounded border ${
-                delivered ? 'bg-gray-50 border-gray-100 opacity-70' : 'bg-white border-gray-200 cursor-pointer hover:border-[#DFAC43]'
+                delivered ? 'bg-gray-50 border-gray-100 opacity-70' : 'bg-white border-gray-200 cursor-pointer hover:border-gold'
               }`}
             >
               <input

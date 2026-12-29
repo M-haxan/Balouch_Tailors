@@ -67,7 +67,7 @@ const OrderSuitCard = ({
       {/* Suit Card Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-gray-200">
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <span className="bg-[#0F172A] text-[#DFAC43] text-xs font-black px-2 py-0.5 sm:px-2.5 sm:py-1 rounded">
+          <span className="bg-[#0F172A] text-gold text-xs font-black px-2 py-0.5 sm:px-2.5 sm:py-1 rounded">
             Suit #{index + 1}
           </span>
           <span className="font-black text-gray-900 text-xs sm:text-sm">
@@ -80,7 +80,7 @@ const OrderSuitCard = ({
             <button
               type="button"
               onClick={() => handleCopySpecs(index, index - 1)}
-              className="bg-amber-100 hover:bg-[#DFAC43] hover:text-[#0F172A] text-amber-900 border border-amber-300 text-[11px] font-black px-2.5 py-1 rounded transition flex items-center gap-1 cursor-pointer shadow-2xs"
+              className="bg-amber-100 hover:bg-gold hover:text-[#0F172A] text-amber-900 border border-amber-300 text-[11px] font-black px-2.5 py-1 rounded transition flex items-center gap-1 cursor-pointer shadow-2xs"
               title={`Copy all styles, tags, add-ons, and instructions from Suit #${index} to this suit`}
             >
               <FiCopy /> Same as Suit #{index}
@@ -116,7 +116,7 @@ const OrderSuitCard = ({
           <select
             value={suit.wearer || ''}
             onChange={(e) => handleWearerChange(index, e.target.value)}
-            className="w-full h-10 px-3 border border-gray-300 focus:border-[#DFAC43] rounded text-xs sm:text-sm font-medium bg-white outline-none"
+            className="w-full h-10 px-3 border border-gray-300 focus:border-gold rounded text-xs sm:text-sm font-medium bg-white outline-none"
           >
             <option value="">{selectedCustomer?.name || 'Customer'} (Self)</option>
             {wearers.map(w => (
@@ -127,7 +127,7 @@ const OrderSuitCard = ({
             <button
               type="button"
               onClick={onAddMember}
-              className="h-10 px-3 bg-amber-50 hover:bg-[#DFAC43] border border-amber-300 rounded text-[11px] font-black text-[#0F172A] whitespace-nowrap flex items-center gap-1 cursor-pointer"
+              className="h-10 px-3 bg-amber-50 hover:bg-gold border border-amber-300 rounded text-[11px] font-black text-[#0F172A] whitespace-nowrap flex items-center gap-1 cursor-pointer"
             >
               <FiUserPlus /> Family Member
             </button>
@@ -142,14 +142,14 @@ const OrderSuitCard = ({
         <div>
           <div className="flex justify-between items-center mb-1">
             <label className="text-[11px] font-bold text-gray-700 uppercase tracking-wider flex items-center gap-1">
-              <FiLayers className="text-[#DFAC43]" /> Garment Category:
+              <FiLayers className="text-gold" /> Garment Category:
             </label>
           </div>
 
           <select
             value={suit.serviceType || ''}
             onChange={(e) => handleGarmentCategoryChange(index, e.target.value)}
-            className="w-full h-10 px-3 border border-gray-300 focus:border-[#DFAC43] rounded text-xs sm:text-sm font-semibold text-gray-800 bg-white outline-none transition"
+            className="w-full h-10 px-3 border border-gray-300 focus:border-gold rounded text-xs sm:text-sm font-semibold text-gray-800 bg-white outline-none transition"
           >
             {garmentServices.length === 0 ? (
               <option value="Shalwar Qameez">Shalwar Qameez</option>
@@ -170,7 +170,7 @@ const OrderSuitCard = ({
         <div>
           <div className="flex justify-between items-center mb-1">
             <label className="text-[11px] font-bold text-gray-700 uppercase tracking-wider flex items-center gap-1">
-              <FiTag className="text-[#DFAC43]" /> Add-on Customization:
+              <FiTag className="text-gold" /> Add-on Customization:
             </label>
             {suitCustoms.length > 0 && (
               <span className="text-[10px] font-bold text-amber-900 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
@@ -188,7 +188,7 @@ const OrderSuitCard = ({
                 if (item) handleToggleSuitCustomization(index, item);
               }
             }}
-            className="w-full h-10 px-3 border border-gray-300 focus:border-[#DFAC43] rounded text-xs sm:text-sm font-semibold text-gray-700 bg-white outline-none transition"
+            className="w-full h-10 px-3 border border-gray-300 focus:border-gold rounded text-xs sm:text-sm font-semibold text-gray-700 bg-white outline-none transition"
           >
             <option value="">Select Customization</option>
             {customizationList.map(customItem => {
@@ -213,7 +213,7 @@ const OrderSuitCard = ({
               {suitCustoms.map((c, cIdx) => (
                 <span 
                   key={cIdx} 
-                  className="inline-flex items-center gap-1 bg-[#0F172A] text-[#DFAC43] px-2 py-0.5 rounded text-[11px] font-bold shadow-sm"
+                  className="inline-flex items-center gap-1 bg-[#0F172A] text-gold px-2 py-0.5 rounded text-[11px] font-bold shadow-sm"
                 >
                   <span>{c.name} (+Rs {c.price})</span>
                   <button
@@ -241,7 +241,7 @@ const OrderSuitCard = ({
             placeholder="e.g. Black Wash-n-Wear, White Boski" 
             value={suit.fabricDetails} 
             onChange={(e) => handleSuitChange(index, 'fabricDetails', e.target.value)} 
-            className="w-full h-10 px-3 border border-gray-300 focus:border-[#DFAC43] rounded text-xs sm:text-sm font-medium bg-white outline-none" 
+            className="w-full h-10 px-3 border border-gray-300 focus:border-gold rounded text-xs sm:text-sm font-medium bg-white outline-none" 
           />
         </div>
 
@@ -253,7 +253,7 @@ const OrderSuitCard = ({
               placeholder="Vol-01" 
               value={suit.volumeNo} 
               onChange={(e) => handleSuitChange(index, 'volumeNo', e.target.value)} 
-              className="w-full h-10 px-3 border border-gray-300 focus:border-[#DFAC43] rounded text-xs sm:text-sm font-medium bg-white outline-none" 
+              className="w-full h-10 px-3 border border-gray-300 focus:border-gold rounded text-xs sm:text-sm font-medium bg-white outline-none" 
             />
           </div>
 
@@ -266,7 +266,7 @@ const OrderSuitCard = ({
               value={suit.price} 
               onChange={(e) => handleSuitChange(index, 'price', e.target.value)} 
               onWheel={(e) => e.target.blur()} 
-              className="w-full h-10 px-3 border-2 border-gray-300 focus:border-[#DFAC43] rounded text-xs sm:text-sm font-black text-gray-900 bg-white outline-none" 
+              className="w-full h-10 px-3 border-2 border-gray-300 focus:border-gold rounded text-xs sm:text-sm font-black text-gray-900 bg-white outline-none" 
             />
           </div>
         </div>
@@ -301,7 +301,7 @@ const OrderSuitCard = ({
             onClick={() => startCamera(index)}
             className="flex-1 min-w-[120px] sm:flex-initial h-10 px-3 bg-white hover:bg-gray-50 border border-gray-300 hover:border-gray-400 rounded flex items-center justify-center gap-1.5 text-xs font-bold text-gray-700 shadow-sm transition"
           >
-            <FiCamera className="text-[#DFAC43] text-sm" />
+            <FiCamera className="text-gold text-sm" />
             <span>Capture Photo</span>
           </button>
 
@@ -347,7 +347,7 @@ const OrderSuitCard = ({
                 onClick={() => toggleTag(index, tag)}
                 className={`text-[11px] font-bold px-2.5 py-1 rounded border transition-all ${
                   isSelected
-                    ? 'bg-black text-[#DFAC43] border-black shadow-sm'
+                    ? 'bg-black text-gold border-black shadow-sm'
                     : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400'
                 }`}
               >
@@ -363,13 +363,13 @@ const OrderSuitCard = ({
             placeholder="Special stitching instructions or voice notes..."
             value={suit.customDesign}
             onChange={(e) => handleSuitChange(index, 'customDesign', e.target.value)}
-            className="w-full border border-gray-300 focus:border-[#DFAC43] rounded p-2.5 pr-11 text-xs font-medium resize-none bg-white outline-none"
+            className="w-full border border-gray-300 focus:border-gold rounded p-2.5 pr-11 text-xs font-medium resize-none bg-white outline-none"
           />
           <button
             type="button"
             onClick={() => startListening(index)}
             title="Voice Typing"
-            className="absolute right-2.5 top-2.5 text-[#0F172A] bg-[#DFAC43] hover:bg-black hover:text-[#DFAC43] p-1.5 rounded shadow-sm transition-all"
+            className="absolute right-2.5 top-2.5 text-[#0F172A] bg-gold hover:bg-black hover:text-gold p-1.5 rounded shadow-sm transition-all"
           >
             <FiMic className="text-sm" />
           </button>

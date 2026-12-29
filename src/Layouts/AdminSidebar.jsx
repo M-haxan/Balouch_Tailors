@@ -22,7 +22,7 @@ const AdminSidebar = ({ collapsed = false, mobileOpen = false, onCloseMobile }) 
 
   const getLinkStyle = ({ isActive }) => {
     const baseStyle = "flex items-center px-3.5 sm:px-5 py-2.5 my-0.5 text-xs sm:text-sm font-semibold rounded-r transition-colors tracking-tight";
-    const activeStyle = "bg-amber-50 text-black font-black border-l-4 border-[#DFAC43]";
+    const activeStyle = "bg-amber-50 text-black font-black border-l-4 border-gold";
     const inactiveStyle = "text-gray-600 hover:bg-gray-100 hover:text-black border-l-4 border-transparent";
     const collapsedStyle = collapsed ? 'justify-center px-2' : '';
     return `${baseStyle} ${isActive ? activeStyle : inactiveStyle} ${collapsedStyle}`;

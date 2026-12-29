@@ -27,7 +27,7 @@ const DayCell = ({ day, units, selected, isToday, onSelect, allowPast }) => {
       }`}
     >
       <span className="flex justify-between items-start gap-1">
-        <span className={`text-xs font-black ${isToday ? 'bg-[#0F172A] text-[#DFAC43] px-1.5 rounded' : ''}`}>{Number(day.date.slice(8))}</span>
+        <span className={`text-xs font-black ${isToday ? 'bg-[#0F172A] text-gold px-1.5 rounded' : ''}`}>{Number(day.date.slice(8))}</span>
         {day.closed && <span className="text-[9px] font-bold bg-white/80 text-gray-600 px-1 rounded">Off</span>}
       </span>
       <span>

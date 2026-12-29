@@ -37,7 +37,7 @@ const AdminMeasurements = () => {
       <div className="flex flex-col md:flex-row justify-between items-center border-b pb-4 mb-6 gap-4">
         <div>
           <h2 className="text-2xl font-black text-gray-900 flex items-center gap-2">
-            <FiScissors className="text-[#D4AF37]" /> Measurements Directory
+            <FiScissors className="text-gold" /> Measurements Directory
           </h2>
           <p className="text-sm text-gray-500 mt-1">Quick size lookup for cutting master and tailors.</p>
         </div>
@@ -83,7 +83,7 @@ const AdminMeasurements = () => {
                   <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
                     {/* Customer Name */}
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 bg-black text-[#D4AF37] rounded flex items-center justify-center font-black text-xs">
+                      <div className="w-8 h-8 bg-black text-gold rounded flex items-center justify-center font-black text-xs">
                         {customer.name[0].toUpperCase()}
                       </div>
                       <span className="font-black text-gray-900 text-base uppercase tracking-wide">
@@ -124,7 +124,7 @@ const AdminMeasurements = () => {
                           <div key={idx} className="bg-white border border-gray-200 rounded p-4 shadow-sm">
                             {/* Category Banner */}
                             <div className="flex justify-between items-center border-b border-gray-100 pb-2 mb-3">
-                              <span className="bg-black text-[#D4AF37] text-xs font-black px-3 py-1 rounded uppercase tracking-wider">
+                              <span className="bg-black text-gold text-xs font-black px-3 py-1 rounded uppercase tracking-wider">
                                 {meas.category}
                               </span>
                               {meas.lastUpdated && (

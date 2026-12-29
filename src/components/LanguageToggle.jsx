@@ -24,7 +24,7 @@ const LanguageToggle = ({ className = '', isCompact = false }) => {
         onClick={() => handleSelect('en')}
         className={`px-2.5 py-1 rounded text-xs font-black transition-all flex items-center gap-1 cursor-pointer ${
           currentLang === 'en'
-            ? 'bg-[#0F172A] text-[#DFAC43] shadow-xs scale-102'
+            ? 'bg-[#0F172A] text-gold shadow-xs scale-102'
             : 'text-gray-600 hover:text-black hover:bg-gray-200/60'
         }`}
         title="Switch to English"
@@ -38,7 +38,7 @@ const LanguageToggle = ({ className = '', isCompact = false }) => {
         onClick={() => handleSelect('ur')}
         className={`px-2.5 py-1 rounded text-xs font-black transition-all flex items-center gap-1 cursor-pointer ${
           currentLang === 'ur'
-            ? 'bg-[#0F172A] text-[#DFAC43] shadow-xs scale-102'
+            ? 'bg-[#0F172A] text-gold shadow-xs scale-102'
             : 'text-gray-600 hover:text-black hover:bg-gray-200/60'
         }`}
         title="اردو میں تبدیل کریں"

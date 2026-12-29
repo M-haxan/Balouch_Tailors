@@ -98,7 +98,7 @@ const CustomerStitchingPreferencesModal = ({ customer, closeModal }) => {
         <div className="flex justify-between items-center p-5 border-b border-gray-100 bg-gray-50">
           <div>
             <h2 className="text-lg font-black text-gray-900 flex items-center gap-2">
-              <FiSliders className="text-[#DFAC43]" /> Permanent Stitching Preferences
+              <FiSliders className="text-gold" /> Permanent Stitching Preferences
             </h2>
             <p className="text-xs text-gray-500">Set default tailor options, pockets, sleeves & personal habits for {customer.name}.</p>
           </div>
@@ -123,7 +123,7 @@ const CustomerStitchingPreferencesModal = ({ customer, closeModal }) => {
                       key={opt}
                       onClick={() => handleSelectOption(group.key, opt)}
                       className={`px-3 py-1.5 rounded text-xs font-bold transition border ${isSelected
-                          ? 'bg-[#0F172A] text-[#DFAC43] border-[#0F172A] shadow-sm'
+                          ? 'bg-[#0F172A] text-gold border-[#0F172A] shadow-sm'
                           : 'bg-white text-gray-700 border-gray-200 hover:border-gray-400'
                         }`}
                     >
@@ -178,7 +178,7 @@ const CustomerStitchingPreferencesModal = ({ customer, closeModal }) => {
             type="submit"
             form="prefForm"
             disabled={isPending}
-            className="px-6 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-black rounded text-xs transition shadow"
+            className="px-6 py-2 bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] font-black rounded text-xs transition shadow"
           >
             {isPending ? 'Saving Preferences...' : 'Save Preferences'}
           </button>

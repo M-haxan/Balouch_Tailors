@@ -47,7 +47,7 @@ const AdminNavbar = ({ onToggle, collapsed, mobileOpen }) => {
               className="flex items-center gap-2 p-1 sm:px-3 sm:py-2 rounded hover:bg-gray-100 border border-gray-200 transition-colors shrink-0"
               aria-label="Admin profile"
             >
-              <div className="w-8 h-8 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center font-bold text-xs uppercase shadow-sm shrink-0">
+              <div className="w-8 h-8 rounded bg-[#0F172A] text-gold flex items-center justify-center font-bold text-xs uppercase shadow-sm shrink-0">
                 {profile?.name ? profile.name.slice(0, 2).toUpperCase() : <FiUser className="w-4 h-4" />}
               </div>
               <div className="text-left hidden sm:block">

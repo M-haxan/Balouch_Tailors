@@ -47,7 +47,7 @@ const ForgotPasswordModal = ({ isOpen, onClose, initialEmail = '' }) => {
         {/* Modal Header */}
         <div className="flex justify-between items-center p-5 border-b border-gray-100 bg-gray-50">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded bg-[#DFAC43]/10 text-[#DFAC43] flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded bg-gold/10 text-gold flex items-center justify-center font-bold">
               <FiKey size={16} />
             </div>
             <div>
@@ -115,7 +115,7 @@ const ForgotPasswordModal = ({ isOpen, onClose, initialEmail = '' }) => {
                 <button
                   type="submit"
                   disabled={forgotPasswordMutation.isPending}
-                  className="w-2/3 bg-[#DFAC43] text-black font-extrabold py-2.5 rounded text-xs hover:bg-[#c99832] transition shadow-sm disabled:opacity-60 flex items-center justify-center gap-1.5 uppercase tracking-wider"
+                  className="w-2/3 bg-gold text-black font-extrabold py-2.5 rounded text-xs hover:bg-gold-dark transition shadow-sm disabled:opacity-60 flex items-center justify-center gap-1.5 uppercase tracking-wider"
                 >
                   {forgotPasswordMutation.isPending ? 'Sending Link...' : 'Send Reset Link'}
                   {!forgotPasswordMutation.isPending && <FiArrowRight />}

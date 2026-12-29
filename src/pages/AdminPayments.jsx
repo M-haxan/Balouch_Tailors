@@ -126,13 +126,13 @@ const AdminPayments = () => {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-5">
           <div>
             <div className="flex items-center gap-2 mb-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#DFAC43] animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
               <span className="text-xs text-gray-400 font-medium">
                 {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
               </span>
             </div>
             <h1 className="text-lg sm:text-2xl md:text-3xl font-black text-white tracking-tight flex items-start sm:items-center gap-2 sm:gap-2.5 leading-snug sm:leading-tight">
-              <FiCreditCard className="text-[#DFAC43] shrink-0 text-lg sm:text-2xl mt-0.5 sm:mt-0" /> 
+              <FiCreditCard className="text-gold shrink-0 text-lg sm:text-2xl mt-0.5 sm:mt-0" /> 
               <span>Order Payments & Invoices Ledger</span>
             </h1>
             <p className="text-xs md:text-sm text-gray-400 mt-1 max-w-xl font-medium leading-relaxed">
@@ -143,7 +143,7 @@ const AdminPayments = () => {
           <div className="w-full sm:w-auto shrink-0">
             <button
               onClick={() => navigate('/admin/customers')}
-              className="w-full sm:w-auto bg-[#DFAC43] hover:bg-white text-[#0F172A] font-black px-4 py-2.5 rounded text-xs sm:text-sm transition shadow-md whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full sm:w-auto bg-gold hover:bg-white text-[#0F172A] font-black px-4 py-2.5 rounded text-xs sm:text-sm transition shadow-md whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer"
             >
               + Create New Order
             </button>
@@ -155,7 +155,7 @@ const AdminPayments = () => {
       <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
         
         {/* Card 1: Today's Collection */}
-        <div className="bg-white p-3.5 sm:p-4 rounded border border-gray-200 shadow-xs space-y-1 hover:border-[#DFAC43] transition">
+        <div className="bg-white p-3.5 sm:p-4 rounded border border-gray-200 shadow-xs space-y-1 hover:border-gold transition">
           <div className="flex justify-between items-start">
             <span className="text-[10px] font-black text-gray-400 uppercase tracking-wider truncate">Today's Cash</span>
             <span className="p-1.5 bg-green-50 text-green-700 rounded text-xs shrink-0"><FaMoneyBillWave /></span>
@@ -172,19 +172,19 @@ const AdminPayments = () => {
             <span className="text-[10px] font-black text-amber-900 uppercase tracking-wider truncate">Partially Paid</span>
             <span className="p-1.5 bg-amber-50 text-amber-900 rounded text-xs shrink-0"><FiClock /></span>
           </div>
-          <p className="text-lg sm:text-xl font-black text-[#DFAC43] font-sans">
+          <p className="text-lg sm:text-xl font-black text-gold font-sans">
             {partialPaidCount} <span className="text-xs text-gray-500 font-bold">orders</span>
           </p>
           <span className="text-[10px] text-gray-500 font-bold block truncate">Rs {partialPaidBalance.toLocaleString()} remaining</span>
         </div>
 
         {/* Card 3: Total Outstanding Balance (Udhar) */}
-        <div className="bg-[#0F172A] text-white p-3.5 sm:p-4 rounded border border-gray-800 shadow-xs space-y-1 hover:border-[#DFAC43] transition col-span-2 sm:col-span-1">
+        <div className="bg-[#0F172A] text-white p-3.5 sm:p-4 rounded border border-gray-800 shadow-xs space-y-1 hover:border-gold transition col-span-2 sm:col-span-1">
           <div className="flex justify-between items-start">
             <span className="text-[10px] font-black text-gray-300 uppercase tracking-wider truncate">Outstanding Udhar</span>
-            <span className="p-1.5 bg-[#DFAC43]/10 text-[#DFAC43] rounded text-xs shrink-0"><FiAlertCircle /></span>
+            <span className="p-1.5 bg-gold/10 text-gold rounded text-xs shrink-0"><FiAlertCircle /></span>
           </div>
-          <p className="text-lg sm:text-xl font-black text-[#DFAC43] font-sans">Rs {totalOutstandingBalance.toLocaleString()}</p>
+          <p className="text-lg sm:text-xl font-black text-gold font-sans">Rs {totalOutstandingBalance.toLocaleString()}</p>
           <span className="text-[10px] text-gray-400 font-medium block truncate">Total Receivables</span>
         </div>
 
@@ -227,7 +227,7 @@ const AdminPayments = () => {
                 setSearchQuery(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 focus:border-[#DFAC43] rounded text-xs font-medium outline-none transition"
+              className="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 focus:border-gold rounded text-xs font-medium outline-none transition"
             />
           </div>
 
@@ -240,7 +240,7 @@ const AdminPayments = () => {
               }}
               className={`py-1.5 px-3 rounded transition text-center whitespace-nowrap cursor-pointer ${
                 statusFilter === 'all' 
-                  ? 'bg-[#0F172A] text-[#DFAC43] font-black shadow-xs' 
+                  ? 'bg-[#0F172A] text-gold font-black shadow-xs' 
                   : 'text-gray-600 hover:bg-gray-200'
               }`}
             >
@@ -253,7 +253,7 @@ const AdminPayments = () => {
               }}
               className={`py-1.5 px-3 rounded transition text-center whitespace-nowrap cursor-pointer ${
                 statusFilter === 'partial' 
-                  ? 'bg-[#0F172A] text-[#DFAC43] font-black shadow-xs' 
+                  ? 'bg-[#0F172A] text-gold font-black shadow-xs' 
                   : 'text-gray-600 hover:bg-gray-200'
               }`}
             >
@@ -266,7 +266,7 @@ const AdminPayments = () => {
               }}
               className={`py-1.5 px-3 rounded transition text-center whitespace-nowrap cursor-pointer ${
                 statusFilter === 'paid' 
-                  ? 'bg-[#0F172A] text-[#DFAC43] font-black shadow-xs' 
+                  ? 'bg-[#0F172A] text-gold font-black shadow-xs' 
                   : 'text-gray-600 hover:bg-gray-200'
               }`}
             >
@@ -279,7 +279,7 @@ const AdminPayments = () => {
               }}
               className={`py-1.5 px-3 rounded transition text-center whitespace-nowrap cursor-pointer ${
                 statusFilter === 'unpaid' 
-                  ? 'bg-[#0F172A] text-[#DFAC43] font-black shadow-xs' 
+                  ? 'bg-[#0F172A] text-gold font-black shadow-xs' 
                   : 'text-gray-600 hover:bg-gray-200'
               }`}
             >
@@ -302,7 +302,7 @@ const AdminPayments = () => {
             <div className="hidden xl:block border border-gray-200 rounded overflow-hidden shadow-xs">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
-                  <thead className="bg-[#0F172A] text-[#DFAC43] font-black uppercase text-[10px] tracking-wider border-b border-gray-200">
+                  <thead className="bg-[#0F172A] text-gold font-black uppercase text-[10px] tracking-wider border-b border-gray-200">
                     <tr>
                       <th className="py-3.5 px-3 w-28">Invoice #</th>
                       <th className="py-3.5 px-3">Customer</th>
@@ -372,7 +372,7 @@ const AdminPayments = () => {
                           {/* Remaining Balance */}
                           <td className="py-3.5 px-3 text-right whitespace-nowrap font-black font-sans">
                             {balance > 0 ? (
-                              <span className="text-amber-950 bg-amber-50 border border-[#DFAC43]/40 px-2 py-0.5 rounded text-xs">
+                              <span className="text-amber-950 bg-amber-50 border border-gold/40 px-2 py-0.5 rounded text-xs">
                                 Rs {balance.toLocaleString()}
                               </span>
                             ) : (
@@ -399,7 +399,7 @@ const AdminPayments = () => {
                               <button
                                 onClick={() => navigate(`/admin/print/${ord._id}`)}
                                 title="Print Order Slip"
-                                className="p-1.5 bg-gray-100 hover:bg-[#0F172A] text-gray-700 hover:text-[#DFAC43] rounded transition cursor-pointer"
+                                className="p-1.5 bg-gray-100 hover:bg-[#0F172A] text-gray-700 hover:text-gold rounded transition cursor-pointer"
                               >
                                 <FiPrinter className="text-xs" />
                               </button>
@@ -408,7 +408,7 @@ const AdminPayments = () => {
                                 <button
                                   onClick={() => handleOpenSettle(ord)}
                                   title="Settle / Receive Payment"
-                                  className="bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] px-2.5 py-1 rounded text-[10px] font-black transition whitespace-nowrap shadow-xs cursor-pointer"
+                                  className="bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] px-2.5 py-1 rounded text-[10px] font-black transition whitespace-nowrap shadow-xs cursor-pointer"
                                 >
                                   Settle
                                 </button>
@@ -506,7 +506,7 @@ const AdminPayments = () => {
                     <div className="flex items-center gap-2 pt-2 border-t border-gray-100">
                       <button
                         onClick={() => navigate(`/admin/print/${ord._id}`)}
-                        className="flex-1 py-2 bg-gray-100 hover:bg-[#0F172A] text-gray-700 hover:text-[#DFAC43] font-bold rounded text-xs transition flex items-center justify-center gap-1.5 border border-gray-200 cursor-pointer"
+                        className="flex-1 py-2 bg-gray-100 hover:bg-[#0F172A] text-gray-700 hover:text-gold font-bold rounded text-xs transition flex items-center justify-center gap-1.5 border border-gray-200 cursor-pointer"
                       >
                         <FiPrinter className="text-xs" /> <span>Print Slip</span>
                       </button>
@@ -514,7 +514,7 @@ const AdminPayments = () => {
                       {balance > 0 && (
                         <button
                           onClick={() => handleOpenSettle(ord)}
-                          className="flex-1 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-black rounded text-xs transition shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="flex-1 py-2 bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] font-black rounded text-xs transition shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           <FiCreditCard className="text-xs" /> <span>Settle Payment</span>
                         </button>
@@ -542,7 +542,7 @@ const AdminPayments = () => {
           <div className="bg-white rounded shadow-2xl w-full max-w-md overflow-hidden border border-gray-100">
             <div className="flex justify-between items-center p-5 border-b border-gray-100 bg-gray-50">
               <h2 className="text-base font-black text-gray-900 flex items-center gap-2">
-                <FiCreditCard className="text-[#DFAC43]" /> Settle Payment (#BT-{settleModalOrder.orderNumber})
+                <FiCreditCard className="text-gold" /> Settle Payment (#BT-{settleModalOrder.orderNumber})
               </h2>
               <button 
                 onClick={() => setSettleModalOrder(null)}
@@ -581,7 +581,7 @@ const AdminPayments = () => {
                     max={settleModalOrder.balanceAmount}
                     value={settleAmount}
                     onChange={(e) => setSettleAmount(e.target.value)}
-                    className="w-full border-2 border-gray-200 focus:border-[#DFAC43] rounded pl-14 pr-3 py-2.5 outline-none text-base font-black text-black transition"
+                    className="w-full border-2 border-gray-200 focus:border-gold rounded pl-14 pr-3 py-2.5 outline-none text-base font-black text-black transition"
                   />
                 </div>
                 <span className="text-[10px] text-gray-400 font-medium block mt-1">
@@ -602,7 +602,7 @@ const AdminPayments = () => {
                 <button
                   type="submit"
                   disabled={isSavingPayment}
-                  className="bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] px-5 py-2 rounded font-black text-xs transition shadow flex items-center gap-1.5 disabled:opacity-50"
+                  className="bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] px-5 py-2 rounded font-black text-xs transition shadow flex items-center gap-1.5 disabled:opacity-50"
                 >
                   <FiCheck /> {isSavingPayment ? 'Saving...' : 'Confirm Receipt'}
                 </button>

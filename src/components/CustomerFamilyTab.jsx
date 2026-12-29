@@ -10,7 +10,7 @@ import FamilyMemberFormModal, { RELATIONS } from './FamilyMemberFormModal';
 import Preloader from './Preloader';
 
 const inputClass = 'w-full border-2 border-gray-200 focus:border-black rounded p-2.5 text-xs font-bold outline-none bg-white mt-1';
-const primaryButton = 'px-4 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-black rounded text-xs disabled:opacity-50 cursor-pointer';
+const primaryButton = 'px-4 py-2 bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] font-black rounded text-xs disabled:opacity-50 cursor-pointer';
 const smallButton = 'px-2.5 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold rounded text-[11px] border border-gray-200 whitespace-nowrap cursor-pointer';
 
 const Dialog = ({ title, closeModal, onSubmit, isPending, submitLabel, disabled, children }) => (
@@ -156,8 +156,8 @@ const CustomerFamilyTab = ({ customer }) => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-gray-100 pb-4">
         <div>
           <h3 className="text-base sm:text-lg font-black text-gray-900 flex items-center gap-2">
-            <FiUsers className="text-[#DFAC43]" /> {head.name} Family
-            {head.familyNumber && <span className="bg-black text-[#DFAC43] text-xs px-2 py-0.5 rounded">{familyCode(head)}</span>}
+            <FiUsers className="text-gold" /> {head.name} Family
+            {head.familyNumber && <span className="bg-black text-gold text-xs px-2 py-0.5 rounded">{familyCode(head)}</span>}
           </h3>
           <p className="text-xs text-gray-500 mt-0.5">One bill and one khata, on {head.name}. Each person keeps their own sizes.</p>
         </div>
@@ -173,7 +173,7 @@ const CustomerFamilyTab = ({ customer }) => {
           const sizes = person.measurements?.length || 0;
           const ownBalance = isHead ? 0 : Number(person.khataBalance) || 0;
           return (
-            <div key={person._id} className={`flex flex-col md:flex-row md:items-center justify-between gap-3 border rounded p-3 ${isHead ? 'border-[#DFAC43] bg-amber-50/40' : 'border-gray-200'}`}>
+            <div key={person._id} className={`flex flex-col md:flex-row md:items-center justify-between gap-3 border rounded p-3 ${isHead ? 'border-gold bg-amber-50/40' : 'border-gray-200'}`}>
               <div className="min-w-0">
                 <Link to={`/admin/customers/${person._id}`} className="font-black text-sm text-gray-900 hover:underline">{person.name}</Link>
                 <span className="ml-2 text-[10px] font-black uppercase bg-gray-100 border border-gray-200 px-1.5 py-0.5 rounded">

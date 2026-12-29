@@ -25,14 +25,14 @@ const WorkerDeliveryCounterTab = ({
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
           <div>
             <h3 className="text-sm font-black text-gray-900 flex items-center gap-2">
-              <FiTruck className="text-[#DFAC43]" /> Ready Suits Delivery & Cash Counter
+              <FiTruck className="text-gold" /> Ready Suits Delivery & Cash Counter
             </h3>
             <p className="text-xs text-gray-500">Search customer orders to settle remaining payment and generate official Delivery Slip.</p>
           </div>
           {canCreateOrder && (
             <button
               onClick={() => navigate('/worker/orders/create')}
-              className="bg-[#DFAC43] hover:bg-[#0F172A] text-[#0F172A] hover:text-[#DFAC43] px-3 py-1.5 rounded font-black text-xs transition shadow-xs flex items-center gap-1.5 cursor-pointer self-stretch sm:self-auto justify-center"
+              className="bg-gold hover:bg-[#0F172A] text-[#0F172A] hover:text-gold px-3 py-1.5 rounded font-black text-xs transition shadow-xs flex items-center gap-1.5 cursor-pointer self-stretch sm:self-auto justify-center"
             >
               <FiPlus /> Book New Order
             </button>
@@ -80,7 +80,7 @@ const WorkerDeliveryCounterTab = ({
         <div className="overflow-x-auto bg-white border border-gray-200 rounded shadow-xs">
           <table className="stack-table w-full min-w-[850px] text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#0F172A] text-[#DFAC43] font-black uppercase text-[10px] border-b border-gray-800 whitespace-nowrap">
+              <tr className="bg-[#0F172A] text-gold font-black uppercase text-[10px] border-b border-gray-800 whitespace-nowrap">
                 <th className="p-3">Order #</th>
                 <th className="p-3">Customer Details</th>
                 <th className="p-3">Suits / Items</th>
@@ -99,7 +99,7 @@ const WorkerDeliveryCounterTab = ({
                     
                     {/* Order Number & Booking Date */}
                     <td data-label="Order #" className="p-3 whitespace-nowrap">
-                      <span className="bg-[#0F172A] text-[#DFAC43] font-mono text-xs font-black px-2 py-0.5 rounded shadow-2xs block w-fit">
+                      <span className="bg-[#0F172A] text-gold font-mono text-xs font-black px-2 py-0.5 rounded shadow-2xs block w-fit">
                         #BT-{order.orderNumber}
                       </span>
                       <span className="text-[10px] text-gray-400 font-mono block mt-1">
@@ -173,7 +173,7 @@ const WorkerDeliveryCounterTab = ({
                         <button
                           type="button"
                           onClick={() => setOrderToDeliver(order)}
-                          className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] text-xs font-black px-3 py-1.5 rounded transition flex items-center gap-1 cursor-pointer shadow-xs"
+                          className="bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] text-xs font-black px-3 py-1.5 rounded transition flex items-center gap-1 cursor-pointer shadow-xs"
                         >
                           <FiCheckCircle className="text-xs" /> Deliver & Cash
                         </button>

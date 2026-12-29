@@ -78,7 +78,7 @@ const OrderPaymentSection = ({
   return (
     <div className="bg-[#0F172A] text-white p-3.5 sm:p-5 rounded border border-gray-800 space-y-4 sm:space-y-5 shadow-sm">
       <div className="flex items-center justify-between pb-2 border-b border-gray-800">
-        <h3 className="text-xs sm:text-sm font-bold text-[#DFAC43] uppercase tracking-wider flex items-center gap-1.5 sm:gap-2">
+        <h3 className="text-xs sm:text-sm font-bold text-gold uppercase tracking-wider flex items-center gap-1.5 sm:gap-2">
           <FiCreditCard /> 4. Delivery & Payment Details
         </h3>
         <span className="text-[10px] font-bold text-gray-400">Final Step</span>
@@ -101,7 +101,7 @@ const OrderPaymentSection = ({
                   type="date" 
                   value={bookingDate} 
                   onChange={(e) => setBookingDate(e.target.value)} 
-                  className="w-full h-10 pl-9 pr-3 bg-gray-900 border border-gray-700 focus:border-[#DFAC43] text-white rounded outline-none font-medium text-xs sm:text-sm cursor-pointer" 
+                  className="w-full h-10 pl-9 pr-3 bg-gray-900 border border-gray-700 focus:border-gold text-white rounded outline-none font-medium text-xs sm:text-sm cursor-pointer" 
                 />
               </div>
             </div>
@@ -118,7 +118,7 @@ const OrderPaymentSection = ({
                   type="date" 
                   value={deliveryDate} 
                   onChange={(e) => setDeliveryDate(e.target.value)} 
-                  className="w-full h-10 pl-9 pr-3 bg-gray-900 border border-gray-700 focus:border-[#DFAC43] text-white rounded outline-none font-medium text-xs sm:text-sm cursor-pointer" 
+                  className="w-full h-10 pl-9 pr-3 bg-gray-900 border border-gray-700 focus:border-gold text-white rounded outline-none font-medium text-xs sm:text-sm cursor-pointer" 
                 />
               </div>
             </div>
@@ -137,7 +137,7 @@ const OrderPaymentSection = ({
           <div className="bg-gray-900/90 p-2.5 sm:p-3 rounded border border-gray-800 space-y-2">
             <div className="flex justify-between items-center">
               <label className="text-[11px] font-bold text-gray-300 uppercase tracking-wider flex items-center gap-1">
-                <FiPercent className="text-[#DFAC43]" /> Special Discount (%)
+                <FiPercent className="text-gold" /> Special Discount (%)
               </label>
               {discountPercent && Number(discountPercent) > 0 && (
                 <span className="text-[11px] font-bold text-green-400">
@@ -158,7 +158,7 @@ const OrderPaymentSection = ({
                   disabled={discountLocked}
                   title={discountLocked ? 'Locked: some suits of this order are already delivered' : undefined}
                   onChange={(e) => setDiscountPercent(e.target.value)} 
-                  className="w-full h-10 pl-3 pr-7 bg-black border border-gray-700 focus:border-[#DFAC43] text-white rounded outline-none font-bold text-xs sm:text-sm disabled:opacity-50" 
+                  className="w-full h-10 pl-3 pr-7 bg-black border border-gray-700 focus:border-gold text-white rounded outline-none font-bold text-xs sm:text-sm disabled:opacity-50" 
                 />
               </div>
 
@@ -172,7 +172,7 @@ const OrderPaymentSection = ({
                     onClick={() => setDiscountPercent(pct.toString())}
                     className={`flex-1 sm:flex-initial text-[11px] h-10 px-2 sm:px-2.5 rounded font-bold transition-all ${
                       discountPercent === pct.toString()
-                        ? 'bg-[#DFAC43] text-[#0F172A]'
+                        ? 'bg-gold text-[#0F172A]'
                         : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
                     }`}
                   >
@@ -210,7 +210,7 @@ const OrderPaymentSection = ({
 
           <div className="flex justify-between items-center pt-2 border-t border-gray-800">
             <span className="text-white font-black uppercase tracking-wider text-xs sm:text-sm">Net Total Bill:</span>
-            <span className="text-xl sm:text-2xl font-black text-[#DFAC43] font-sans">
+            <span className="text-xl sm:text-2xl font-black text-gold font-sans">
               Rs {totalAmount.toLocaleString()}
             </span>
           </div>
@@ -224,7 +224,7 @@ const OrderPaymentSection = ({
                   <select
                     value={advancePaymentMethod}
                     onChange={(e) => setAdvancePaymentMethod && setAdvancePaymentMethod(e.target.value)}
-                    className="h-9 px-2 bg-black border border-gray-700 focus:border-[#DFAC43] text-gray-200 rounded outline-none font-bold text-xs"
+                    className="h-9 px-2 bg-black border border-gray-700 focus:border-gold text-gray-200 rounded outline-none font-bold text-xs"
                   >
                     {PAYMENT_METHODS.map(m => (
                       <option key={m} value={m}>{m}</option>
@@ -237,13 +237,13 @@ const OrderPaymentSection = ({
                     value={advancePaid} 
                     onChange={(e) => setAdvancePaid(e.target.value)} 
                     onWheel={(e) => e.target.blur()} 
-                    className="w-28 sm:w-32 h-9 px-3 bg-black border border-gray-700 focus:border-[#DFAC43] text-white rounded outline-none font-bold text-right text-xs sm:text-sm" 
+                    className="w-28 sm:w-32 h-9 px-3 bg-black border border-gray-700 focus:border-gold text-white rounded outline-none font-bold text-right text-xs sm:text-sm" 
                   />
                 </div>
               </div>
               <div className="flex justify-between items-center text-gray-400 text-[11px]">
                 <span>Remaining Due on Delivery:</span>
-                <span className="font-bold text-amber-400">
+                <span className="font-bold text-gold">
                   Rs {Math.max(0, totalAmount - (Number(advancePaid) || 0)).toLocaleString()}
                 </span>
               </div>
@@ -258,7 +258,7 @@ const OrderPaymentSection = ({
               </div>
               <div className="flex justify-between items-center text-gray-400 text-[11px]">
                 <span>Balance Due:</span>
-                <span className="font-bold text-amber-400">
+                <span className="font-bold text-gold">
                   Rs {Math.max(0, totalAmount - totalPaidSoFar).toLocaleString()}
                 </span>
               </div>
@@ -288,7 +288,7 @@ const OrderPaymentSection = ({
               <select
                 value={orderStatus}
                 onChange={(e) => setOrderStatus(e.target.value)}
-                className="h-9 px-2 bg-black border border-gray-700 focus:border-[#DFAC43] text-[#DFAC43] rounded outline-none font-bold text-xs cursor-pointer"
+                className="h-9 px-2 bg-black border border-gray-700 focus:border-gold text-gold rounded outline-none font-bold text-xs cursor-pointer"
               >
                 <option value="Booked">Booked</option>
                 <option value="Cutting">Cutting</option>
@@ -309,7 +309,7 @@ const OrderPaymentSection = ({
         <button 
           type="submit" 
           disabled={isPending}
-          className="w-full h-11 bg-[#DFAC43] hover:bg-white text-[#0F172A] rounded font-black transition-all shadow-sm disabled:opacity-70 flex items-center justify-center gap-2 text-xs sm:text-base cursor-pointer"
+          className="w-full h-11 bg-gold hover:bg-white text-[#0F172A] rounded font-black transition-all shadow-sm disabled:opacity-70 flex items-center justify-center gap-2 text-xs sm:text-base cursor-pointer"
         >
           <FiSave /> {isPending ? (isEditMode ? 'Updating Order...' : 'Saving Order...') : (isEditMode ? 'Update Order Details' : 'Save & Generate Invoice')}
         </button>
@@ -320,7 +320,7 @@ const OrderPaymentSection = ({
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
           <div className="bg-slate-900 border border-gray-700 rounded p-5 max-w-sm w-full space-y-4 text-white">
             <div className="flex justify-between items-center">
-              <h4 className="font-bold text-sm text-[#DFAC43]">Add Payment to Order</h4>
+              <h4 className="font-bold text-sm text-gold">Add Payment to Order</h4>
               <button
                 type="button"
                 onClick={() => setShowAddPaymentModal(false)}
@@ -339,7 +339,7 @@ const OrderPaymentSection = ({
                   value={addAmount}
                   onChange={(e) => setAddAmount(e.target.value)}
                   placeholder="e.g. 1000"
-                  className="w-full h-9 px-3 bg-black border border-gray-700 focus:border-[#DFAC43] rounded text-white font-bold outline-none"
+                  className="w-full h-9 px-3 bg-black border border-gray-700 focus:border-gold rounded text-white font-bold outline-none"
                 />
               </div>
               <div>
@@ -347,7 +347,7 @@ const OrderPaymentSection = ({
                 <select
                   value={addMethod}
                   onChange={(e) => setAddMethod(e.target.value)}
-                  className="w-full h-9 px-3 bg-black border border-gray-700 focus:border-[#DFAC43] rounded text-white outline-none"
+                  className="w-full h-9 px-3 bg-black border border-gray-700 focus:border-gold rounded text-white outline-none"
                 >
                   {PAYMENT_METHODS.map(m => (
                     <option key={m} value={m}>{m}</option>
@@ -361,7 +361,7 @@ const OrderPaymentSection = ({
                   value={addNote}
                   onChange={(e) => setAddNote(e.target.value)}
                   placeholder="e.g. Received via JazzCash"
-                  className="w-full h-9 px-3 bg-black border border-gray-700 focus:border-[#DFAC43] rounded text-white outline-none"
+                  className="w-full h-9 px-3 bg-black border border-gray-700 focus:border-gold rounded text-white outline-none"
                 />
               </div>
               <div className="pt-2 flex gap-2">
@@ -375,7 +375,7 @@ const OrderPaymentSection = ({
                 <button
                   type="submit"
                   disabled={addingPayment}
-                  className="flex-1 h-9 bg-[#DFAC43] text-black hover:bg-white rounded font-bold disabled:opacity-50"
+                  className="flex-1 h-9 bg-gold text-black hover:bg-white rounded font-bold disabled:opacity-50"
                 >
                   {addingPayment ? 'Recording...' : 'Record Payment'}
                 </button>
@@ -390,7 +390,7 @@ const OrderPaymentSection = ({
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
           <div className="bg-slate-900 border border-gray-700 rounded p-5 max-w-md w-full space-y-4 text-white">
             <div className="flex justify-between items-center">
-              <h4 className="font-bold text-sm text-[#DFAC43]">Order Payment History</h4>
+              <h4 className="font-bold text-sm text-gold">Order Payment History</h4>
               <button
                 type="button"
                 onClick={() => setShowPaymentsModal(false)}
@@ -416,7 +416,7 @@ const OrderPaymentSection = ({
                         {p.kind} • {p.method} • {new Date(p.date).toLocaleDateString()}
                       </div>
                     </div>
-                    <span className="font-black text-sm text-[#DFAC43]">
+                    <span className="font-black text-sm text-gold">
                       Rs {p.amount.toLocaleString()}
                     </span>
                   </div>

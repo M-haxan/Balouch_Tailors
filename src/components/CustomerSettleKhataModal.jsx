@@ -92,7 +92,7 @@ const CustomerSettleKhataModal = ({ customer, initialOrderId = null, closeModal 
 
           <button
             onClick={closeModal}
-            className="w-full h-10 bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-black font-black text-xs rounded transition"
+            className="w-full h-10 bg-[#0F172A] hover:bg-gold text-white hover:text-black font-black text-xs rounded transition"
           >
             Close
           </button>
@@ -106,7 +106,7 @@ const CustomerSettleKhataModal = ({ customer, initialOrderId = null, closeModal 
       <div className="bg-white rounded shadow-2xl w-full max-w-md overflow-hidden border border-gray-200 animate-fade-in">
         <div className="flex justify-between items-center p-4 bg-gray-900 text-white">
           <div className="flex items-center gap-2">
-            <FaMoneyBillWave className="text-[#DFAC43] text-base" />
+            <FaMoneyBillWave className="text-gold text-base" />
             <div>
               <h2 className="text-sm font-black">Receive Khata Payment</h2>
               <p className="text-[10px] text-gray-400">{customer.name} • Total Dues: Rs {totalDues.toLocaleString()}</p>
@@ -145,7 +145,7 @@ const CustomerSettleKhataModal = ({ customer, initialOrderId = null, closeModal 
                 placeholder="e.g. 1500"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full border border-gray-300 focus:border-[#DFAC43] rounded p-2 text-sm font-black outline-none"
+                className="w-full border border-gray-300 focus:border-gold rounded p-2 text-sm font-black outline-none"
               />
             </div>
             <div>
@@ -184,7 +184,7 @@ const CustomerSettleKhataModal = ({ customer, initialOrderId = null, closeModal 
             <button
               type="submit"
               disabled={isPending}
-              className="px-6 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-black rounded text-xs transition shadow disabled:opacity-50"
+              className="px-6 py-2 bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] font-black rounded text-xs transition shadow disabled:opacity-50"
             >
               {isPending ? 'Recording...' : 'Record Payment'}
             </button>

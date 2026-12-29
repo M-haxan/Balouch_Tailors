@@ -46,7 +46,7 @@ const DirectExpenseModal = ({ closeModal }) => {
         </button>
 
         <h3 className="text-lg font-black text-[#0F172A] uppercase tracking-wider mb-1 flex items-center gap-2">
-          <span className="w-1.5 h-3.5 bg-[#DFAC43] rounded-sm"></span>
+          <span className="w-1.5 h-3.5 bg-gold rounded-sm"></span>
           Log Shop Expense
         </h3>
         <p className="text-xs text-gray-500 mb-4">Record rent, utility bills, machine oil, tea or general expenses.</p>
@@ -142,7 +142,7 @@ const DirectExpenseModal = ({ closeModal }) => {
           <button
             type="submit"
             disabled={isPending}
-            className="w-full bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-black p-3 rounded transition shadow-md mt-4"
+            className="w-full bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] font-black p-3 rounded transition shadow-md mt-4"
           >
             {isPending ? 'Logging Expense...' : 'Save Expense Record'}
           </button>

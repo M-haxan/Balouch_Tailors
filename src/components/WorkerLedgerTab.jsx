@@ -91,7 +91,7 @@ const WorkerLedgerTab = ({
                   </div>
                   <button
                     onClick={() => setViewingPayment(p)}
-                    className="bg-black hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-black px-3.5 py-1.5 rounded text-xs transition border border-black uppercase cursor-pointer"
+                    className="bg-black hover:bg-gold text-white hover:text-[#0F172A] font-black px-3.5 py-1.5 rounded text-xs transition border border-black uppercase cursor-pointer"
                   >
                     View Detail
                   </button>

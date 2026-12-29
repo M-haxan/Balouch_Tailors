@@ -104,7 +104,7 @@ const CustomerFormModal = ({ customer, closeModal }) => {
         <div className="overflow-y-auto p-4 sm:p-6 flex-1">
           <form id="customerForm" onSubmit={handleSubmit} className="space-y-6 sm:space-y-8">
             <div>
-              <h3 className="text-xs sm:text-sm font-bold tracking-widest text-[#D4AF37] uppercase mb-3 sm:mb-4">Basic Information</h3>
+              <h3 className="text-xs sm:text-sm font-bold tracking-widest text-gold uppercase mb-3 sm:mb-4">Basic Information</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
                 <div>
                   <label className="block text-xs font-bold text-gray-500 mb-1">Full Name *</label>
@@ -148,7 +148,7 @@ const CustomerFormModal = ({ customer, closeModal }) => {
             <hr className="border-gray-100" />
             <div>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4">
-                <h3 className="text-xs sm:text-sm font-bold tracking-widest text-[#D4AF37] uppercase">Measurements</h3>
+                <h3 className="text-xs sm:text-sm font-bold tracking-widest text-gold uppercase">Measurements</h3>
                 <div className="flex items-center gap-2 w-full sm:w-auto">
                   <select 
                     value={selectedTemplateForNew} 
@@ -161,7 +161,7 @@ const CustomerFormModal = ({ customer, closeModal }) => {
                   <button 
                     type="button" 
                     onClick={handleAddMeasurementCategory} 
-                    className="bg-[#0F172A] text-[#DFAC43] hover:text-white px-3.5 py-1.5 rounded text-xs sm:text-sm font-bold hover:bg-gray-800 transition shrink-0 cursor-pointer shadow-xs"
+                    className="bg-[#0F172A] text-gold hover:text-white px-3.5 py-1.5 rounded text-xs sm:text-sm font-bold hover:bg-gray-800 transition shrink-0 cursor-pointer shadow-xs"
                   >
                     Add
                   </button>
@@ -187,7 +187,7 @@ const CustomerFormModal = ({ customer, closeModal }) => {
                         {Object.keys(meas.data).map((field, fieldIndex) => (
                           <div key={fieldIndex}>
                             <label className="block text-[11px] sm:text-xs font-bold text-gray-500 mb-1">{field}</label>
-                            <input type="text" className="w-full border border-gray-300 focus:border-[#D4AF37] px-2 py-1.5 rounded outline-none text-xs sm:text-sm font-bold bg-white" value={meas.data[field]} onChange={(e) => handleMeasurementDataChange(catIndex, field, e.target.value)} />
+                            <input type="text" className="w-full border border-gray-300 focus:border-gold px-2 py-1.5 rounded outline-none text-xs sm:text-sm font-bold bg-white" value={meas.data[field]} onChange={(e) => handleMeasurementDataChange(catIndex, field, e.target.value)} />
                           </div>
                         ))}
                       </div>
@@ -200,7 +200,7 @@ const CustomerFormModal = ({ customer, closeModal }) => {
         </div>
         <div className="p-3.5 sm:p-6 border-t border-gray-100 bg-gray-50/50 rounded-b flex justify-end gap-2.5 sm:gap-3">
           <button type="button" onClick={closeModal} className="px-4 sm:px-6 py-2 text-xs sm:text-sm text-gray-600 font-bold hover:bg-gray-200 rounded transition cursor-pointer">Cancel</button>
-          <button type="submit" form="customerForm" disabled={isPending} className="bg-[#DFAC43] hover:bg-[#0F172A] text-[#0F172A] hover:text-[#DFAC43] px-5 sm:px-8 py-2 text-xs sm:text-sm font-black rounded transition shadow-md flex items-center gap-2 cursor-pointer disabled:opacity-50">
+          <button type="submit" form="customerForm" disabled={isPending} className="bg-gold hover:bg-[#0F172A] text-[#0F172A] hover:text-gold px-5 sm:px-8 py-2 text-xs sm:text-sm font-black rounded transition shadow-md flex items-center gap-2 cursor-pointer disabled:opacity-50">
             {isPending ? 'Saving...' : 'Save Profile'}
           </button>
         </div>

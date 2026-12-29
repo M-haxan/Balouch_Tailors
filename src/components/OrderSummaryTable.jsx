@@ -23,7 +23,7 @@ const OrderSummaryTable = ({
     <div className="bg-white p-3.5 sm:p-5 rounded border border-gray-200 shadow-sm">
       <div className="flex items-center justify-between mb-2.5 sm:mb-3">
         <h3 className="text-xs sm:text-sm font-black text-gray-900 uppercase tracking-wider flex items-center gap-1.5 sm:gap-2">
-          <span className="w-5 h-5 rounded bg-amber-100 text-[#DFAC43] flex items-center justify-center text-xs">
+          <span className="w-5 h-5 rounded bg-amber-100 text-gold flex items-center justify-center text-xs">
             <FaMoneyBillWave />
           </span>
           3. Order Summary

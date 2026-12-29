@@ -131,11 +131,11 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
         <div className="bg-[#0F172A] text-white p-5 sm:p-6 flex justify-between items-start">
           <div>
             <h3 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-              <span className="w-2 h-4 bg-[#DFAC43] rounded-sm"></span>
+              <span className="w-2 h-4 bg-gold rounded-sm"></span>
               {currentSupplier.shopName}
             </h3>
             <p className="text-xs text-gray-400 mt-1">
-              Contact: <span className="text-white font-bold">{currentSupplier.name}</span> ({formatPhone(currentSupplier.phone)}) | <span className="text-[#DFAC43] font-semibold">{currentSupplier.category}</span>
+              Contact: <span className="text-white font-bold">{currentSupplier.name}</span> ({formatPhone(currentSupplier.phone)}) | <span className="text-gold font-semibold">{currentSupplier.category}</span>
             </p>
           </div>
           
@@ -148,7 +148,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
         <div className="bg-gray-50 border-b border-gray-200 p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div>
             <span className="text-[10px] uppercase text-gray-500 font-bold block">Current Net Balance Due:</span>
-            <p className={`text-2xl sm:text-3xl font-black font-sans ${balance > 0 ? 'text-[#DFAC43]' : 'text-green-600'}`}>
+            <p className={`text-2xl sm:text-3xl font-black font-sans ${balance > 0 ? 'text-gold' : 'text-green-600'}`}>
               Rs {balance.toLocaleString()}
             </p>
             {balance === 0 && <span className="text-[10px] text-green-700 font-bold">Account Fully Settled (No Pending Dues)</span>}
@@ -161,7 +161,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
                   setSettleAmount(periodUnpaidDues > 0 ? periodUnpaidDues : balance);
                   setIsSettlingMode(true);
                 }}
-                className="flex-1 sm:flex-none bg-[#DFAC43] hover:bg-black hover:text-[#DFAC43] text-[#0F172A] font-black px-4 py-2.5 rounded text-xs transition shadow flex items-center justify-center gap-1.5 cursor-pointer"
+                className="flex-1 sm:flex-none bg-gold hover:bg-black hover:text-gold text-[#0F172A] font-black px-4 py-2.5 rounded text-xs transition shadow flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <FaMoneyBillWave className="text-sm shrink-0" /> Pay Vendor
               </button>
@@ -170,7 +170,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
             {/* SINGLE PROMINENT PRINT STATEMENT BUTTON */}
             <button
               onClick={() => setIsPrintOpen(true)}
-              className="flex-1 sm:flex-none bg-[#0F172A] hover:bg-gray-800 text-[#DFAC43] font-bold px-4 py-2.5 rounded text-xs transition flex items-center justify-center gap-1.5 border border-gray-700 cursor-pointer shadow-sm"
+              className="flex-1 sm:flex-none bg-[#0F172A] hover:bg-gray-800 text-gold font-bold px-4 py-2.5 rounded text-xs transition flex items-center justify-center gap-1.5 border border-gray-700 cursor-pointer shadow-sm"
               title="Print Filtered Statement Slip"
             >
               <FiPrinter className="text-sm shrink-0" /> Print Statement
@@ -234,7 +234,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
             <button
               type="submit"
               disabled={settling}
-              className="w-full bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-black p-2.5 rounded text-xs transition shadow cursor-pointer"
+              className="w-full bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] font-black p-2.5 rounded text-xs transition shadow cursor-pointer"
             >
               {settling ? 'Processing Settlement...' : `Confirm Rs ${settleAmount} Payment to Vendor`}
             </button>
@@ -253,7 +253,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
               onClick={() => handlePresetChange('all')}
               className={`px-2.5 py-1 rounded text-[11px] transition cursor-pointer ${
                 datePreset === 'all' 
-                  ? 'bg-[#0F172A] text-[#DFAC43] font-black' 
+                  ? 'bg-[#0F172A] text-gold font-black' 
                   : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-100'
               }`}
             >
@@ -265,7 +265,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
               onClick={() => handlePresetChange('this_month')}
               className={`px-2.5 py-1 rounded text-[11px] transition cursor-pointer ${
                 datePreset === 'this_month' 
-                  ? 'bg-[#0F172A] text-[#DFAC43] font-black' 
+                  ? 'bg-[#0F172A] text-gold font-black' 
                   : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-100'
               }`}
             >
@@ -277,7 +277,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
               onClick={() => handlePresetChange('last_30')}
               className={`px-2.5 py-1 rounded text-[11px] transition cursor-pointer ${
                 datePreset === 'last_30' 
-                  ? 'bg-[#0F172A] text-[#DFAC43] font-black' 
+                  ? 'bg-[#0F172A] text-gold font-black' 
                   : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-100'
               }`}
             >
@@ -289,7 +289,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
               onClick={() => setDatePreset('custom')}
               className={`px-2.5 py-1 rounded text-[11px] transition cursor-pointer ${
                 datePreset === 'custom' 
-                  ? 'bg-[#0F172A] text-[#DFAC43] font-black' 
+                  ? 'bg-[#0F172A] text-gold font-black' 
                   : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-100'
               }`}
             >
@@ -347,7 +347,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
           ) : filteredEntries.length === 0 ? (
             <div className="text-center py-12 text-gray-400 text-xs font-bold space-y-1">
               <p>No transactions found for this period.</p>
-              <button onClick={() => handlePresetChange('all')} className="text-[#DFAC43] underline cursor-pointer">
+              <button onClick={() => handlePresetChange('all')} className="text-gold underline cursor-pointer">
                 View All Time History
               </button>
             </div>
@@ -394,7 +394,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
                           </td>
                           <td className="p-2.5 text-right font-black font-sans text-xs whitespace-nowrap">
                             <span className={`px-2 py-0.5 rounded ${
-                              entry.runningBalance > 0 ? 'bg-amber-50 text-[#DFAC43] border border-[#DFAC43]/30' : 'bg-green-50 text-green-700'
+                              entry.runningBalance > 0 ? 'bg-amber-50 text-gold border border-gold/30' : 'bg-green-50 text-green-700'
                             }`}>
                               Rs {entry.runningBalance.toLocaleString()}
                             </span>
@@ -447,7 +447,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
                         <div className="text-right">
                           <span className="text-[9px] text-gray-400 font-bold uppercase block">Baqi Balance</span>
                           <span className={`inline-block px-1.5 py-0.5 rounded font-black font-sans text-xs ${
-                            entry.runningBalance > 0 ? 'bg-amber-50 text-[#DFAC43] border border-[#DFAC43]/30' : 'bg-green-50 text-green-700'
+                            entry.runningBalance > 0 ? 'bg-amber-50 text-gold border border-gold/30' : 'bg-green-50 text-green-700'
                           }`}>
                             Rs {entry.runningBalance.toLocaleString()}
                           </span>

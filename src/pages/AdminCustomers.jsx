@@ -79,7 +79,7 @@ const AdminCustomers = () => {
           </div>
           <button 
             onClick={() => openFormModal()}
-            className="bg-[#DFAC43] text-[#0F172A] hover:bg-[#0F172A] hover:text-[#DFAC43] px-4 py-2 text-xs sm:text-sm font-black rounded transition shadow-sm flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+            className="bg-gold text-[#0F172A] hover:bg-[#0F172A] hover:text-gold px-4 py-2 text-xs sm:text-sm font-black rounded transition shadow-sm flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
           >
             <FiPlus className="text-lg" /> {t('customers.addNewCustomer')}
           </button>

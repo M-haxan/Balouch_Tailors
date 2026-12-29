@@ -207,13 +207,13 @@ const SuitSpecsModal = ({ suit: initialSuit, allSuits = [], worker, closeModal, 
           {/* Header */}
           <div className="flex justify-between items-center py-2.5 px-4 sm:px-5 border-b border-gray-100 bg-[#0F172A] text-white shrink-0">
             <div className="flex items-center gap-2.5">
-              <span className="w-1.5 h-5 bg-[#DFAC43] rounded-sm"></span>
+              <span className="w-1.5 h-5 bg-gold rounded-sm"></span>
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="text-sm sm:text-base font-black text-white">
                     Order Details & Specifications
                   </h2>
-                  <span className="bg-[#DFAC43] text-[#0F172A] font-mono text-xs font-black px-2 py-0.5 rounded shadow-2xs">
+                  <span className="bg-gold text-[#0F172A] font-mono text-xs font-black px-2 py-0.5 rounded shadow-2xs">
                     #BT-{orderNumber}
                   </span>
                   {orderSuits.length > 1 && (
@@ -242,9 +242,9 @@ const SuitSpecsModal = ({ suit: initialSuit, allSuits = [], worker, closeModal, 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
               
               {/* Customer Details Card */}
-              <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 shadow-2xs space-y-1 hover:border-[#DFAC43] transition">
+              <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 shadow-2xs space-y-1 hover:border-gold transition">
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1">
-                  <FiUser className="text-[#DFAC43]" /> Customer Information
+                  <FiUser className="text-gold" /> Customer Information
                 </span>
                 <p className="text-xs sm:text-sm font-bold text-gray-900 truncate">{customerName}</p>
                 <p className="text-[11px] text-gray-600 font-semibold flex items-center gap-1 font-mono">
@@ -256,9 +256,9 @@ const SuitSpecsModal = ({ suit: initialSuit, allSuits = [], worker, closeModal, 
               </div>
 
               {/* Dates Card */}
-              <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 shadow-2xs space-y-1 hover:border-[#DFAC43] transition">
+              <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 shadow-2xs space-y-1 hover:border-gold transition">
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1">
-                  <FiCalendar className="text-[#DFAC43]" /> Timeline & Schedule
+                  <FiCalendar className="text-gold" /> Timeline & Schedule
                 </span>
                 <div className="flex justify-between text-[11px] font-semibold">
                   <span className="text-gray-500">Booked:</span>
@@ -271,9 +271,9 @@ const SuitSpecsModal = ({ suit: initialSuit, allSuits = [], worker, closeModal, 
               </div>
 
               {/* Karigar Wage & Status Card */}
-              <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 shadow-2xs space-y-1 hover:border-[#DFAC43] transition">
+              <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 shadow-2xs space-y-1 hover:border-gold transition">
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1">
-                  <FiCreditCard className="text-[#DFAC43]" /> Karigar Wage & Status
+                  <FiCreditCard className="text-gold" /> Karigar Wage & Status
                 </span>
                 <div className="flex justify-between text-[11px] font-semibold">
                   <span className="text-gray-500">Your Wage:</span>
@@ -293,9 +293,9 @@ const SuitSpecsModal = ({ suit: initialSuit, allSuits = [], worker, closeModal, 
               </div>
 
               {/* Garment & Wearer Card */}
-              <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 shadow-2xs space-y-1 hover:border-[#DFAC43] transition">
+              <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 shadow-2xs space-y-1 hover:border-gold transition">
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1">
-                  <FiScissors className="text-[#DFAC43]" /> Garment & Wearer
+                  <FiScissors className="text-gold" /> Garment & Wearer
                 </span>
                 <div className="flex justify-between text-[11px] font-semibold">
                   <span className="text-gray-500">Wearer:</span>
@@ -322,7 +322,7 @@ const SuitSpecsModal = ({ suit: initialSuit, allSuits = [], worker, closeModal, 
                       onClick={() => setSelectedSuitIndex(sIdx)}
                       className={`py-1 px-2.5 rounded text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                         selectedSuitIndex === sIdx
-                          ? 'bg-[#0F172A] text-[#DFAC43] shadow-xs'
+                          ? 'bg-[#0F172A] text-gold shadow-xs'
                           : 'bg-white text-gray-700 hover:bg-gray-200 border border-gray-200'
                       }`}
                     >
@@ -343,7 +343,7 @@ const SuitSpecsModal = ({ suit: initialSuit, allSuits = [], worker, closeModal, 
                 {/* Parchi Top Header Bar */}
                 <div className="bg-[#0F172A] text-white px-3.5 py-2 flex flex-wrap justify-between items-center gap-2 border-b-2 border-black">
                   <div className="flex items-center gap-2">
-                    <span className="bg-[#DFAC43] text-[#0F172A] font-mono text-xs font-black px-2 py-0.5 rounded shadow-2xs">
+                    <span className="bg-gold text-[#0F172A] font-mono text-xs font-black px-2 py-0.5 rounded shadow-2xs">
                       {suitIdBadge}
                     </span>
                     <span className="font-bold text-xs text-gray-200">
@@ -352,7 +352,7 @@ const SuitSpecsModal = ({ suit: initialSuit, allSuits = [], worker, closeModal, 
                   </div>
 
                   <div className="flex items-center gap-2.5">
-                    <span className="text-xs font-black text-[#DFAC43]">
+                    <span className="text-xs font-black text-gold">
                       Wage: Rs {workerWage}
                     </span>
                     <button
@@ -367,7 +367,7 @@ const SuitSpecsModal = ({ suit: initialSuit, allSuits = [], worker, closeModal, 
                         suit: activeSuit,
                         suitIndex: selectedSuitIndex 
                       })}
-                      className="bg-[#DFAC43] hover:bg-yellow-400 text-[#0F172A] font-black px-2.5 py-0.5 rounded text-xs transition shadow-2xs flex items-center gap-1 cursor-pointer"
+                      className="bg-gold hover:bg-gold-dark text-[#0F172A] font-black px-2.5 py-0.5 rounded text-xs transition shadow-2xs flex items-center gap-1 cursor-pointer"
                       title="Print Suit Job Parchi"
                     >
                       <FiPrinter className="text-xs" /> Print Parchi
@@ -480,7 +480,7 @@ const SuitSpecsModal = ({ suit: initialSuit, allSuits = [], worker, closeModal, 
                 <div className="bg-white rounded border border-gray-200 p-2.5 sm:p-3 shadow-2xs space-y-2">
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-[10px] font-black text-gray-700 uppercase tracking-wider flex items-center gap-1">
-                      <FiImage className="text-[#DFAC43]" /> Suit & Fabric Photo
+                      <FiImage className="text-gold" /> Suit & Fabric Photo
                     </span>
                     {activeSuit.fabricImage?.url && (
                       <a 
@@ -515,7 +515,7 @@ const SuitSpecsModal = ({ suit: initialSuit, allSuits = [], worker, closeModal, 
                 <div className="bg-white rounded border border-gray-200 p-3.5 shadow-2xs space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-[10px] font-black text-gray-700 uppercase tracking-wider flex items-center gap-1">
-                      <FiScissors className="text-[#DFAC43]" /> Work & QC Status
+                      <FiScissors className="text-gold" /> Work & QC Status
                     </span>
                     <span className={`text-[10px] font-black px-2 py-0.5 rounded uppercase ${
                       isStitched ? 'bg-green-100 text-green-800 border border-green-300' :
@@ -590,7 +590,7 @@ const SuitSpecsModal = ({ suit: initialSuit, allSuits = [], worker, closeModal, 
                         type="button"
                         onClick={() => onSubmitForQC(suitOrderId, suitId)}
                         disabled={isSubmitting}
-                        className="w-full bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-black py-2.5 px-3 rounded text-xs uppercase tracking-wider transition shadow flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                        className="w-full bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] font-black py-2.5 px-3 rounded text-xs uppercase tracking-wider transition shadow flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                       >
                         <FiCheckCircle /> Submit for QC Inspection
                       </button>
@@ -603,7 +603,7 @@ const SuitSpecsModal = ({ suit: initialSuit, allSuits = [], worker, closeModal, 
                 {orderSuits.length > 1 && (
                   <div className="bg-slate-50 border border-gray-200 rounded p-3 shadow-2xs space-y-2">
                     <span className="text-[10px] font-black text-gray-700 uppercase tracking-wider flex items-center gap-1">
-                      <FiLayers className="text-[#DFAC43]" /> All Suits in this Order ({orderSuits.length})
+                      <FiLayers className="text-gold" /> All Suits in this Order ({orderSuits.length})
                     </span>
                     <div className="space-y-1.5">
                       {orderSuits.map((s, idx) => {
@@ -618,7 +618,7 @@ const SuitSpecsModal = ({ suit: initialSuit, allSuits = [], worker, closeModal, 
                             key={idx}
                             onClick={() => setSelectedSuitIndex(idx)}
                             className={`p-2 rounded border text-xs flex justify-between items-center cursor-pointer transition ${
-                              isCur ? 'bg-amber-50 border-[#DFAC43] shadow-2xs' : 'bg-white border-gray-200 hover:border-gray-300'
+                              isCur ? 'bg-amber-50 border-gold shadow-2xs' : 'bg-white border-gray-200 hover:border-gray-300'
                             }`}
                           >
                             <div className="truncate mr-2">
@@ -631,7 +631,7 @@ const SuitSpecsModal = ({ suit: initialSuit, allSuits = [], worker, closeModal, 
                             </div>
                             <span className={`text-[9px] font-black px-1.5 py-0.5 rounded uppercase shrink-0 ${
                               isSStitched ? 'bg-green-600 text-white' :
-                              isSInspection ? 'bg-amber-400 text-black' :
+                              isSInspection ? 'bg-gold text-black' :
                               isSRework ? 'bg-red-600 text-white' :
                               'bg-blue-600 text-white'
                             }`}>

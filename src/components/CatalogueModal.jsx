@@ -99,7 +99,7 @@ const CatalogueModal = ({ item = null, closeModal, categories = [], defaultCateg
               required
               type="text"
               placeholder={isEdit ? '' : 'e.g. Vol. 01'}
-              className="w-full border border-gray-300 p-2.5 rounded text-sm focus:border-[#DFAC43] outline-none font-medium"
+              className="w-full border border-gray-300 p-2.5 rounded text-sm focus:border-gold outline-none font-medium"
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
             />
@@ -110,7 +110,7 @@ const CatalogueModal = ({ item = null, closeModal, categories = [], defaultCateg
               Category 
             </label>
             <select
-              className="w-full border border-gray-300 p-2.5 rounded text-sm focus:border-[#DFAC43] outline-none font-medium"
+              className="w-full border border-gray-300 p-2.5 rounded text-sm focus:border-gold outline-none font-medium"
               value={form.category}
               onChange={(e) => setForm({ ...form, category: e.target.value })}
             >
@@ -130,13 +130,13 @@ const CatalogueModal = ({ item = null, closeModal, categories = [], defaultCateg
               required={!isEdit}
               type="file"
               accept="image/*"
-              className="w-full border border-gray-300 p-2 rounded text-xs bg-gray-50 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-[#0F172A] file:text-white hover:file:bg-[#DFAC43] hover:file:text-black cursor-pointer"
+              className="w-full border border-gray-300 p-2 rounded text-xs bg-gray-50 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-[#0F172A] file:text-white hover:file:bg-gold hover:file:text-black cursor-pointer"
               onChange={handleImageChange}
             />
             <p className="text-[11px] text-gray-500 mt-1 font-medium">
               Recommended: <strong className="text-gray-800">3:4 Portrait Ratio</strong> (e.g.{' '}
-              <span className="text-[#DFAC43] font-bold">750 × 1000 px</span> or{' '}
-              <span className="text-[#DFAC43] font-bold">600 × 800 px</span>).
+              <span className="text-gold font-bold">750 × 1000 px</span> or{' '}
+              <span className="text-gold font-bold">600 × 800 px</span>).
             </p>
             {imagePreview && (
               <div className="mt-2 w-20 h-24 rounded border overflow-hidden bg-gray-100">
@@ -148,7 +148,7 @@ const CatalogueModal = ({ item = null, closeModal, categories = [], defaultCateg
           <button
             disabled={isPending}
             type="submit"
-            className="w-full bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] p-2.5 rounded font-bold text-sm transition mt-6 cursor-pointer"
+            className="w-full bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] p-2.5 rounded font-bold text-sm transition mt-6 cursor-pointer"
           >
             {isPending
               ? isEdit

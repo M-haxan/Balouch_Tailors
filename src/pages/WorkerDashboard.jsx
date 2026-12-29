@@ -201,7 +201,7 @@ const WorkerDashboard = () => {
                 </span>
                 <button 
                   onClick={() => { setSearchTerm(''); setCurrentPage(1); }} 
-                  className="text-[#DFAC43] hover:underline font-black cursor-pointer"
+                  className="text-gold hover:underline font-black cursor-pointer"
                 >
                   Clear Search
                 </button>
@@ -225,7 +225,7 @@ const WorkerDashboard = () => {
               aria-current={activeTab === 'inspection'}
               onClick={() => handleTabChange('inspection')}
               className={`flex-1 min-w-[110px] py-2.5 px-3 text-xs md:text-sm font-black rounded transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                activeTab === 'inspection' ? 'bg-amber-400 text-black shadow-sm font-black' : 'text-gray-600 hover:text-black'
+                activeTab === 'inspection' ? 'bg-gold text-black shadow-sm font-black' : 'text-gray-600 hover:text-black'
               }`}
             >
               <FiClock /> In QC ({inspectionCount})
@@ -267,7 +267,7 @@ const WorkerDashboard = () => {
               onClick={() => handleTabChange('delivery_counter')}
                 className={`flex-1 min-w-[130px] py-2.5 px-3 text-xs md:text-sm font-black rounded transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   activeTab === 'delivery_counter' 
-                    ? 'bg-[#0F172A] text-[#DFAC43] shadow-sm font-black' 
+                    ? 'bg-[#0F172A] text-gold shadow-sm font-black' 
                     : 'bg-emerald-100/70 text-emerald-900 hover:bg-emerald-100'
                 }`}
               >

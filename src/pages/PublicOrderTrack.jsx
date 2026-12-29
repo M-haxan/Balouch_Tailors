@@ -70,11 +70,11 @@
 //           onSubmit={handleVerify}
 //           className="bg-gray-800 text-white rounded p-8 max-w-md w-full shadow-2xl border border-gray-700/50 space-y-4 text-center"
 //         >
-//           <h1 className="text-xl font-black tracking-widest text-[#D4AF37] uppercase">{shopName}</h1>
+//           <h1 className="text-xl font-black tracking-widest text-gold uppercase">{shopName}</h1>
 //           <p className="text-xs text-gray-400 font-black uppercase tracking-wider">
 //             Track Order #BT-{orderNumber}
 //           </p>
-//           <div className="w-16 h-0.5 bg-[#D4AF37] mx-auto"></div>
+//           <div className="w-16 h-0.5 bg-gold mx-auto"></div>
 //           <p className="text-sm text-gray-300">
 //             To protect your privacy, please enter the <strong>last 4 digits</strong> of the phone
 //             number you gave us when booking.
@@ -87,7 +87,7 @@
 //             value={phoneInput}
 //             onChange={(e) => setPhoneInput(e.target.value.replace(/\D/g, ''))}
 //             placeholder="e.g. 6331"
-//             className="w-full text-center text-2xl tracking-[0.5em] font-black bg-black/40 border border-gray-600 rounded px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37]"
+//             className="w-full text-center text-2xl tracking-[0.5em] font-black bg-black/40 border border-gray-600 rounded px-4 py-3 text-white focus:outline-none focus:border-gold"
 //           />
 //           {error && (
 //             <p className="flex items-center justify-center gap-2 text-sm text-red-400 font-medium">
@@ -96,7 +96,7 @@
 //           )}
 //           <button
 //             type="submit"
-//             className="w-full bg-[#D4AF37] text-black font-black uppercase tracking-wider py-3 rounded hover:opacity-90 transition"
+//             className="w-full bg-gold text-black font-black uppercase tracking-wider py-3 rounded hover:opacity-90 transition"
 //           >
 //             Track My Order
 //           </button>
@@ -137,21 +137,21 @@
         
 //         {/* Brand Header */}
 //         <div className="text-center space-y-2">
-//           <h1 className="text-3xl md:text-4xl font-black tracking-widest text-[#D4AF37] uppercase">{shopName}</h1>
+//           <h1 className="text-3xl md:text-4xl font-black tracking-widest text-gold uppercase">{shopName}</h1>
 //           <p className="text-xs text-gray-400 font-black uppercase tracking-wider">Premium Stitching Status Tracker</p>
-//           <div className="w-24 h-0.5 bg-[#D4AF37] mx-auto my-2"></div>
+//           <div className="w-24 h-0.5 bg-gold mx-auto my-2"></div>
 //         </div>
 
 //         {/* Order Details Header Card */}
 //         <div className="bg-gray-800/80 backdrop-blur border border-gray-700/50 rounded p-6 shadow-xl space-y-4">
 //           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
 //             <div>
-//               <span className="text-[10px] text-[#D4AF37] font-black uppercase tracking-wider">Customer Name</span>
+//               <span className="text-[10px] text-gold font-black uppercase tracking-wider">Customer Name</span>
 //               <h2 className="text-xl font-black text-white">{order.customerName}</h2>
 //             </div>
 //             <div className="bg-black/50 border border-gray-700 px-4 py-2 rounded text-center">
 //               <span className="text-[9px] text-gray-400 font-bold block uppercase">Tracking ID</span>
-//               <span className="text-lg font-black text-[#D4AF37]">#BT-{order.orderNumber}</span>
+//               <span className="text-lg font-black text-gold">#BT-{order.orderNumber}</span>
 //             </div>
 //           </div>
 
@@ -162,7 +162,7 @@
 //             </div>
 //             <div className="text-right">
 //               <span className="text-gray-400 font-bold block uppercase text-[9px]">Delivery Due Date</span>
-//               <span className="font-extrabold text-[#D4AF37] text-sm">{new Date(order.deliveryDate).toLocaleDateString()}</span>
+//               <span className="font-extrabold text-gold text-sm">{new Date(order.deliveryDate).toLocaleDateString()}</span>
 //             </div>
 //           </div>
 //         </div>
@@ -171,7 +171,7 @@
 //         <div className="bg-gray-800/80 backdrop-blur border border-gray-700/50 rounded p-6 md:p-8 shadow-xl space-y-8">
 //           <div className="flex justify-between items-center border-b border-gray-700/50 pb-3">
 //             <h3 className="font-black text-sm uppercase text-gray-300 tracking-wider">Live Progress Stepper</h3>
-//             <span className="text-[11px] font-black bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/40 px-2.5 py-0.5 rounded">
+//             <span className="text-[11px] font-black bg-gold/20 text-gold border border-gold/40 px-2.5 py-0.5 rounded">
 //               Stage {activeStep} of 5
 //             </span>
 //           </div>
@@ -186,7 +186,7 @@
 //                   {/* Step indicator circle */}
 //                   <span className={`absolute -left-[41px] top-0.5 w-6 h-6 rounded flex items-center justify-center text-xs font-bold transition shadow-md border ${
 //                     isCompleted ? 'bg-green-600 border-green-600 text-white' : 
-//                     isActive ? 'bg-[#D4AF37] border-[#D4AF37] text-black animate-pulse font-black' : 
+//                     isActive ? 'bg-gold border-gold text-black animate-pulse font-black' : 
 //                     'bg-gray-800 border-gray-700 text-gray-500'
 //                   }`}>
 //                     {isCompleted ? <FiCheck /> : step.number}
@@ -196,7 +196,7 @@
 //                   <div className="space-y-1">
 //                     <h4 className={`text-sm font-black uppercase tracking-wider ${
 //                       isCompleted ? 'text-green-500' :
-//                       isActive ? 'text-[#D4AF37]' :
+//                       isActive ? 'text-gold' :
 //                       'text-gray-500'
 //                     }`}>
 //                       {step.label}
@@ -225,9 +225,9 @@
 //                 <div>
 //                   <span className={`px-3 py-1 rounded text-[10px] font-black uppercase border ${
 //                     suit.stitchingStatus === 'Stitched' ? 'bg-green-950/40 border-green-800/50 text-green-400' :
-//                     suit.stitchingStatus === 'Submitted for Inspection' ? 'bg-amber-950/40 border-amber-800/50 text-amber-400' :
+//                     suit.stitchingStatus === 'Submitted for Inspection' ? 'bg-amber-950/40 border-amber-800/50 text-gold' :
 //                     suit.stitchingStatus === 'Assigned' ? 'bg-blue-950/40 border-blue-800/50 text-blue-400' :
-//                     'bg-yellow-950/40 border-yellow-800/50 text-yellow-400'
+//                     'bg-yellow-950/40 border-yellow-800/50 text-gold'
 //                   }`}>
 //                     {suit.stitchingStatus === 'Submitted for Inspection' ? 'Under QC' : suit.stitchingStatus}
 //                   </span>
@@ -306,11 +306,11 @@ const PublicOrderTrack = () => {
           onSubmit={handleVerify}
           className="bg-gray-800 text-white rounded p-8 max-w-md w-full shadow-2xl border border-gray-700/50 space-y-4 text-center"
         >
-          <h1 className="text-xl font-black tracking-widest text-[#D4AF37] uppercase">{shopName}</h1>
+          <h1 className="text-xl font-black tracking-widest text-gold uppercase">{shopName}</h1>
           <p className="text-xs text-gray-400 font-black uppercase tracking-wider">
             Track Order #BT-{orderNumber}
           </p>
-          <div className="w-16 h-0.5 bg-[#D4AF37] mx-auto"></div>
+          <div className="w-16 h-0.5 bg-gold mx-auto"></div>
           <p className="text-sm text-gray-300">
             To protect your privacy, please enter the <strong>last 4 digits</strong> of the phone
             number you gave us when booking.
@@ -323,7 +323,7 @@ const PublicOrderTrack = () => {
             value={phoneInput}
             onChange={(e) => setPhoneInput(e.target.value.replace(/\D/g, ''))}
             placeholder="e.g. 6331"
-            className="w-full text-center text-2xl tracking-[0.5em] font-black bg-black/40 border border-gray-600 rounded px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37]"
+            className="w-full text-center text-2xl tracking-[0.5em] font-black bg-black/40 border border-gray-600 rounded px-4 py-3 text-white focus:outline-none focus:border-gold"
           />
           {error && (
             <p className="flex items-center justify-center gap-2 text-sm text-red-400 font-medium">
@@ -332,7 +332,7 @@ const PublicOrderTrack = () => {
           )}
           <button
             type="submit"
-            className="w-full bg-[#D4AF37] text-black font-black uppercase tracking-wider py-3 rounded hover:opacity-90 transition"
+            className="w-full bg-gold text-black font-black uppercase tracking-wider py-3 rounded hover:opacity-90 transition"
           >
             Track My Order
           </button>
@@ -373,21 +373,21 @@ const PublicOrderTrack = () => {
         
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <h1 className="text-3xl md:text-4xl font-black tracking-widest text-[#D4AF37] uppercase">{shopName}</h1>
+          <h1 className="text-3xl md:text-4xl font-black tracking-widest text-gold uppercase">{shopName}</h1>
           <p className="text-xs text-gray-400 font-black uppercase tracking-wider">Premium Stitching Status Tracker</p>
-          <div className="w-24 h-0.5 bg-[#D4AF37] mx-auto my-2"></div>
+          <div className="w-24 h-0.5 bg-gold mx-auto my-2"></div>
         </div>
 
         {/* Order Details Header Card */}
         <div className="bg-gray-800/80 backdrop-blur border border-gray-700/50 rounded p-6 shadow-xl space-y-4">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-              <span className="text-[10px] text-[#D4AF37] font-black uppercase tracking-wider">Customer Name</span>
+              <span className="text-[10px] text-gold font-black uppercase tracking-wider">Customer Name</span>
               <h2 className="text-xl font-black text-white">{order.customerName}</h2>
             </div>
             <div className="bg-black/50 border border-gray-700 px-4 py-2 rounded text-center">
               <span className="text-[9px] text-gray-400 font-bold block uppercase">Tracking ID</span>
-              <span className="text-lg font-black text-[#D4AF37]">#BT-{order.orderNumber}</span>
+              <span className="text-lg font-black text-gold">#BT-{order.orderNumber}</span>
             </div>
           </div>
 
@@ -398,7 +398,7 @@ const PublicOrderTrack = () => {
             </div>
             <div className="text-right">
               <span className="text-gray-400 font-bold block uppercase text-[9px]">Delivery Due Date</span>
-              <span className="font-extrabold text-[#D4AF37] text-sm">{new Date(order.deliveryDate).toLocaleDateString()}</span>
+              <span className="font-extrabold text-gold text-sm">{new Date(order.deliveryDate).toLocaleDateString()}</span>
             </div>
           </div>
         </div>
@@ -407,7 +407,7 @@ const PublicOrderTrack = () => {
         <div className="bg-gray-800/80 backdrop-blur border border-gray-700/50 rounded p-6 md:p-8 shadow-xl space-y-8">
           <div className="flex justify-between items-center border-b border-gray-700/50 pb-3">
             <h3 className="font-black text-sm uppercase text-gray-300 tracking-wider">Live Progress Stepper</h3>
-            <span className="text-[11px] font-black bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/40 px-2.5 py-0.5 rounded">
+            <span className="text-[11px] font-black bg-gold/20 text-gold border border-gold/40 px-2.5 py-0.5 rounded">
               Stage {activeStep} of 5
             </span>
           </div>
@@ -422,7 +422,7 @@ const PublicOrderTrack = () => {
                   {/* Step indicator circle */}
                   <span className={`absolute -left-[41px] top-0.5 w-6 h-6 rounded flex items-center justify-center text-xs font-bold transition shadow-md border ${
                     isCompleted ? 'bg-green-600 border-green-600 text-white' : 
-                    isActive ? 'bg-[#D4AF37] border-[#D4AF37] text-black animate-pulse font-black' : 
+                    isActive ? 'bg-gold border-gold text-black animate-pulse font-black' : 
                     'bg-gray-800 border-gray-700 text-gray-500'
                   }`}>
                     {isCompleted ? <FiCheck /> : step.number}
@@ -432,7 +432,7 @@ const PublicOrderTrack = () => {
                   <div className="space-y-1">
                     <h4 className={`text-sm font-black uppercase tracking-wider ${
                       isCompleted ? 'text-green-500' :
-                      isActive ? 'text-[#D4AF37]' :
+                      isActive ? 'text-gold' :
                       'text-gray-500'
                     }`}>
                       {step.label}
@@ -461,9 +461,9 @@ const PublicOrderTrack = () => {
                 <div>
                   <span className={`px-3 py-1 rounded text-[10px] font-black uppercase border ${
                     suit.stitchingStatus === 'Stitched' ? 'bg-green-950/40 border-green-800/50 text-green-400' :
-                    suit.stitchingStatus === 'Submitted for Inspection' ? 'bg-amber-950/40 border-amber-800/50 text-amber-400' :
+                    suit.stitchingStatus === 'Submitted for Inspection' ? 'bg-amber-950/40 border-amber-800/50 text-gold' :
                     suit.stitchingStatus === 'Assigned' ? 'bg-blue-950/40 border-blue-800/50 text-blue-400' :
-                    'bg-yellow-950/40 border-yellow-800/50 text-yellow-400'
+                    'bg-yellow-950/40 border-yellow-800/50 text-gold'
                   }`}>
                     {suit.deliveredAt ? 'Delivered' : suit.stitchingStatus === 'Submitted for Inspection' ? 'Under QC' : suit.stitchingStatus}
                   </span>

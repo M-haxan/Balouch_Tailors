@@ -18,7 +18,7 @@ const CustomerDesktopTable = ({ customers = [] }) => {
     <div className="hidden xl:block overflow-x-auto border border-gray-200 rounded">
       <table className="w-full text-left border-collapse">
         <thead>
-          <tr className="bg-[#0F172A] text-[#DFAC43] text-xs uppercase tracking-wider">
+          <tr className="bg-[#0F172A] text-gold text-xs uppercase tracking-wider">
             <th className="py-3 px-2">ID</th>
             <th className="py-3 px-2">{t('customers.customerName')}</th>
             <th className="py-3 px-2">{t('customers.phone')}</th>
@@ -53,7 +53,7 @@ const CustomerDesktopTable = ({ customers = [] }) => {
                         className="w-9 h-9 shrink-0 rounded object-cover border border-gray-200" 
                       />
                     ) : (
-                      <div className="w-9 h-9 shrink-0 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center text-xs font-black uppercase">
+                      <div className="w-9 h-9 shrink-0 rounded bg-[#0F172A] text-gold flex items-center justify-center text-xs font-black uppercase">
                         {customer.name[0]}
                       </div>
                     )}
@@ -100,7 +100,7 @@ const CustomerDesktopTable = ({ customers = [] }) => {
                     {/* 1. View Profile Button */}
                     <button 
                       onClick={() => navigate(`/admin/customers/${customer._id}`)}
-                      className="px-3 py-1.5 bg-gray-100 hover:bg-[#0F172A] text-gray-800 hover:text-[#DFAC43] font-bold rounded transition text-xs flex items-center gap-1 border border-gray-200 shadow-sm cursor-pointer"
+                      className="px-3 py-1.5 bg-gray-100 hover:bg-[#0F172A] text-gray-800 hover:text-gold font-bold rounded transition text-xs flex items-center gap-1 border border-gray-200 shadow-sm cursor-pointer"
                     >
                       {t('customers.viewProfile')} <FiArrowRight className="text-xs rtl:rotate-180" />
                     </button>
@@ -108,7 +108,7 @@ const CustomerDesktopTable = ({ customers = [] }) => {
                     {/* 2. New Order Button */}
                     <button 
                       onClick={() => navigate(newOrderPath(customer))}
-                      className="px-3 py-1.5 bg-[#DFAC43] hover:bg-[#0F172A] text-[#0F172A] hover:text-[#DFAC43] font-black rounded transition text-xs flex items-center gap-1 shadow-sm whitespace-nowrap cursor-pointer"
+                      className="px-3 py-1.5 bg-gold hover:bg-[#0F172A] text-[#0F172A] hover:text-gold font-black rounded transition text-xs flex items-center gap-1 shadow-sm whitespace-nowrap cursor-pointer"
                     >
                       <FiPlus className="text-sm" /> {t('admin.createOrder')}
                     </button>

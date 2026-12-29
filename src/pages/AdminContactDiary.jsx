@@ -75,7 +75,7 @@ const AdminContactDiary = () => {
           <button
             onClick={handleCopy}
             disabled={numbers.length === 0}
-            className="bg-[#DFAC43] text-[#0F172A] hover:bg-[#0F172A] hover:text-[#DFAC43] disabled:opacity-50 disabled:pointer-events-none px-4 py-2 text-xs sm:text-sm font-black rounded transition shadow-sm flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+            className="bg-gold text-[#0F172A] hover:bg-[#0F172A] hover:text-gold disabled:opacity-50 disabled:pointer-events-none px-4 py-2 text-xs sm:text-sm font-black rounded transition shadow-sm flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
           >
             <FiCopy /> {t('contacts.copyAll', { total: numbers.length })}
           </button>
@@ -98,7 +98,7 @@ const AdminContactDiary = () => {
         <>
           <div className="overflow-x-auto border border-gray-200 rounded">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-[#0F172A] text-[#DFAC43] text-[10px] sm:text-xs uppercase">
+              <thead className="bg-[#0F172A] text-gold text-[10px] sm:text-xs uppercase">
                 <tr>
                   <th className="p-3">{t('contacts.name')}</th>
                   <th className="p-3 hidden sm:table-cell">{t('contacts.phone')}</th>

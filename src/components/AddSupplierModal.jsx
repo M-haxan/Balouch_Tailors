@@ -40,7 +40,7 @@ const AddSupplierModal = ({ closeModal }) => {
         </button>
 
         <h3 className="text-lg font-black text-[#0F172A] uppercase tracking-wider mb-1 flex items-center gap-2">
-          <span className="w-1.5 h-3.5 bg-[#DFAC43] rounded-sm"></span>
+          <span className="w-1.5 h-3.5 bg-gold rounded-sm"></span>
           Register Material Vendor
         </h3>
         <p className="text-xs text-gray-500 mb-5">Add details of Bukram, Kaj, Button or Thread shop.</p>
@@ -109,7 +109,7 @@ const AddSupplierModal = ({ closeModal }) => {
           <button
             type="submit"
             disabled={isPending}
-            className="w-full bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-black p-3 rounded transition shadow-md mt-6"
+            className="w-full bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] font-black p-3 rounded transition shadow-md mt-6"
           >
             {isPending ? 'Saving Vendor...' : 'Save Material Vendor'}
           </button>

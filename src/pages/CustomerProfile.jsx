@@ -98,7 +98,7 @@ const CustomerProfile = () => {
         <p className="text-gray-500 mb-6 text-sm">The requested customer record could not be found or has been deleted.</p>
         <Link
           to="/admin/customers"
-          className="inline-flex items-center gap-2 bg-[#0F172A] text-[#DFAC43] hover:bg-[#DFAC43] hover:text-[#0F172A] px-6 py-2.5 rounded font-black text-sm transition"
+          className="inline-flex items-center gap-2 bg-[#0F172A] text-gold hover:bg-gold hover:text-[#0F172A] px-6 py-2.5 rounded font-black text-sm transition"
         >
           <FiArrowLeft /> Back to Customers Directory
         </Link>
@@ -220,10 +220,10 @@ const CustomerProfile = () => {
               <img
                 src={customer.profileImage.url}
                 alt={customer.name}
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded object-cover border-2 border-[#DFAC43] shadow-md shrink-0"
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded object-cover border-2 border-gold shadow-md shrink-0"
               />
             ) : (
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center font-black text-2xl sm:text-3xl shadow-md shrink-0 border-2 border-[#DFAC43]/40">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded bg-[#0F172A] text-gold flex items-center justify-center font-black text-2xl sm:text-3xl shadow-md shrink-0 border-2 border-gold/40">
                 {customer.name?.[0]?.toUpperCase() || 'C'}
               </div>
             )}
@@ -231,7 +231,7 @@ const CustomerProfile = () => {
             <div className="space-y-1.5 w-full sm:w-auto">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl sm:text-3xl font-black text-gray-900 tracking-tight break-words">{customer.name}</h1>
-                <span className="bg-black text-[#DFAC43] text-xs font-black px-2.5 py-1 rounded">
+                <span className="bg-black text-gold text-xs font-black px-2.5 py-1 rounded">
                   {formattedCustomerId}
                 </span>
                 {customer.familyNumber && (
@@ -253,7 +253,7 @@ const CustomerProfile = () => {
 
               <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 text-xs sm:text-sm text-gray-600 font-medium pt-1">
                 <div className="flex items-center gap-1.5">
-                  <FiPhone className="text-[#DFAC43] shrink-0" />
+                  <FiPhone className="text-gold shrink-0" />
                   <span className="font-semibold text-gray-900">{formatPhone(contact.phone)}</span>
                 </div>
 
@@ -294,13 +294,13 @@ const CustomerProfile = () => {
             </button>
             <button
               onClick={() => setMeasurementModalConfig({ mode: 'new' })}
-              className="flex-1 sm:flex-none justify-center px-3.5 sm:px-4 py-2.5 bg-amber-50 hover:bg-[#DFAC43] text-[#0F172A] hover:text-black font-black text-xs rounded transition flex items-center gap-2 border border-amber-200 shadow-sm whitespace-nowrap"
+              className="flex-1 sm:flex-none justify-center px-3.5 sm:px-4 py-2.5 bg-amber-50 hover:bg-gold text-[#0F172A] hover:text-black font-black text-xs rounded transition flex items-center gap-2 border border-amber-200 shadow-sm whitespace-nowrap"
             >
               <FiScissors /> Record Measurement
             </button>
             <button
               onClick={() => navigate(newOrderPath(customer))}
-              className="w-full sm:w-auto justify-center px-4 sm:px-5 py-2.5 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-black text-xs rounded transition flex items-center gap-2 shadow-md whitespace-nowrap"
+              className="w-full sm:w-auto justify-center px-4 sm:px-5 py-2.5 bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] font-black text-xs rounded transition flex items-center gap-2 shadow-md whitespace-nowrap"
             >
               <FiPlus className="text-base" /> New Order
             </button>
@@ -313,7 +313,7 @@ const CustomerProfile = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
 
         {/* Metric 1: Total Orders Count */}
-        <div className="bg-white border border-gray-200 rounded p-4 sm:p-5 shadow-sm hover:border-[#DFAC43] transition">
+        <div className="bg-white border border-gray-200 rounded p-4 sm:p-5 shadow-sm hover:border-gold transition">
           <div className="flex justify-between items-start mb-2">
             <span className="text-[11px] font-black uppercase tracking-wider text-gray-500">Total Orders</span>
             <div className="w-8 h-8 rounded bg-gray-100 text-gray-800 flex items-center justify-center text-base">
@@ -325,10 +325,10 @@ const CustomerProfile = () => {
         </div>
 
         {/* Metric 2: Total Spent */}
-        <div className="bg-white border border-gray-200 rounded p-4 sm:p-5 shadow-sm hover:border-[#DFAC43] transition">
+        <div className="bg-white border border-gray-200 rounded p-4 sm:p-5 shadow-sm hover:border-gold transition">
           <div className="flex justify-between items-start mb-2">
             <span className="text-[11px] font-black uppercase tracking-wider text-gray-500">Total Spent</span>
-            <div className="w-8 h-8 rounded bg-amber-50 text-[#DFAC43] flex items-center justify-center text-base">
+            <div className="w-8 h-8 rounded bg-amber-50 text-gold flex items-center justify-center text-base">
               <FiTrendingUp />
             </div>
           </div>
@@ -403,11 +403,11 @@ const CustomerProfile = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex-1 whitespace-nowrap py-2.5 sm:py-3 px-2 sm:px-4 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 rounded border transition cursor-pointer text-center ${
                   isActive
-                    ? 'border-[#DFAC43] text-[#0F172A] bg-amber-50 shadow-xs'
+                    ? 'border-gold text-[#0F172A] bg-amber-50 shadow-xs'
                     : 'border-gray-200 text-gray-600 hover:text-black hover:bg-gray-50'
                 }`}
               >
-                <Icon className={`text-sm shrink-0 ${isActive ? 'text-[#DFAC43]' : 'text-gray-400'}`} />
+                <Icon className={`text-sm shrink-0 ${isActive ? 'text-gold' : 'text-gray-400'}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -428,13 +428,13 @@ const CustomerProfile = () => {
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-gray-100 pb-5">
                 <div>
                   <h3 className="text-lg font-black text-gray-900 flex items-center gap-2">
-                    <FiUser className="text-[#DFAC43]" /> Customer Profile Dossier
+                    <FiUser className="text-gold" /> Customer Profile Dossier
                   </h3>
                   <p className="text-xs text-gray-500 mt-1">Complete registered contact information and identity details.</p>
                 </div>
                 <button
                   onClick={() => setIsEditProfileOpen(true)}
-                  className="px-4 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] text-xs font-black rounded transition flex items-center gap-1.5 shadow"
+                  className="px-4 py-2 bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] text-xs font-black rounded transition flex items-center gap-1.5 shadow"
                 >
                   <FiEdit /> Edit Information
                 </button>
@@ -517,13 +517,13 @@ const CustomerProfile = () => {
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-gray-100 pb-5">
                 <div>
                   <h3 className="text-lg font-black text-gray-900 flex items-center gap-2">
-                    <FiSliders className="text-[#DFAC43]" /> Permanent Stitching Preferences
+                    <FiSliders className="text-gold" /> Permanent Stitching Preferences
                   </h3>
                   <p className="text-xs text-gray-500 mt-1">Default tailoring style and personal preferences recorded for this customer.</p>
                 </div>
                 <button
                   onClick={() => setIsEditPreferencesOpen(true)}
-                  className="px-4 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] text-xs font-black rounded transition flex items-center gap-1.5 shadow whitespace-nowrap"
+                  className="px-4 py-2 bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] text-xs font-black rounded transition flex items-center gap-1.5 shadow whitespace-nowrap"
                 >
                   <FiEdit /> Edit Preferences
                 </button>

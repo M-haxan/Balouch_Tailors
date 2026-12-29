@@ -36,7 +36,7 @@ const OrderSuccessScreen = ({
                 <span className="font-bold text-gray-800 truncate pr-2">
                   Suit #{idx + 1} ({s.serviceType || 'Shalwar Qameez'}{s.fabricDetails ? ` - ${s.fabricDetails}` : ''}){s.wearer?.name ? ` • ${s.wearer.name}` : ''}
                 </span>
-                <span className="bg-[#0F172A] text-[#DFAC43] font-mono font-black px-2 py-0.5 rounded text-xs shrink-0 shadow-xs">
+                <span className="bg-[#0F172A] text-gold font-mono font-black px-2 py-0.5 rounded text-xs shrink-0 shadow-xs">
                   {s.suitNumber || `BT-${savedOrder.orderNumber}-${idx + 1}`}
                 </span>
               </div>
@@ -47,7 +47,7 @@ const OrderSuccessScreen = ({
         <div className="space-y-2.5 sm:space-y-3">
           <button 
             onClick={() => navigate(`/print/${savedOrder._id}`)}
-            className="w-full bg-[#DFAC43] hover:bg-[#0F172A] text-[#0F172A] hover:text-[#DFAC43] font-black h-10 sm:h-11 rounded transition shadow-sm flex justify-center items-center gap-2 text-xs sm:text-sm cursor-pointer"
+            className="w-full bg-gold hover:bg-[#0F172A] text-[#0F172A] hover:text-gold font-black h-10 sm:h-11 rounded transition shadow-sm flex justify-center items-center gap-2 text-xs sm:text-sm cursor-pointer"
           >
             <FiScissors /> Print Customer Booking Slip
           </button>

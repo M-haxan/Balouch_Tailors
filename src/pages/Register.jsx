@@ -61,7 +61,7 @@ const Register = () => {
             <img src={currentLogo} alt={shopName} className="h-16 sm:h-20 w-auto object-contain" />
           </Link>
           <div className="flex items-center gap-1.5 mt-3">
-            <FiShield className="text-[#DFAC43] text-sm" />
+            <FiShield className="text-gold text-sm" />
             <span className="text-[10px] font-black uppercase tracking-widest text-gray-700 bg-gray-100 px-2 py-0.5 rounded border border-gray-200">
               Direct Admin Registration
             </span>

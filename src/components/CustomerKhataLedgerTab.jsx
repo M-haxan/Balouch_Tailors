@@ -87,7 +87,7 @@ const CustomerKhataLedgerTab = ({
           <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <button
               onClick={() => setIsPrintModalOpen(true)}
-              className="flex-1 sm:flex-none justify-center bg-[#0F172A] hover:bg-gray-800 text-[#DFAC43] text-xs font-black px-4 py-2.5 rounded transition flex items-center gap-1.5 shadow whitespace-nowrap cursor-pointer"
+              className="flex-1 sm:flex-none justify-center bg-[#0F172A] hover:bg-gray-800 text-gold text-xs font-black px-4 py-2.5 rounded transition flex items-center gap-1.5 shadow whitespace-nowrap cursor-pointer"
               title="Print Ledger Statement or Save as PDF"
             >
               <FiPrinter className="text-base" /> Print Statement
@@ -108,7 +108,7 @@ const CustomerKhataLedgerTab = ({
             )}
             <button
               onClick={() => openSettleModal()}
-              className="flex-1 sm:flex-none justify-center bg-amber-50 hover:bg-[#DFAC43] text-[#0F172A] hover:text-black border border-amber-300 text-xs font-black px-4 py-2.5 rounded transition flex items-center gap-1.5 shadow whitespace-nowrap cursor-pointer"
+              className="flex-1 sm:flex-none justify-center bg-amber-50 hover:bg-gold text-[#0F172A] hover:text-black border border-amber-300 text-xs font-black px-4 py-2.5 rounded transition flex items-center gap-1.5 shadow whitespace-nowrap cursor-pointer"
             >
               Receive Payment
             </button>
@@ -147,7 +147,7 @@ const CustomerKhataLedgerTab = ({
                         <button
                           type="button"
                           onClick={() => openSettleModal(o._id)}
-                          className="px-2.5 py-1 bg-amber-100 hover:bg-[#DFAC43] text-[#0F172A] hover:text-black rounded text-[11px] font-black transition cursor-pointer flex items-center gap-1 mx-auto"
+                          className="px-2.5 py-1 bg-amber-100 hover:bg-gold text-[#0F172A] hover:text-black rounded text-[11px] font-black transition cursor-pointer flex items-center gap-1 mx-auto"
                         >
                           <FiArrowDownRight /> Pay
                         </button>
@@ -195,7 +195,7 @@ const CustomerKhataLedgerTab = ({
                           {new Date(entry.date || entry.createdAt).toLocaleDateString()}
                         </span>
                         {entry.orderNumber && (
-                          <span className="bg-[#0F172A] text-[#DFAC43] px-2 py-0.5 rounded text-[10px] font-black">
+                          <span className="bg-[#0F172A] text-gold px-2 py-0.5 rounded text-[10px] font-black">
                             #BT-{entry.orderNumber}
                           </span>
                         )}
@@ -252,7 +252,7 @@ const CustomerKhataLedgerTab = ({
                             <td className="p-3.5 font-semibold text-gray-800">
                               {entry.description}
                               {entry.orderNumber && (
-                                <span className="ml-2 bg-[#0F172A] text-[#DFAC43] px-2 py-0.5 rounded text-[10px] font-black whitespace-nowrap">
+                                <span className="ml-2 bg-[#0F172A] text-gold px-2 py-0.5 rounded text-[10px] font-black whitespace-nowrap">
                                   #BT-{entry.orderNumber}
                                 </span>
                               )}

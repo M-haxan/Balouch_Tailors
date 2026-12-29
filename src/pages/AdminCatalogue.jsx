@@ -48,7 +48,7 @@ const AdminCatalogue = () => {
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-gray-100 pb-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center font-bold shrink-0 shadow-xs">
+            <div className="w-9 h-9 rounded bg-[#0F172A] text-gold flex items-center justify-center font-bold shrink-0 shadow-xs">
               <FiLayers className="text-lg" />
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">{t('catalogue.title')}</h2>
@@ -60,7 +60,7 @@ const AdminCatalogue = () => {
 
         <button
           onClick={handleOpenAdd}
-          className="w-full sm:w-auto bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] px-4 py-2.5 rounded text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 shadow-sm shrink-0 whitespace-nowrap cursor-pointer"
+          className="w-full sm:w-auto bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] px-4 py-2.5 rounded text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 shadow-sm shrink-0 whitespace-nowrap cursor-pointer"
         >
           <FiPlus className="text-base shrink-0" />
           <span>{t('catalogue.addDesign')}</span>
@@ -79,13 +79,13 @@ const AdminCatalogue = () => {
                 onClick={() => setActiveTab(cat)}
                 className={`w-full py-2 px-3 rounded text-xs font-black uppercase tracking-wider transition-all flex items-center justify-between min-[480px]:justify-center gap-1.5 cursor-pointer ${
                   isActive
-                    ? 'bg-[#0F172A] text-[#DFAC43] shadow-sm ring-1 ring-[#DFAC43]/40'
+                    ? 'bg-[#0F172A] text-gold shadow-sm ring-1 ring-gold/40'
                     : 'text-gray-600 hover:text-black hover:bg-white/70'
                 }`}
               >
                 <span className="truncate">{cat}</span>
                 <span className={`text-[10px] px-1.5 py-0.5 rounded font-black shrink-0 ${
-                  isActive ? 'bg-[#DFAC43] text-[#0F172A]' : 'bg-gray-200 text-gray-700'
+                  isActive ? 'bg-gold text-[#0F172A]' : 'bg-gray-200 text-gray-700'
                 }`}>
                   {count}
                 </span>

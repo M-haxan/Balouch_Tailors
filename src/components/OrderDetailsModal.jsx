@@ -416,13 +416,13 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
           {/* Header */}
           <div className="flex justify-between items-center py-2.5 px-4 sm:px-5 border-b border-gray-100 bg-[#0F172A] text-white shrink-0">
             <div className="flex items-center gap-2.5">
-              <span className="w-1.5 h-5 bg-[#DFAC43] rounded-sm"></span>
+              <span className="w-1.5 h-5 bg-gold rounded-sm"></span>
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="text-sm sm:text-base font-black text-white">
                     {isCancelled ? 'Cancelled Order Summary' : 'Order Details & Specifications'}
                   </h2>
-                  <span className="bg-[#DFAC43] text-[#0F172A] font-mono text-xs font-black px-2 py-0.5 rounded shadow-2xs">
+                  <span className="bg-gold text-[#0F172A] font-mono text-xs font-black px-2 py-0.5 rounded shadow-2xs">
                     #BT-{order.orderNumber}
                   </span>
                   {isCancelled && (
@@ -466,7 +466,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                 {/* Customer Details Card */}
                 <div className="bg-white p-4 rounded border border-gray-200 shadow-2xs space-y-2">
                   <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1">
-                    <FiUser className="text-[#DFAC43]" /> Customer Information
+                    <FiUser className="text-gold" /> Customer Information
                   </span>
                   <p className="text-sm font-bold text-gray-900">{order.customer?.name || 'Walk-in Customer'}</p>
                   <p className="text-xs text-gray-600 font-semibold flex items-center gap-1.5 font-mono">
@@ -506,9 +506,9 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
             <div id="order-info" className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
               
               {/* Customer Details Card */}
-              <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 shadow-2xs space-y-1 hover:border-[#DFAC43] transition">
+              <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 shadow-2xs space-y-1 hover:border-gold transition">
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1">
-                  <FiUser className="text-[#DFAC43]" /> Customer Information
+                  <FiUser className="text-gold" /> Customer Information
                 </span>
                 <p className="text-xs sm:text-sm font-bold text-gray-900 truncate">{order.customer?.name || 'Walk-in Customer'}</p>
                 <p className="text-[11px] text-gray-600 font-semibold flex items-center gap-1 font-mono">
@@ -520,9 +520,9 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
               </div>
 
               {/* Dates Card */}
-              <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 shadow-2xs space-y-1 hover:border-[#DFAC43] transition">
+              <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 shadow-2xs space-y-1 hover:border-gold transition">
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1">
-                  <FiCalendar className="text-[#DFAC43]" /> Timeline & Schedule
+                  <FiCalendar className="text-gold" /> Timeline & Schedule
                 </span>
                 <div className="flex justify-between text-[11px] font-semibold">
                   <span className="text-gray-500">Booked:</span>
@@ -535,9 +535,9 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
               </div>
 
               {/* Financial Card */}
-              <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 shadow-2xs space-y-1 hover:border-[#DFAC43] transition">
+              <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 shadow-2xs space-y-1 hover:border-gold transition">
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1">
-                  <FiCreditCard className="text-[#DFAC43]" /> Financial Summary
+                  <FiCreditCard className="text-gold" /> Financial Summary
                 </span>
                 <div className="flex justify-between text-[11px] font-semibold">
                   <span className="text-gray-500">Total Bill:</span>
@@ -554,9 +554,9 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
               </div>
 
               {/* Staff Handling & Audit Card */}
-              <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 shadow-2xs space-y-1 hover:border-[#DFAC43] transition">
+              <div className="bg-white p-2.5 sm:p-3 rounded border border-gray-200 shadow-2xs space-y-1 hover:border-gold transition">
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1">
-                  <FiUserCheck className="text-[#DFAC43]" /> Staff Audit
+                  <FiUserCheck className="text-gold" /> Staff Audit
                 </span>
                 <div className="flex justify-between text-[11px] font-semibold">
                   <span className="text-gray-500">Booked By:</span>
@@ -586,7 +586,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                     onClick={() => setSelectedSuitIndex(sIdx)}
                     className={`py-1 px-2.5 rounded text-xs font-black transition cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                       selectedSuitIndex === sIdx
-                        ? 'bg-[#0F172A] text-[#DFAC43] shadow-xs'
+                        ? 'bg-[#0F172A] text-gold shadow-xs'
                         : 'bg-white text-gray-700 hover:bg-gray-200 border border-gray-200'
                     }`}
                   >
@@ -607,14 +607,14 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                 {/* Parchi Top Header Bar */}
                 <div className="bg-[#0F172A] text-white px-3.5 py-2 flex flex-wrap justify-between items-center gap-2 border-b-2 border-black">
                   <div className="flex items-center gap-2">
-                    <span className="bg-[#DFAC43] text-[#0F172A] font-mono text-xs font-black px-2 py-0.5 rounded shadow-2xs whitespace-nowrap shrink-0">
+                    <span className="bg-gold text-[#0F172A] font-mono text-xs font-black px-2 py-0.5 rounded shadow-2xs whitespace-nowrap shrink-0">
                       {suitIdBadge}
                     </span>
                     <span className="font-bold text-xs text-gray-200">
                       {activeSuit.serviceType || 'Shalwar Qameez'}
                     </span>
                     {wearer.name && (
-                      <span className="text-xs font-black text-[#DFAC43]">
+                      <span className="text-xs font-black text-gold">
                         For: {wearer.name}{wearer.relation ? ` (${wearer.relation})` : ''}
                       </span>
                     )}
@@ -626,13 +626,13 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                   </div>
 
                   <div className="flex items-center gap-2.5">
-                    <span className="text-xs font-black text-[#DFAC43]">
+                    <span className="text-xs font-black text-gold">
                       Stitching: Rs {activeSuit.price || 0}
                     </span>
                     <button
                       type="button"
                       onClick={() => setPrintJobSuit({ order, suit: activeSuit, suitIndex: selectedSuitIndex })}
-                      className="bg-[#DFAC43] hover:bg-yellow-400 text-[#0F172A] font-black px-2.5 py-0.5 rounded text-xs transition shadow-2xs flex items-center gap-1 cursor-pointer"
+                      className="bg-gold hover:bg-gold-dark text-[#0F172A] font-black px-2.5 py-0.5 rounded text-xs transition shadow-2xs flex items-center gap-1 cursor-pointer"
                       title="Print Suit Job Parchi"
                     >
                       <FiPrinter className="text-xs" /> Print Parchi
@@ -745,7 +745,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                 <div className="bg-white rounded border border-gray-200 p-2.5 sm:p-3 shadow-2xs space-y-2">
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-[10px] font-black text-gray-700 uppercase tracking-wider flex items-center gap-1">
-                      <FiImage className="text-[#DFAC43]" /> Suit & Fabric Photo
+                      <FiImage className="text-gold" /> Suit & Fabric Photo
                     </span>
                     {activeSuit.fabricImage?.url && (
                       <a 
@@ -780,7 +780,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                 <div className="bg-white rounded border border-gray-200 p-3 shadow-2xs space-y-2">
                   <div className="flex justify-between items-center">
                     <span className="text-[10px] font-black text-gray-700 uppercase tracking-wider flex items-center gap-1">
-                      <FiBox className="text-[#DFAC43]" /> Order Status & Actions
+                      <FiBox className="text-gold" /> Order Status & Actions
                     </span>
                     <span className={`text-[10px] font-black px-2 py-0.5 rounded uppercase border ${getStatusColor(order.orderStatus)}`}>
                       {order.orderStatus}
@@ -811,7 +811,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                         closeModal();
                         navigate(isWorker ? `/worker/orders/edit/${order._id}` : `/admin/orders/edit/${order._id}`);
                       }}
-                      className="bg-[#DFAC43] hover:bg-yellow-400 text-[#0F172A] font-black px-2 py-2 rounded text-xs transition shadow-2xs flex items-center gap-1.5 cursor-pointer shrink-0 uppercase tracking-wider active:scale-98"
+                      className="bg-gold hover:bg-gold-dark text-[#0F172A] font-black px-2 py-2 rounded text-xs transition shadow-2xs flex items-center gap-1.5 cursor-pointer shrink-0 uppercase tracking-wider active:scale-98"
                       title="Open full order in order creation/edit form"
                     >
                       <FiEdit className="text-xs" /> Edit Order
@@ -823,11 +823,11 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                 <div className="bg-slate-50 border border-gray-200 rounded p-3 shadow-2xs space-y-2.5">
                   <div className="flex justify-between items-center">
                     <label className="text-[11px] font-black text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
-                      <FiUserCheck className="text-[#DFAC43]" /> Karigar Assignment
+                      <FiUserCheck className="text-gold" /> Karigar Assignment
                     </label>
                     <span className={`text-[9px] font-black px-1.5 py-0.5 rounded uppercase ${
                       isStitched ? 'bg-green-600 text-white' :
-                      isUnderInspection ? 'bg-amber-400 text-black' :
+                      isUnderInspection ? 'bg-gold text-black' :
                       isRework ? 'bg-red-600 text-white' :
                       activeSuit.stitchingStatus === 'Assigned' ? 'bg-blue-600 text-white' :
                       'bg-gray-700 text-gray-200'
@@ -874,7 +874,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                         type="button"
                         onClick={() => handleAssignWorker(activeSuit._id)}
                         disabled={!canAssign}
-                        className="flex-1 bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-black py-1.5 px-2.5 rounded text-xs uppercase tracking-wider transition shadow-2xs flex items-center justify-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#0F172A] disabled:hover:text-white cursor-pointer"
+                        className="flex-1 bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] font-black py-1.5 px-2.5 rounded text-xs uppercase tracking-wider transition shadow-2xs flex items-center justify-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#0F172A] disabled:hover:text-white cursor-pointer"
                       >
                         <FiUserCheck /> {assignButtonLabel}
                       </button>
@@ -951,7 +951,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
             {order.deliveries?.length > 0 && (
               <div id="order-deliveries" className="space-y-2">
                 <h3 className="text-xs font-black text-gray-900 uppercase tracking-wider border-b border-gray-200 pb-1 flex items-center gap-1.5">
-                  <FiCheckCircle className="text-[#DFAC43]" /> Deliveries ({order.deliveries.length})
+                  <FiCheckCircle className="text-gold" /> Deliveries ({order.deliveries.length})
                 </h3>
                 <div className="bg-white border border-gray-200 rounded shadow-2xs divide-y divide-gray-100">
                   {order.deliveries.map((delivery) => (
@@ -966,7 +966,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                         <button
                           type="button"
                           onClick={() => setPrintDelivery(delivery)}
-                          className="bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] px-3 py-2 rounded font-black transition flex items-center gap-1.5 cursor-pointer"
+                          className="bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] px-3 py-2 rounded font-black transition flex items-center gap-1.5 cursor-pointer"
                         >
                           <FiPrinter /> Print Delivery Slip
                         </button>
@@ -981,7 +981,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
             <div id="order-payments" className="space-y-2">
               <div className="flex justify-between items-center border-b border-gray-200 pb-1">
                 <h3 className="text-xs font-black text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
-                  <FiCreditCard className="text-[#DFAC43]" /> Payments History ({payments.length})
+                  <FiCreditCard className="text-gold" /> Payments History ({payments.length})
                 </h3>
               </div>
               <div className="bg-white border border-gray-200 rounded overflow-hidden shadow-2xs">
@@ -1088,7 +1088,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                   closeModal();
                   onOpenDelivery(order);
                 }}
-                className="bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] px-4 py-2 rounded text-xs font-black transition shadow flex items-center gap-1.5 cursor-pointer"
+                className="bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] px-4 py-2 rounded text-xs font-black transition shadow flex items-center gap-1.5 cursor-pointer"
               >
                 <FiCheckCircle /> Deliver & Settle Payment
               </button>

@@ -57,7 +57,7 @@ const CustomerOrdersTab = ({ orders = [], customer, newOrderUrl }) => {
 
           <Link
             to={newOrderUrl}
-            className="flex-1 sm:flex-none justify-center px-4 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-black text-xs rounded transition flex items-center gap-1.5 shadow whitespace-nowrap"
+            className="flex-1 sm:flex-none justify-center px-4 py-2 bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] font-black text-xs rounded transition flex items-center gap-1.5 shadow whitespace-nowrap"
           >
             <FiPlus />  New Order
           </Link>
@@ -111,7 +111,7 @@ const CustomerOrdersTab = ({ orders = [], customer, newOrderUrl }) => {
                       <div>
                         <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Delivery</span>
                         <span className="font-bold text-gray-900 mt-0.5 flex items-center gap-1">
-                          <FiCalendar className="text-[#DFAC43] text-xs shrink-0" />
+                          <FiCalendar className="text-gold text-xs shrink-0" />
                           {order.deliveryDate ? new Date(order.deliveryDate).toLocaleDateString() : 'N/A'}
                         </span>
                       </div>
@@ -157,7 +157,7 @@ const CustomerOrdersTab = ({ orders = [], customer, newOrderUrl }) => {
                     ) : (
                       <Link
                         to={`/admin/print/${order._id}`}
-                        className="w-full py-2 bg-gray-100 hover:bg-[#0F172A] hover:text-[#DFAC43] text-gray-800 font-bold rounded transition text-xs flex items-center justify-center gap-1.5 border border-gray-200 shadow-2xs"
+                        className="w-full py-2 bg-gray-100 hover:bg-[#0F172A] hover:text-gold text-gray-800 font-bold rounded transition text-xs flex items-center justify-center gap-1.5 border border-gray-200 shadow-2xs"
                       >
                         <FiPrinter className="text-xs" />
                         <span>Print / View Invoice</span>
@@ -174,7 +174,7 @@ const CustomerOrdersTab = ({ orders = [], customer, newOrderUrl }) => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[#0F172A] text-[#DFAC43] font-black uppercase text-[10px]">
+                    <tr className="bg-[#0F172A] text-gold font-black uppercase text-[10px]">
                       <th className="p-2.5 whitespace-nowrap">Order #</th>
                       <th className="p-2.5 whitespace-nowrap">Booking Date</th>
                       <th className="p-2.5 whitespace-nowrap">Delivery Date</th>
@@ -204,7 +204,7 @@ const CustomerOrdersTab = ({ orders = [], customer, newOrderUrl }) => {
                           <td className="p-2.5 text-gray-800 font-bold whitespace-nowrap">
                             {order.deliveryDate ? (
                               <span className="flex items-center gap-1 text-gray-900">
-                                <FiCalendar className="text-[#DFAC43]" /> {new Date(order.deliveryDate).toLocaleDateString()}
+                                <FiCalendar className="text-gold" /> {new Date(order.deliveryDate).toLocaleDateString()}
                               </span>
                             ) : '-'}
                           </td>
@@ -242,7 +242,7 @@ const CustomerOrdersTab = ({ orders = [], customer, newOrderUrl }) => {
                             ) : (
                               <Link
                                 to={`/admin/print/${order._id}`}
-                                className="inline-flex items-center gap-1 bg-gray-100 hover:bg-[#0F172A] hover:text-[#DFAC43] text-gray-800 px-3 py-1.5 rounded text-xs font-bold transition border border-gray-200"
+                                className="inline-flex items-center gap-1 bg-gray-100 hover:bg-[#0F172A] hover:text-gold text-gray-800 px-3 py-1.5 rounded text-xs font-bold transition border border-gray-200"
                                 title="Print / View Invoice"
                               >
                                 <FiPrinter /> Print

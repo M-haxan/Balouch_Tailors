@@ -119,7 +119,7 @@ const CustomerMeasurementFormModal = ({ customer, config, closeModal }) => {
             <button
               type="button"
               onClick={handleAddCategory}
-              className="px-4 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] text-xs font-black rounded transition shadow-sm"
+              className="px-4 py-2 bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] text-xs font-black rounded transition shadow-sm"
             >
               + Add to Form
             </button>
@@ -139,7 +139,7 @@ const CustomerMeasurementFormModal = ({ customer, config, closeModal }) => {
                   {/* Category Header with Prominent Remove / Close Button */}
                   <div className="flex justify-between items-center border-b border-gray-200 pb-2.5">
                     <div className="flex items-center gap-2">
-                      <FiScissors className="text-[#DFAC43]" />
+                      <FiScissors className="text-gold" />
                       <h4 className="font-black text-sm text-gray-900 uppercase tracking-wide">{meas.category}</h4>
                     </div>
 
@@ -201,7 +201,7 @@ const CustomerMeasurementFormModal = ({ customer, config, closeModal }) => {
             type="submit"
             form="measForm"
             disabled={isPending || categoriesList.length === 0}
-            className="px-6 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-black rounded text-xs transition shadow disabled:opacity-50"
+            className="px-6 py-2 bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] font-black rounded text-xs transition shadow disabled:opacity-50"
           >
             {isPending ? 'Saving Size...' : 'Save & Archive Size'}
           </button>

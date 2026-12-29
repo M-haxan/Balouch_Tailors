@@ -18,7 +18,7 @@ const Preloader = ({ size = 'section', label, className = '' }) => {
   return (
     <div role="status" aria-label={label || 'Loading...'} className={`w-full flex flex-col items-center justify-center gap-3 ${box} ${className}`}>
       <div className={`relative flex items-center justify-center shrink-0 rounded-full bg-white ${ring} border-transparent`}>
-        <span className={`absolute rounded-full border-gray-200 border-t-[#DFAC43] animate-spin ${ring}`}></span>
+        <span className={`absolute rounded-full border-gray-200 border-t-gold animate-spin ${ring}`}></span>
         <img src={shopSettings?.logoUrl || defaultLogo} alt="" className="w-[62%] h-[62%] object-contain" />
       </div>
       {label && <p className={`text-center font-bold text-gray-500 ${labelSize}`}>{label}</p>}

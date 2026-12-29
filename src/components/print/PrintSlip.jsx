@@ -40,7 +40,7 @@ const Choices = ({ options, selected, onSelect }) => (
         aria-pressed={selected === option.id}
         onClick={() => onSelect(option.id)}
         className={`px-2.5 sm:px-3 py-1.5 rounded whitespace-nowrap transition cursor-pointer ${
-          selected === option.id ? 'bg-[#0F172A] text-[#DFAC43] font-black' : 'text-gray-600 hover:bg-gray-200'
+          selected === option.id ? 'bg-[#0F172A] text-gold font-black' : 'text-gray-600 hover:bg-gray-200'
         }`}
       >
         {option.label}
@@ -100,7 +100,7 @@ const PrintSlip = ({ fileName, backLabel = 'Back', onClose, asPage = false, acti
             type="button"
             onClick={handlePrint}
             disabled={isLoading}
-            className="px-5 py-2 rounded bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] text-xs sm:text-sm font-black flex items-center gap-1.5 transition cursor-pointer disabled:opacity-50"
+            className="px-5 py-2 rounded bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] text-xs sm:text-sm font-black flex items-center gap-1.5 transition cursor-pointer disabled:opacity-50"
           >
             <FiPrinter /> Print Slip
           </button>

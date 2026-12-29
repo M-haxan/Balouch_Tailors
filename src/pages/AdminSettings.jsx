@@ -112,7 +112,7 @@ const AdminSettings = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="text-lg sm:text-2xl md:text-3xl font-black text-gray-900 tracking-tight flex items-center gap-2">
-              <FiSettings className="text-[#DFAC43] shrink-0 text-lg sm:text-2xl" /> {t('settings.title')}
+              <FiSettings className="text-gold shrink-0 text-lg sm:text-2xl" /> {t('settings.title')}
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 mt-1 font-medium leading-relaxed">
               {t('settings.subtitle')}
@@ -129,7 +129,7 @@ const AdminSettings = () => {
             onClick={() => setActiveTab('rates')}
             className={`flex-1 flex items-center justify-between gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === 'rates' 
-                ? 'bg-[#0F172A] text-[#DFAC43] shadow-md' 
+                ? 'bg-[#0F172A] text-gold shadow-md' 
                 : 'bg-gray-50 text-gray-600 hover:bg-gray-100 hover:text-black border border-gray-200'
             }`}
           >
@@ -138,7 +138,7 @@ const AdminSettings = () => {
               <span className="whitespace-nowrap tracking-tight">{t('pricing.title')}</span>
             </div>
             <span className={`text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded font-bold shrink-0 ml-1 ${
-              activeTab === 'rates' ? 'bg-[#DFAC43]/20 text-[#DFAC43]' : 'bg-gray-200 text-gray-700'
+              activeTab === 'rates' ? 'bg-gold/20 text-gold' : 'bg-gray-200 text-gray-700'
             }`}>
               {tailoringList.length}
             </span>
@@ -149,7 +149,7 @@ const AdminSettings = () => {
             onClick={() => setActiveTab('templates')}
             className={`flex-1 flex items-center justify-between gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === 'templates' 
-                ? 'bg-[#0F172A] text-[#DFAC43] shadow-md' 
+                ? 'bg-[#0F172A] text-gold shadow-md' 
                 : 'bg-gray-50 text-gray-600 hover:bg-gray-100 hover:text-black border border-gray-200'
             }`}
           >
@@ -158,7 +158,7 @@ const AdminSettings = () => {
               <span className="whitespace-nowrap tracking-tight">{t('measurements.title')}</span>
             </div>
             <span className={`text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded font-bold shrink-0 ml-1 ${
-              activeTab === 'templates' ? 'bg-[#DFAC43]/20 text-[#DFAC43]' : 'bg-gray-200 text-gray-700'
+              activeTab === 'templates' ? 'bg-gold/20 text-gold' : 'bg-gray-200 text-gray-700'
             }`}>
               {templates.length}
             </span>
@@ -169,7 +169,7 @@ const AdminSettings = () => {
             onClick={() => setActiveTab('general')}
             className={`flex-1 flex items-center justify-between gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === 'general' 
-                ? 'bg-[#0F172A] text-[#DFAC43] shadow-md' 
+                ? 'bg-[#0F172A] text-gold shadow-md' 
                 : 'bg-gray-50 text-gray-600 hover:bg-gray-100 hover:text-black border border-gray-200'
             }`}
           >
@@ -184,7 +184,7 @@ const AdminSettings = () => {
             onClick={() => setActiveTab('capacity')}
             className={`flex-1 flex items-center justify-between gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded text-xs sm:text-sm font-black transition-all cursor-pointer ${
               activeTab === 'capacity' 
-                ? 'bg-[#0F172A] text-[#DFAC43] shadow-md' 
+                ? 'bg-[#0F172A] text-gold shadow-md' 
                 : 'bg-gray-50 text-gray-600 hover:bg-gray-100 hover:text-black border border-gray-200'
             }`}
           >
@@ -209,7 +209,7 @@ const AdminSettings = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-gray-100 pb-4 sm:pb-5">
               <div>
                 <h3 className="text-base sm:text-xl md:text-2xl font-black text-gray-900 flex items-center gap-2">
-                  <FiScissors className="text-[#DFAC43] shrink-0 text-base sm:text-xl" /> Rates & Customization Settings
+                  <FiScissors className="text-gold shrink-0 text-base sm:text-xl" /> Rates & Customization Settings
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-500 mt-1 font-medium">
                   Manage garment categories, base stitching rates, and customization add-on prices in the table below.
@@ -219,7 +219,7 @@ const AdminSettings = () => {
               <div className="flex items-center gap-2 shrink-0">
                 <button 
                   onClick={() => openPricingModal(null, rateSection === 'customizations' ? 'customization' : 'service')}
-                  className="w-full sm:w-auto bg-[#0F172A] text-[#DFAC43] hover:bg-[#DFAC43] hover:text-[#0F172A] px-4 py-2.5 rounded text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 shadow-sm whitespace-nowrap cursor-pointer"
+                  className="w-full sm:w-auto bg-[#0F172A] text-gold hover:bg-gold hover:text-[#0F172A] px-4 py-2.5 rounded text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 shadow-sm whitespace-nowrap cursor-pointer"
                 >
                   <FiPlus className="text-base shrink-0" />
                   <span>{rateSection === 'services' ? 'Add Category' : 'Add Customization'}</span>
@@ -234,14 +234,14 @@ const AdminSettings = () => {
                   onClick={() => setRateSection('services')}
                   className={`px-3 sm:px-3.5 py-2 sm:py-2.5 rounded text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap cursor-pointer ${
                     rateSection === 'services'
-                      ? 'bg-[#0F172A] text-[#DFAC43] shadow-sm'
+                      ? 'bg-[#0F172A] text-gold shadow-sm'
                       : 'text-gray-600 hover:bg-gray-200'
                   }`}
                 >
                   <FiLayers className="text-sm shrink-0" />
                   <span className="truncate">Categories</span>
                   <span className={`text-[11px] px-1.5 py-0.5 rounded font-bold shrink-0 ${
-                    rateSection === 'services' ? 'bg-[#DFAC43] text-black' : 'bg-gray-200 text-gray-700'
+                    rateSection === 'services' ? 'bg-gold text-black' : 'bg-gray-200 text-gray-700'
                   }`}>
                     {garmentServices.length}
                   </span>
@@ -251,14 +251,14 @@ const AdminSettings = () => {
                   onClick={() => setRateSection('customizations')}
                   className={`px-3 sm:px-3.5 py-2 sm:py-2.5 rounded text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap cursor-pointer ${
                     rateSection === 'customizations'
-                      ? 'bg-[#0F172A] text-[#DFAC43] shadow-sm'
+                      ? 'bg-[#0F172A] text-gold shadow-sm'
                       : 'text-gray-600 hover:bg-gray-200'
                   }`}
                 >
                   <FiTag className="text-sm shrink-0" />
                   <span className="truncate">Customizations</span>
                   <span className={`text-[11px] px-1.5 py-0.5 rounded font-bold shrink-0 ${
-                    rateSection === 'customizations' ? 'bg-[#DFAC43] text-black' : 'bg-gray-200 text-gray-700'
+                    rateSection === 'customizations' ? 'bg-gold text-black' : 'bg-gray-200 text-gray-700'
                   }`}>
                     {customizations.length}
                   </span>
@@ -273,7 +273,7 @@ const AdminSettings = () => {
                   placeholder="Search rates..."
                   value={pricingSearch}
                   onChange={(e) => setPricingSearch(e.target.value)}
-                  className="w-full pl-8 pr-3 py-2 rounded bg-white border border-gray-200 text-xs font-medium outline-none focus:border-[#DFAC43]"
+                  className="w-full pl-8 pr-3 py-2 rounded bg-white border border-gray-200 text-xs font-medium outline-none focus:border-gold"
                 />
               </div>
             </div>
@@ -296,7 +296,7 @@ const AdminSettings = () => {
                     <p className="text-gray-600 font-bold mb-2">No garment categories found.</p>
                     <button 
                       onClick={() => openPricingModal(null, 'service')}
-                      className="bg-[#0F172A] text-[#DFAC43] hover:bg-[#DFAC43] hover:text-[#0F172A] px-5 py-2.5 rounded font-black text-xs transition"
+                      className="bg-[#0F172A] text-gold hover:bg-gold hover:text-[#0F172A] px-5 py-2.5 rounded font-black text-xs transition"
                     >
                       + Add Your First Garment Category
                     </button>
@@ -377,7 +377,7 @@ const AdminSettings = () => {
                     <p className="text-gray-600 font-bold mb-2">No customizations defined yet.</p>
                     <button 
                       onClick={() => openPricingModal(null, 'customization')}
-                      className="bg-[#0F172A] text-[#DFAC43] hover:bg-[#DFAC43] hover:text-[#0F172A] px-5 py-2.5 rounded font-black text-xs transition"
+                      className="bg-[#0F172A] text-gold hover:bg-gold hover:text-[#0F172A] px-5 py-2.5 rounded font-black text-xs transition"
                     >
                       + Add New Customization
                     </button>
@@ -447,13 +447,13 @@ const AdminSettings = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-gray-100 pb-4 mb-5">
               <div>
                 <h3 className="text-base sm:text-xl md:text-2xl font-black text-gray-900 flex items-center gap-2">
-                  <FiSliders className="text-[#DFAC43] shrink-0 text-base sm:text-xl" /> Measurement Templates
+                  <FiSliders className="text-gold shrink-0 text-base sm:text-xl" /> Measurement Templates
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-500 mt-1 font-medium">Manage dynamic input fields for tailoring categories.</p>
               </div>
               <button 
                 onClick={() => openTemplateModal()}
-                className="w-full sm:w-auto bg-[#0F172A] text-[#DFAC43] hover:bg-[#DFAC43] hover:text-[#0F172A] px-4 py-2.5 rounded text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 shadow-sm whitespace-nowrap cursor-pointer shrink-0"
+                className="w-full sm:w-auto bg-[#0F172A] text-gold hover:bg-gold hover:text-[#0F172A] px-4 py-2.5 rounded text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 shadow-sm whitespace-nowrap cursor-pointer shrink-0"
               >
                 <FiPlus className="text-base" /> Add New Template
               </button>
@@ -464,7 +464,7 @@ const AdminSettings = () => {
             ) : templates.length === 0 ? (
               <div className="text-center py-16 border-2 border-dashed border-gray-200 rounded">
                 <p className="text-gray-500 mb-4">No measurement templates found.</p>
-                <button onClick={() => openTemplateModal()} className="text-black font-bold underline decoration-[#DFAC43] decoration-2 underline-offset-4">
+                <button onClick={() => openTemplateModal()} className="text-black font-bold underline decoration-gold decoration-2 underline-offset-4">
                   Create your first template
                 </button>
               </div>
@@ -581,7 +581,7 @@ const PricingModal = ({ item, initialType = 'service', closeModal }) => {
         {/* Header */}
         <div className="flex justify-between items-center p-5 border-b border-gray-100 bg-gray-50/70">
           <div className="flex items-center gap-2">
-            {isService ? <FiLayers className="text-xl text-[#DFAC43]" /> : <FiTag className="text-xl text-[#DFAC43]" />}
+            {isService ? <FiLayers className="text-xl text-gold" /> : <FiTag className="text-xl text-gold" />}
             <h2 className="text-lg font-black text-gray-900">
               {isEditMode 
                 ? `Edit ${isService ? 'Garment Category' : 'Customization'}`
@@ -610,7 +610,7 @@ const PricingModal = ({ item, initialType = 'service', closeModal }) => {
               placeholder={isService ? 'e.g. Shalwar Qameez, Kurta, Waistcoat' : 'e.g. Jali Kanta, Double Silai, Fancy Button'} 
               value={serviceName} 
               onChange={(e) => setServiceName(e.target.value)} 
-              className="w-full border-2 border-gray-200 focus:border-[#DFAC43] rounded p-3 outline-none text-sm font-bold text-gray-800 transition"
+              className="w-full border-2 border-gray-200 focus:border-gold rounded p-3 outline-none text-sm font-bold text-gray-800 transition"
             />
           </div>
 
@@ -627,7 +627,7 @@ const PricingModal = ({ item, initialType = 'service', closeModal }) => {
                 placeholder={isService ? '1500' : '400'} 
                 value={price} 
                 onChange={(e) => setPrice(e.target.value)} 
-                className="w-full border-2 border-gray-200 focus:border-[#DFAC43] rounded pl-14 pr-3 py-3 outline-none text-base font-black text-black transition"
+                className="w-full border-2 border-gray-200 focus:border-gold rounded pl-14 pr-3 py-3 outline-none text-base font-black text-black transition"
               />
             </div>
           </div>
@@ -642,7 +642,7 @@ const PricingModal = ({ item, initialType = 'service', closeModal }) => {
                 step="any"
                 value={capacityUnits}
                 onChange={(e) => setCapacityUnits(e.target.value)}
-                className="w-full border-2 border-gray-200 focus:border-[#DFAC43] rounded p-3 outline-none text-base font-black text-black transition"
+                className="w-full border-2 border-gray-200 focus:border-gold rounded p-3 outline-none text-base font-black text-black transition"
               />
               <span className="block text-[11px] text-gray-500 font-medium mt-1">For the booking calendar. Normal suit = 1. If a Sherwani takes the time of 4 suits, write 4.</span>
             </label>
@@ -660,7 +660,7 @@ const PricingModal = ({ item, initialType = 'service', closeModal }) => {
             <button 
               type="submit" 
               disabled={isPending} 
-              className="bg-[#0F172A] text-[#DFAC43] hover:bg-[#DFAC43] hover:text-[#0F172A] px-6 py-2.5 rounded font-black text-xs transition shadow-md disabled:opacity-50 flex items-center gap-1.5"
+              className="bg-[#0F172A] text-gold hover:bg-gold hover:text-[#0F172A] px-6 py-2.5 rounded font-black text-xs transition shadow-md disabled:opacity-50 flex items-center gap-1.5"
             >
               <FiCheck />
               {isPending ? 'Saving...' : isEditMode ? 'Update' : 'Save'}
@@ -744,7 +744,7 @@ const TemplateModal = ({ item, closeModal }) => {
               placeholder="e.g. Shalwar Kameez, Waistcoat, Safari Suit" 
               value={categoryname} 
               onChange={(e) => setCategoryname(e.target.value)} 
-              className="w-full border border-gray-300 focus:border-[#DFAC43] rounded p-3 outline-none text-sm font-semibold"
+              className="w-full border border-gray-300 focus:border-gold rounded p-3 outline-none text-sm font-semibold"
             />
           </div>
 
@@ -756,7 +756,7 @@ const TemplateModal = ({ item, closeModal }) => {
               <button 
                 type="button" 
                 onClick={handleAddField}
-                className="text-xs font-black text-[#0F172A] hover:text-[#DFAC43] flex items-center gap-1 transition"
+                className="text-xs font-black text-[#0F172A] hover:text-gold flex items-center gap-1 transition"
               >
                 <FiPlus /> Add Field
               </button>
@@ -770,7 +770,7 @@ const TemplateModal = ({ item, closeModal }) => {
                     placeholder={`Field #${idx + 1} (e.g. Length, Collar)`} 
                     value={field} 
                     onChange={(e) => handleFieldChange(idx, e.target.value)} 
-                    className="flex-1 border border-gray-300 focus:border-[#DFAC43] rounded p-2.5 outline-none text-sm font-medium"
+                    className="flex-1 border border-gray-300 focus:border-gold rounded p-2.5 outline-none text-sm font-medium"
                   />
                   {fields.length > 1 && (
                     <button 
@@ -798,7 +798,7 @@ const TemplateModal = ({ item, closeModal }) => {
             <button 
               type="submit" 
               disabled={isPending} 
-              className="bg-[#0F172A] text-[#DFAC43] hover:bg-[#DFAC43] hover:text-[#0F172A] px-6 py-2.5 rounded font-black text-xs transition shadow-md disabled:opacity-50"
+              className="bg-[#0F172A] text-gold hover:bg-gold hover:text-[#0F172A] px-6 py-2.5 rounded font-black text-xs transition shadow-md disabled:opacity-50"
             >
               {isPending ? 'Saving...' : isEditMode ? 'Update Template' : 'Create Template'}
             </button>
@@ -878,7 +878,7 @@ const ShopGeneralSettings = () => {
       {/* HEADER */}
       <div className="border-b border-gray-100 pb-4">
         <h3 className="text-base sm:text-xl md:text-2xl font-black text-gray-900 flex items-center gap-2">
-          <FiSettings className="text-[#DFAC43] shrink-0 text-base sm:text-xl" /> Shop Branding & Contact Info
+          <FiSettings className="text-gold shrink-0 text-base sm:text-xl" /> Shop Branding & Contact Info
         </h3>
         <p className="text-xs sm:text-sm text-gray-500 mt-1 font-medium leading-relaxed">
           These details dynamically appear across your Website Header, Navbar, Preloader, and all printable Invoices, Delivery Slips, and Ledger Statements.
@@ -902,7 +902,7 @@ const ShopGeneralSettings = () => {
                 placeholder="e.g. Balouch Tailors"
                 value={form.shopName}
                 onChange={(e) => setForm({ ...form, shopName: e.target.value })}
-                className="w-full border border-gray-300 rounded px-3.5 py-2.5 text-xs sm:text-sm font-bold text-gray-900 focus:border-[#DFAC43] outline-none"
+                className="w-full border border-gray-300 rounded px-3.5 py-2.5 text-xs sm:text-sm font-bold text-gray-900 focus:border-gold outline-none"
               />
             </div>
 
@@ -915,7 +915,7 @@ const ShopGeneralSettings = () => {
                 placeholder="e.g. Gents Shalwar Qameez Specialist"
                 value={form.tagline}
                 onChange={(e) => setForm({ ...form, tagline: e.target.value })}
-                className="w-full border border-gray-300 rounded px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#D4AF37] focus:border-[#DFAC43] outline-none"
+                className="w-full border border-gray-300 rounded px-3.5 py-2.5 text-xs sm:text-sm font-bold text-gold focus:border-gold outline-none"
               />
             </div>
           </div>
@@ -932,7 +932,7 @@ const ShopGeneralSettings = () => {
                 placeholder="e.g. Zubair Balouch"
                 value={form.proprietor}
                 onChange={(e) => setForm({ ...form, proprietor: e.target.value })}
-                className="w-full border border-gray-300 rounded px-3.5 py-2.5 text-xs sm:text-sm font-bold text-gray-900 focus:border-[#DFAC43] outline-none"
+                className="w-full border border-gray-300 rounded px-3.5 py-2.5 text-xs sm:text-sm font-bold text-gray-900 focus:border-gold outline-none"
               />
             </div>
 
@@ -946,7 +946,7 @@ const ShopGeneralSettings = () => {
                 placeholder="e.g. 0313-4389192"
                 value={form.primaryPhone}
                 onChange={(e) => setForm({ ...form, primaryPhone: e.target.value })}
-                className="w-full border border-gray-300 rounded px-3.5 py-2.5 text-xs sm:text-sm font-medium focus:border-[#DFAC43] outline-none"
+                className="w-full border border-gray-300 rounded px-3.5 py-2.5 text-xs sm:text-sm font-medium focus:border-gold outline-none"
               />
             </div>
 
@@ -959,7 +959,7 @@ const ShopGeneralSettings = () => {
                 placeholder="e.g. 0306-7379919"
                 value={form.secondaryPhone}
                 onChange={(e) => setForm({ ...form, secondaryPhone: e.target.value })}
-                className="w-full border border-gray-300 rounded px-3.5 py-2.5 text-xs sm:text-sm font-medium focus:border-[#DFAC43] outline-none"
+                className="w-full border border-gray-300 rounded px-3.5 py-2.5 text-xs sm:text-sm font-medium focus:border-gold outline-none"
               />
             </div>
           </div>
@@ -975,7 +975,7 @@ const ShopGeneralSettings = () => {
               placeholder="e.g. Hazori Bagh Road, Street 1, Muhallah Muhammadi, Near Peer Muhammad Murad Masjid, Multan"
               value={form.address}
               onChange={(e) => setForm({ ...form, address: e.target.value })}
-              className="w-full border border-gray-300 rounded px-3.5 py-2 text-xs sm:text-sm font-medium focus:border-[#DFAC43] outline-none resize-y"
+              className="w-full border border-gray-300 rounded px-3.5 py-2 text-xs sm:text-sm font-medium focus:border-gold outline-none resize-y"
             ></textarea>
           </div>
 
@@ -990,7 +990,7 @@ const ShopGeneralSettings = () => {
                   type="file"
                   accept="image/*"
                   onChange={handleLogoChange}
-                  className="w-full border border-gray-300 rounded p-2 text-xs bg-white file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-[#0F172A] file:text-white hover:file:bg-[#DFAC43] hover:file:text-black cursor-pointer"
+                  className="w-full border border-gray-300 rounded p-2 text-xs bg-white file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-[#0F172A] file:text-white hover:file:bg-gold hover:file:text-black cursor-pointer"
                 />
                 <p className="text-[11px] text-gray-500 mt-1">
                   PNG with transparent background or high-res JPG/WEBP logo recommended.
@@ -1010,7 +1010,7 @@ const ShopGeneralSettings = () => {
             <button
               type="submit"
               disabled={isPending}
-              className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] px-6 py-2.5 rounded text-xs sm:text-sm font-black transition flex items-center gap-2 shadow-md disabled:opacity-50"
+              className="bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] px-6 py-2.5 rounded text-xs sm:text-sm font-black transition flex items-center gap-2 shadow-md disabled:opacity-50"
             >
               <FiSave className="text-base" />
               {isPending ? 'Saving Shop Settings...' : 'Save Branding Settings'}
@@ -1023,7 +1023,7 @@ const ShopGeneralSettings = () => {
           <div className="bg-white rounded p-5 border border-gray-200/90 shadow-sm text-center space-y-2">
             <div className="flex items-center justify-between border-b pb-2 text-xs text-gray-500 font-bold">
               <span className="flex items-center gap-1">
-                <FiPrinter className="text-sm text-[#DFAC43]" /> Live Bill / Slip Preview
+                <FiPrinter className="text-sm text-gold" /> Live Bill / Slip Preview
               </span>
               <span className="text-[10px] bg-green-50 text-green-700 px-2 py-0.5 rounded font-black">
                 Real-time

@@ -49,7 +49,7 @@ const Header = () => {
                         <ul className="flex space-x-6 xl:space-x-8 text-sm font-bold text-gray-700">
                             {PAGES.map(({ to, label }) => (
                                 <li key={to}>
-                                    <NavLink to={to} end className={({ isActive }) => `hover:text-[#DFAC43] transition-colors pb-1 border-b-2 ${isActive ? 'border-[#DFAC43] text-black font-black' : 'border-transparent'}`}>
+                                    <NavLink to={to} end className={({ isActive }) => `hover:text-gold transition-colors pb-1 border-b-2 ${isActive ? 'border-gold text-black font-black' : 'border-transparent'}`}>
                                         {label}
                                     </NavLink>
                                 </li>
@@ -61,7 +61,7 @@ const Header = () => {
                 <div className="hidden md:flex items-center gap-3">
                     <button 
                         onClick={handleGetDirections}
-                        className="inline-block px-6 py-2.5 bg-[#0F172A] text-[#DFAC43] hover:text-white text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-gray-800 transition-colors rounded shadow-xs"
+                        className="inline-block px-6 py-2.5 bg-[#0F172A] text-gold hover:text-white text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-gray-800 transition-colors rounded shadow-xs"
                     >
                         Visit Us
                     </button>
@@ -87,7 +87,7 @@ const Header = () => {
                             <ul className="flex flex-col space-y-3 text-sm font-bold text-gray-800">
                                 {PAGES.map(({ to, label }) => (
                                     <li key={to}>
-                                        <NavLink to={to} end onClick={toggleMenu} className={({ isActive }) => `block hover:text-[#DFAC43] transition-colors py-1.5 border-l-4 pl-3 ${isActive ? 'border-[#DFAC43] text-black font-black' : 'border-transparent'}`}>
+                                        <NavLink to={to} end onClick={toggleMenu} className={({ isActive }) => `block hover:text-gold transition-colors py-1.5 border-l-4 pl-3 ${isActive ? 'border-gold text-black font-black' : 'border-transparent'}`}>
                                             {label}
                                         </NavLink>
                                     </li>

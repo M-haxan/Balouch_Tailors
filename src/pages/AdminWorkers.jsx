@@ -148,7 +148,7 @@ const AdminWorkers = () => {
           </div>
           <button 
             onClick={() => openFormModal()}
-            className="bg-[#DFAC43] text-[#0F172A] hover:bg-[#0F172A] hover:text-[#DFAC43] px-4 py-2 text-xs sm:text-sm font-black rounded transition shadow-sm flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+            className="bg-gold text-[#0F172A] hover:bg-[#0F172A] hover:text-gold px-4 py-2 text-xs sm:text-sm font-black rounded transition shadow-sm flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
           >
             <FiPlus className="text-lg" /> {t('workers.addWorker')}
           </button>
@@ -169,7 +169,7 @@ const AdminWorkers = () => {
           <div className="hidden xl:block overflow-x-auto rounded border border-gray-200 shadow-2xs bg-white">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#0F172A] text-[#DFAC43] text-xs uppercase tracking-wider whitespace-nowrap">
+                <tr className="bg-[#0F172A] text-gold text-xs uppercase tracking-wider whitespace-nowrap">
                   <th className="p-3.5 sm:p-4 rounded-tl">{t('workers.workerName')}</th>
                   <th className="p-3.5 sm:p-4">{t('common.phone')}</th>
                   <th className="p-3.5 sm:p-4">{t('workers.specialization')}</th>
@@ -191,7 +191,7 @@ const AdminWorkers = () => {
                             className="w-9 h-9 sm:w-10 sm:h-10 rounded object-cover border border-gray-200 shadow-xs shrink-0" 
                           />
                         ) : (
-                          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center text-xs sm:text-sm font-black uppercase shadow-xs shrink-0">
+                          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded bg-[#0F172A] text-gold flex items-center justify-center text-xs sm:text-sm font-black uppercase shadow-xs shrink-0">
                             {worker.name ? worker.name[0] : 'W'}
                           </div>
                         )}
@@ -238,7 +238,7 @@ const AdminWorkers = () => {
                         {/* View & Edit Profile Button */}
                         <button 
                           onClick={() => openProfileModal(worker, false)} 
-                          className="bg-gray-100 hover:bg-[#0F172A] text-gray-800 hover:text-[#DFAC43] font-bold px-2.5 py-1.5 rounded text-xs transition border border-gray-300 flex items-center gap-1 cursor-pointer shadow-xs"
+                          className="bg-gray-100 hover:bg-[#0F172A] text-gray-800 hover:text-gold font-bold px-2.5 py-1.5 rounded text-xs transition border border-gray-300 flex items-center gap-1 cursor-pointer shadow-xs"
                           title="View Full Profile"
                         >
                           <FiUser className="text-xs shrink-0" /> {t('common.details')}
@@ -277,7 +277,7 @@ const AdminWorkers = () => {
                         className="w-11 h-11 rounded object-cover border border-gray-200 shadow-xs shrink-0" 
                       />
                     ) : (
-                      <div className="w-11 h-11 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center text-sm font-black uppercase shadow-xs shrink-0">
+                      <div className="w-11 h-11 rounded bg-[#0F172A] text-gold flex items-center justify-center text-sm font-black uppercase shadow-xs shrink-0">
                         {worker.name ? worker.name[0] : 'W'}
                       </div>
                     )}
@@ -320,7 +320,7 @@ const AdminWorkers = () => {
                 <div className="flex gap-2 pt-1">
                   <button 
                     onClick={() => openProfileModal(worker, false)} 
-                    className="flex-1 bg-[#0F172A] hover:bg-gray-800 text-[#DFAC43] font-black py-2 rounded text-xs transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                    className="flex-1 bg-[#0F172A] hover:bg-gray-800 text-gold font-black py-2 rounded text-xs transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                   >
                     <FiUser className="text-xs" /> Profile
                   </button>
@@ -496,7 +496,7 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
         {/* MODAL HEADER */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-3.5 sm:p-5 border-b border-gray-800 bg-[#0F172A] text-white gap-2.5 sm:gap-3 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded bg-[#DFAC43] text-[#0F172A] flex items-center justify-center text-lg font-black shrink-0">
+            <div className="w-9 h-9 rounded bg-gold text-[#0F172A] flex items-center justify-center text-lg font-black shrink-0">
               <FiUser />
             </div>
             <div>
@@ -521,7 +521,7 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
                 }}
                 className={`px-3 py-1 rounded font-bold transition cursor-pointer flex items-center gap-1 ${
                   !isEditing 
-                    ? 'bg-[#DFAC43] text-[#0F172A] shadow-xs' 
+                    ? 'bg-gold text-[#0F172A] shadow-xs' 
                     : 'text-gray-300 hover:text-white'
                 }`}
               >
@@ -536,7 +536,7 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
                 }}
                 className={`px-3 py-1 rounded font-bold transition cursor-pointer flex items-center gap-1 ${
                   isEditing 
-                    ? 'bg-[#DFAC43] text-[#0F172A] shadow-xs' 
+                    ? 'bg-gold text-[#0F172A] shadow-xs' 
                     : 'text-gray-300 hover:text-white'
                 }`}
               >
@@ -569,10 +569,10 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
                     <img
                       src={worker.profileImage.url} 
                       alt={worker.name} 
-                      className="w-20 h-20 rounded object-cover border-2 border-[#DFAC43] shadow-md" 
+                      className="w-20 h-20 rounded object-cover border-2 border-gold shadow-md" 
                     />
                   ) : (
-                    <div className="w-20 h-20 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center text-2xl font-black uppercase shadow-md border-2 border-[#DFAC43]">
+                    <div className="w-20 h-20 rounded bg-[#0F172A] text-gold flex items-center justify-center text-2xl font-black uppercase shadow-md border-2 border-gold">
                       {worker.name ? worker.name[0] : 'W'}
                     </div>
                   )}
@@ -693,7 +693,7 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
                   }}
                   className="bg-[#0F172A] hover:bg-gray-800 text-white font-bold p-2.5 rounded text-xs transition flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                 >
-                  <FiBook className="text-[#DFAC43]" /> View Khata Statement & Salary
+                  <FiBook className="text-gold" /> View Khata Statement & Salary
                 </button>
 
                 <button
@@ -719,10 +719,10 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
                   <img
                     src={previewImage} 
                     alt="Preview" 
-                    className="w-16 h-16 rounded object-cover border-2 border-[#DFAC43] shadow-xs shrink-0" 
+                    className="w-16 h-16 rounded object-cover border-2 border-gold shadow-xs shrink-0" 
                   />
                 ) : (
-                  <div className="w-16 h-16 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center text-xl font-black uppercase shrink-0">
+                  <div className="w-16 h-16 rounded bg-[#0F172A] text-gold flex items-center justify-center text-xl font-black uppercase shrink-0">
                     {formData.name ? formData.name[0] : 'W'}
                   </div>
                 )}
@@ -731,7 +731,7 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
                   <input 
                     type="file" 
                     accept="image/*" 
-                    className="w-full text-xs text-gray-500 file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-[#0F172A] file:text-[#DFAC43] hover:file:bg-black cursor-pointer" 
+                    className="w-full text-xs text-gray-500 file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-[#0F172A] file:text-gold hover:file:bg-black cursor-pointer" 
                     onChange={handleFileChange} 
                   />
                 </div>
@@ -919,7 +919,7 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
                   e.stopPropagation();
                   setIsEditing(true);
                 }} 
-                className="bg-[#DFAC43] hover:bg-[#0F172A] text-[#0F172A] hover:text-[#DFAC43] px-5 py-2 font-black rounded text-xs transition shadow-sm flex items-center gap-1.5 cursor-pointer"
+                className="bg-gold hover:bg-[#0F172A] text-[#0F172A] hover:text-gold px-5 py-2 font-black rounded text-xs transition shadow-sm flex items-center gap-1.5 cursor-pointer"
               >
                 <FiEdit /> Edit Profile Details
               </button>
@@ -941,7 +941,7 @@ const WorkerProfileModal = ({ worker: initialWorker, initialEdit = false, closeM
                 type="submit" 
                 form="profileEditForm" 
                 disabled={isUpdating} 
-                className="bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] px-6 py-2.5 font-black rounded text-xs transition shadow-sm cursor-pointer disabled:opacity-50"
+                className="bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] px-6 py-2.5 font-black rounded text-xs transition shadow-sm cursor-pointer disabled:opacity-50"
               >
                 {isUpdating ? 'Saving Profile...' : 'Save Profile Changes'}
               </button>
@@ -1240,7 +1240,7 @@ const WorkerFormModal = ({ worker, closeModal }) => {
             type="submit" 
             form="workerForm" 
             disabled={isPending} 
-            className="bg-[#D4AF37] hover:bg-black text-black hover:text-[#D4AF37] px-8 py-2.5 font-black rounded transition shadow-md text-sm"
+            className="bg-gold hover:bg-black text-black hover:text-gold px-8 py-2.5 font-black rounded transition shadow-md text-sm"
           >
             {isPending ? 'Saving...' : 'Save Karigar'}
           </button>
@@ -1538,7 +1538,7 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
                     {paginatedAssignedSuits.map((suit, sIdx) => (
                       <tr key={suit.suitId || sIdx} className="hover:bg-gray-50 transition">
                         <td data-label="Order / Suit ID" className="p-3">
-                          <span className="bg-[#0F172A] text-[#DFAC43] font-mono text-[10px] font-black px-2 py-0.5 rounded">
+                          <span className="bg-[#0F172A] text-gold font-mono text-[10px] font-black px-2 py-0.5 rounded">
                             #BT-{suit.orderNumber}
                           </span>
                         </td>
@@ -1598,7 +1598,7 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
                     {paginatedStitchedSuits.map((suit, sIdx) => (
                       <tr key={suit.suitId || sIdx} className="hover:bg-gray-50 transition">
                         <td data-label="Order / Suit ID" className="p-3">
-                          <span className="bg-[#0F172A] text-[#DFAC43] font-mono text-[10px] font-black px-2 py-0.5 rounded">
+                          <span className="bg-[#0F172A] text-gold font-mono text-[10px] font-black px-2 py-0.5 rounded">
                             #BT-{suit.orderNumber}
                           </span>
                         </td>
@@ -1851,7 +1851,7 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
                       </div>
                       <button
                         onClick={() => setViewingPayment(payment)}
-                        className="bg-black hover:bg-[#D4AF37] text-white hover:text-black font-bold px-3 py-1.5 rounded text-xs transition border border-black cursor-pointer"
+                        className="bg-black hover:bg-gold text-white hover:text-black font-bold px-3 py-1.5 rounded text-xs transition border border-black cursor-pointer"
                       >
                         Receipt
                       </button>
@@ -1874,7 +1874,7 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
         <div className="p-4 sm:p-5 border-t border-gray-100 bg-gray-50/50 flex justify-end shrink-0">
           <button
             onClick={closeModal}
-            className="bg-black text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black border border-black px-6 py-2 rounded text-xs font-black uppercase transition cursor-pointer"
+            className="bg-black text-gold hover:bg-gold hover:text-black border border-black px-6 py-2 rounded text-xs font-black uppercase transition cursor-pointer"
           >
             Close
           </button>

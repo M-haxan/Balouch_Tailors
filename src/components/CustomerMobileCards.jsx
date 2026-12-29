@@ -56,7 +56,7 @@ const CustomerMobileCards = ({ customers = [] }) => {
                   className="w-10 h-10 rounded object-cover border border-gray-200 shrink-0" 
                 />
               ) : (
-                <div className="w-10 h-10 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center text-sm font-black uppercase shrink-0">
+                <div className="w-10 h-10 rounded bg-[#0F172A] text-gold flex items-center justify-center text-sm font-black uppercase shrink-0">
                   {customer.name?.[0] || 'C'}
                 </div>
               )}
@@ -80,7 +80,7 @@ const CustomerMobileCards = ({ customers = [] }) => {
             <div className="grid grid-cols-2 gap-2 pt-2 border-t border-gray-100">
               <button 
                 onClick={() => navigate(`/admin/customers/${customer._id}`)}
-                className="w-full py-2 bg-gray-100 hover:bg-[#0F172A] text-gray-800 hover:text-[#DFAC43] font-bold rounded transition text-xs flex items-center justify-center gap-1.5 border border-gray-200 shadow-2xs cursor-pointer"
+                className="w-full py-2 bg-gray-100 hover:bg-[#0F172A] text-gray-800 hover:text-gold font-bold rounded transition text-xs flex items-center justify-center gap-1.5 border border-gray-200 shadow-2xs cursor-pointer"
               >
                 <span>View Profile</span>
                 <FiArrowRight className="text-xs" />
@@ -88,7 +88,7 @@ const CustomerMobileCards = ({ customers = [] }) => {
 
               <button 
                 onClick={() => navigate(newOrderPath(customer))}
-                className="w-full py-2 bg-[#DFAC43] hover:bg-[#0F172A] text-[#0F172A] hover:text-[#DFAC43] font-black rounded transition text-xs flex items-center justify-center gap-1.5 shadow-2xs whitespace-nowrap cursor-pointer"
+                className="w-full py-2 bg-gold hover:bg-[#0F172A] text-[#0F172A] hover:text-gold font-black rounded transition text-xs flex items-center justify-center gap-1.5 shadow-2xs whitespace-nowrap cursor-pointer"
               >
                 <FiPlus className="text-sm" /> 
                 <span>New Order</span>

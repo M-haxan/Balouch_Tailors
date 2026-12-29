@@ -12,10 +12,10 @@ const WorkerStatsCards = ({ stats = {}, worker = {} }) => {
         <div className="bg-black text-white p-4 rounded shadow-sm border border-gray-900 flex flex-col justify-between">
           <div className="flex justify-between items-start">
             <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Approved Earnings</span>
-            <span className="text-[#D4AF37] text-xs font-black select-none">PKR</span>
+            <span className="text-gold text-xs font-black select-none">PKR</span>
           </div>
           <div className="mt-2">
-            <p className="text-2xl font-black text-[#D4AF37]">Rs {stats.totalEarnings}</p>
+            <p className="text-2xl font-black text-gold">Rs {stats.totalEarnings}</p>
             <p className="text-[9px] text-gray-500 font-bold mt-1">QC Approved Wages</p>
           </div>
         </div>
@@ -63,7 +63,7 @@ const WorkerStatsCards = ({ stats = {}, worker = {} }) => {
       {/* PROFILE WAGE INFO (MOBILE TIGHT CARD) */}
       <section className="bg-white p-4 rounded border border-gray-150 shadow-sm flex flex-wrap gap-4 items-center justify-between text-xs">
         <div className="flex items-center gap-2">
-          <FiScissors className="text-[#D4AF37]" />
+          <FiScissors className="text-gold" />
           <span className="text-gray-500 font-semibold">Stitching Wage:</span>
           <span className="font-extrabold text-black">Rs {worker.perSuitWage} per suit</span>
         </div>

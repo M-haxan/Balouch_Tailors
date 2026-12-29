@@ -51,7 +51,7 @@ const AdminServices = () => {
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-gray-100 pb-5">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center font-bold shrink-0 shadow-xs">
+            <div className="w-9 h-9 rounded bg-[#0F172A] text-gold flex items-center justify-center font-bold shrink-0 shadow-xs">
               <FiLayers className="text-lg" />
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
@@ -65,7 +65,7 @@ const AdminServices = () => {
 
         <button
           onClick={() => openModal()}
-          className="w-full sm:w-auto bg-[#0F172A] text-[#DFAC43] hover:bg-[#DFAC43] hover:text-[#0F172A] px-4 py-2.5 rounded text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 shadow-sm shrink-0 whitespace-nowrap cursor-pointer"
+          className="w-full sm:w-auto bg-[#0F172A] text-gold hover:bg-gold hover:text-[#0F172A] px-4 py-2.5 rounded text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 shadow-sm shrink-0 whitespace-nowrap cursor-pointer"
         >
           <FiPlus className="text-base shrink-0" />
           <span>Add New Service</span>
@@ -85,7 +85,7 @@ const AdminServices = () => {
             placeholder="Search service title or description..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full px-3 py-2 rounded bg-white border border-gray-300 text-xs font-medium outline-none focus:border-[#DFAC43] transition shadow-2xs"
+            className="w-full px-3 py-2 rounded bg-white border border-gray-300 text-xs font-medium outline-none focus:border-gold transition shadow-2xs"
           />
         </div>
       </div>
@@ -111,14 +111,14 @@ const AdminServices = () => {
                   alt={offer.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute top-2 right-2 bg-black/75 backdrop-blur-sm text-[#DFAC43] text-[10px] font-black px-2.5 py-0.5 rounded shadow-xs">
+                <div className="absolute top-2 right-2 bg-black/75 backdrop-blur-sm text-gold text-[10px] font-black px-2.5 py-0.5 rounded shadow-xs">
                   Order #{offer.order || 0}
                 </div>
               </div>
 
               {/* CARD BODY */}
               <div className="p-4 sm:p-5 flex flex-col flex-grow">
-                <h3 className="font-bold text-base sm:text-lg text-gray-900 group-hover:text-[#D4AF37] transition-colors leading-snug">
+                <h3 className="font-bold text-base sm:text-lg text-gray-900 group-hover:text-gold transition-colors leading-snug">
                   {offer.title}
                 </h3>
                 
@@ -135,7 +135,7 @@ const AdminServices = () => {
                     <ul className="space-y-1">
                       {offer.details.slice(0, 3).map((item, idx) => (
                         <li key={idx} className="text-[11px] text-gray-700 flex items-start gap-1.5 line-clamp-1">
-                          <span className="text-[#D4AF37] font-bold">•</span>
+                          <span className="text-gold font-bold">•</span>
                           <span className="truncate">{item}</span>
                         </li>
                       ))}
@@ -285,7 +285,7 @@ const OfferFormModal = ({ offer, closeModal }) => {
         {/* HEADER */}
         <div className="bg-[#0F172A] text-white px-5 sm:px-6 py-4 flex justify-between items-center shrink-0">
           <div className="flex items-center gap-2">
-            <FiLayers className="text-[#DFAC43] text-lg" />
+            <FiLayers className="text-gold text-lg" />
             <h2 className="text-base sm:text-lg font-bold">
               {isEditing ? 'Edit Service / Offer' : 'Add New Service / Offer'}
             </h2>
@@ -312,7 +312,7 @@ const OfferFormModal = ({ offer, closeModal }) => {
                 placeholder="e.g. Bespoke Shalwar Kameez"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:border-[#DFAC43] outline-none font-medium"
+                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:border-gold outline-none font-medium"
               />
             </div>
             <div>
@@ -324,7 +324,7 @@ const OfferFormModal = ({ offer, closeModal }) => {
                 placeholder="1, 2, 3..."
                 value={order}
                 onChange={(e) => setOrder(e.target.value)}
-                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:border-[#DFAC43] outline-none font-medium"
+                className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:border-gold outline-none font-medium"
               />
             </div>
           </div>
@@ -340,7 +340,7 @@ const OfferFormModal = ({ offer, closeModal }) => {
               placeholder="Provide a compelling overview for this service..."
               value={desc}
               onChange={(e) => setDesc(e.target.value)}
-              className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:border-[#DFAC43] outline-none font-medium resize-y"
+              className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:border-gold outline-none font-medium resize-y"
             ></textarea>
           </div>
 
@@ -353,7 +353,7 @@ const OfferFormModal = ({ offer, closeModal }) => {
               <button
                 type="button"
                 onClick={addDetailField}
-                className="text-xs text-[#0F172A] font-bold hover:text-[#DFAC43] flex items-center gap-1 cursor-pointer"
+                className="text-xs text-[#0F172A] font-bold hover:text-gold flex items-center gap-1 cursor-pointer"
               >
                 <FiPlus className="text-sm" /> Add Feature Point
               </button>
@@ -368,7 +368,7 @@ const OfferFormModal = ({ offer, closeModal }) => {
                     placeholder={`e.g. Premium fabrics including Egyptian cotton...`}
                     value={detail}
                     onChange={(e) => handleDetailChange(index, e.target.value)}
-                    className="flex-1 border border-gray-300 rounded px-3 py-1.5 text-xs sm:text-sm focus:border-[#DFAC43] outline-none font-medium"
+                    className="flex-1 border border-gray-300 rounded px-3 py-1.5 text-xs sm:text-sm focus:border-gold outline-none font-medium"
                   />
                   <button
                     type="button"
@@ -394,10 +394,10 @@ const OfferFormModal = ({ offer, closeModal }) => {
                   type="file"
                   accept="image/*"
                   onChange={handleImageChange}
-                  className="w-full border border-gray-300 rounded p-2 text-xs sm:text-sm bg-gray-50 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-[#0F172A] file:text-white hover:file:bg-[#DFAC43] hover:file:text-black cursor-pointer"
+                  className="w-full border border-gray-300 rounded p-2 text-xs sm:text-sm bg-gray-50 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-[#0F172A] file:text-white hover:file:bg-gold hover:file:text-black cursor-pointer"
                 />
                 <p className="text-[11px] text-gray-500 mt-1 font-medium">
-                  Recommended: <strong className="text-gray-800">4:3 Aspect Ratio</strong> (e.g. <span className="text-[#DFAC43] font-bold">800 × 600 px</span> or <span className="text-[#DFAC43] font-bold">600 × 480 px</span>) for perfect card framing.
+                  Recommended: <strong className="text-gray-800">4:3 Aspect Ratio</strong> (e.g. <span className="text-gold font-bold">800 × 600 px</span> or <span className="text-gold font-bold">600 × 480 px</span>) for perfect card framing.
                 </p>
               </div>
 
@@ -422,7 +422,7 @@ const OfferFormModal = ({ offer, closeModal }) => {
             <button
               type="submit"
               disabled={isPending}
-              className="px-6 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] text-xs sm:text-sm font-black rounded transition shadow flex items-center gap-2 cursor-pointer"
+              className="px-6 py-2 bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] text-xs sm:text-sm font-black rounded transition shadow flex items-center gap-2 cursor-pointer"
             >
               {isPending ? 'Saving...' : isEditing ? 'Save Changes' : 'Create Service'}
             </button>
@@ -452,7 +452,7 @@ const OfferPreviewModal = ({ offer, closeModal }) => {
         </div>
         
         <div className="md:w-1/2 p-5 sm:p-7 flex flex-col overflow-y-auto">
-          <span className="text-[#D4AF37] text-xs font-black tracking-widest uppercase mb-1">
+          <span className="text-gold text-xs font-black tracking-widest uppercase mb-1">
             Service Details Preview
           </span>
           <h3 className="text-xl sm:text-2xl font-black text-gray-900 mb-3">
@@ -466,7 +466,7 @@ const OfferPreviewModal = ({ offer, closeModal }) => {
           <ul className="space-y-2 mb-6 flex-grow">
             {(offer.details || []).map((detail, idx) => (
               <li key={idx} className="flex items-start text-xs text-gray-600">
-                <FiCheckCircle className="text-[#D4AF37] text-sm mr-2 mt-0.5 shrink-0" />
+                <FiCheckCircle className="text-gold text-sm mr-2 mt-0.5 shrink-0" />
                 <span>{detail}</span>
               </li>
             ))}
@@ -475,7 +475,7 @@ const OfferPreviewModal = ({ offer, closeModal }) => {
           <div className="mt-auto pt-4 border-t border-gray-100">
             <button 
               onClick={closeModal}
-              className="w-full bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-black py-2.5 rounded text-xs uppercase tracking-wider transition cursor-pointer"
+              className="w-full bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] font-black py-2.5 rounded text-xs uppercase tracking-wider transition cursor-pointer"
             >
               Close Preview
             </button>

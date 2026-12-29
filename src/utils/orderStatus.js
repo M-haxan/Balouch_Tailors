@@ -13,7 +13,7 @@ export const getStatusColor = (status) => {
     case 'Ready':
       return 'bg-teal-50 text-teal-800 border-teal-200';
     case 'Completed':
-      return 'bg-amber-50 text-[#DFAC43] border-[#DFAC43]';
+      return 'bg-amber-50 text-gold border-gold';
     case 'Delivered':
       return 'bg-[#0F172A] text-white border-[#0F172A]';
     case 'Cancelled':

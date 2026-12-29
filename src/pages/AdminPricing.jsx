@@ -35,7 +35,7 @@ const AdminPricing = () => {
         </div>
         <button
           onClick={() => openModal()}
-          className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] px-4 py-2 rounded text-sm font-bold transition shadow-sm cursor-pointer flex items-center gap-1.5"
+          className="bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] px-4 py-2 rounded text-sm font-bold transition shadow-sm cursor-pointer flex items-center gap-1.5"
         >
           <FiPlus className="text-base shrink-0" /> {t('pricing.addRate')}
         </button>
@@ -62,7 +62,7 @@ const AdminPricing = () => {
 
                 <div className="bg-gray-50 p-3 rounded mb-4">
                   <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">Tailoring Rate</p>
-                  <p className="text-xl font-black text-[#DFAC43]">
+                  <p className="text-xl font-black text-gold">
                     Rs. {Number(displayPrice).toLocaleString()}
                   </p>
                 </div>
@@ -143,30 +143,30 @@ const PricingModal = ({ item, closeModal }) => {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700">Service Name</label>
-            <input required type="text" placeholder="e.g., Kurta Stitching" className="w-full border p-2 rounded mt-1 text-sm font-medium focus:border-[#DFAC43] outline-none"
+            <input required type="text" placeholder="e.g., Kurta Stitching" className="w-full border p-2 rounded mt-1 text-sm font-medium focus:border-gold outline-none"
               value={form.serviceName} onChange={(e) => setForm({ ...form, serviceName: e.target.value })} />
           </div>
 
           <div>
             <label className="block text-sm font-medium text-gray-700">Description</label>
-            <textarea required placeholder="e.g., Simple double stitch layout" className="w-full border p-2 rounded mt-1 text-sm font-medium focus:border-[#DFAC43] outline-none" rows="2"
+            <textarea required placeholder="e.g., Simple double stitch layout" className="w-full border p-2 rounded mt-1 text-sm font-medium focus:border-gold outline-none" rows="2"
               value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })}></textarea>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700">Rate / Price (Rs)</label>
-              <input required type="number" min="0" placeholder="1200" className="w-full border p-2 rounded mt-1 text-sm font-medium focus:border-[#DFAC43] outline-none"
+              <input required type="number" min="0" placeholder="1200" className="w-full border p-2 rounded mt-1 text-sm font-medium focus:border-gold outline-none"
                 value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700">Delivery Time</label>
-              <input required type="text" placeholder="e.g., 3-4 Days" className="w-full border p-2 rounded mt-1 text-sm font-medium focus:border-[#DFAC43] outline-none"
+              <input required type="text" placeholder="e.g., 3-4 Days" className="w-full border p-2 rounded mt-1 text-sm font-medium focus:border-gold outline-none"
                 value={form.deliveryTime} onChange={(e) => setForm({ ...form, deliveryTime: e.target.value })} />
             </div>
           </div>
 
-          <button disabled={isPending} type="submit" className="w-full bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] p-2.5 rounded font-bold transition mt-6">
+          <button disabled={isPending} type="submit" className="w-full bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] p-2.5 rounded font-bold transition mt-6">
             {isPending ? 'Saving...' : (isEditMode ? 'Update Pricing' : 'Save Pricing')}
           </button>
         </form>

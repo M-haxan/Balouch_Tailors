@@ -101,7 +101,7 @@ const AdminProfile = () => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded shadow-sm border border-gray-100">
         <div>
           <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center font-bold">
+            <div className="w-9 h-9 rounded bg-[#0F172A] text-gold flex items-center justify-center font-bold">
               <FiUser className="text-xl" />
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
@@ -115,7 +115,7 @@ const AdminProfile = () => {
 
         <Link
           to="/admin/settings"
-          className="bg-gray-100 hover:bg-[#0F172A] text-gray-700 hover:text-[#DFAC43] px-4 py-2.5 rounded text-xs sm:text-sm font-black transition-all flex items-center gap-2 border border-gray-200 shadow-sm"
+          className="bg-gray-100 hover:bg-[#0F172A] text-gray-700 hover:text-gold px-4 py-2.5 rounded text-xs sm:text-sm font-black transition-all flex items-center gap-2 border border-gray-200 shadow-sm"
         >
           <FiSettings className="text-base" />
           <span>{t('admin.settings')}</span>
@@ -128,9 +128,9 @@ const AdminProfile = () => {
         <div className="lg:col-span-1 space-y-6">
           <div className="bg-white rounded p-6 shadow-sm border border-gray-100 text-center relative overflow-hidden">
             {/* Top decorative stripe */}
-            <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#0F172A] via-[#DFAC43] to-[#0F172A]"></div>
+            <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#0F172A] via-gold to-[#0F172A]"></div>
 
-            <div className="relative mx-auto w-24 h-24 rounded p-1 bg-gray-100 border-2 border-[#DFAC43] shadow-inner mb-4 flex items-center justify-center overflow-hidden">
+            <div className="relative mx-auto w-24 h-24 rounded p-1 bg-gray-100 border-2 border-gold shadow-inner mb-4 flex items-center justify-center overflow-hidden">
               <img 
                 src={shopSettings?.logoUrl || '/assets/BT_Logo.png'} 
                 alt="Admin Avatar" 
@@ -148,9 +148,9 @@ const AdminProfile = () => {
             <div className="mt-4 pt-4 border-t border-gray-100 space-y-2.5 text-left text-xs">
               <div className="flex justify-between items-center text-gray-600">
                 <span className="font-bold flex items-center gap-1.5">
-                  <FiShield className="text-[#DFAC43]" /> System Role:
+                  <FiShield className="text-gold" /> System Role:
                 </span>
-                <span className="bg-[#0F172A] text-[#DFAC43] px-2.5 py-0.5 rounded text-[11px] font-black uppercase">
+                <span className="bg-[#0F172A] text-gold px-2.5 py-0.5 rounded text-[11px] font-black uppercase">
                   {profile?.role || 'Admin'}
                 </span>
               </div>
@@ -190,7 +190,7 @@ const AdminProfile = () => {
           {/* 1. PERSONAL INFORMATION FORM */}
           <div className="bg-white rounded p-6 shadow-sm border border-gray-100">
             <div className="flex items-center gap-2 pb-3 mb-5 border-b border-gray-100">
-              <FiUser className="text-[#DFAC43] text-lg" />
+              <FiUser className="text-gold text-lg" />
               <h3 className="text-base sm:text-lg font-black text-gray-900">
                 Edit Profile Information
               </h3>
@@ -210,7 +210,7 @@ const AdminProfile = () => {
                       placeholder="e.g. Zubair Balouch"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2 rounded border border-gray-300 text-xs sm:text-sm font-medium focus:border-[#DFAC43] outline-none"
+                      className="w-full pl-9 pr-3 py-2 rounded border border-gray-300 text-xs sm:text-sm font-medium focus:border-gold outline-none"
                     />
                   </div>
                 </div>
@@ -227,7 +227,7 @@ const AdminProfile = () => {
                       placeholder="e.g. admin@balouchtailors.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2 rounded border border-gray-300 text-xs sm:text-sm font-medium focus:border-[#DFAC43] outline-none"
+                      className="w-full pl-9 pr-3 py-2 rounded border border-gray-300 text-xs sm:text-sm font-medium focus:border-gold outline-none"
                     />
                   </div>
                 </div>
@@ -237,7 +237,7 @@ const AdminProfile = () => {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] px-5 py-2 rounded text-xs sm:text-sm font-black transition flex items-center gap-2 shadow"
+                  className="bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] px-5 py-2 rounded text-xs sm:text-sm font-black transition flex items-center gap-2 shadow"
                 >
                   <FiSave className="text-base" />
                   {isPending ? 'Saving...' : 'Save Profile Changes'}
@@ -249,7 +249,7 @@ const AdminProfile = () => {
           {/* 2. CHANGE PASSWORD FORM */}
           <div className="bg-white rounded p-6 shadow-sm border border-gray-100">
             <div className="flex items-center gap-2 pb-3 mb-5 border-b border-gray-100">
-              <FiKey className="text-[#DFAC43] text-lg" />
+              <FiKey className="text-gold text-lg" />
               <h3 className="text-base sm:text-lg font-black text-gray-900">
                 Change Password & Security
               </h3>
@@ -268,7 +268,7 @@ const AdminProfile = () => {
                     placeholder="Enter current password"
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
-                    className="w-full pl-9 pr-10 py-2 rounded border border-gray-300 text-xs sm:text-sm font-medium focus:border-[#DFAC43] outline-none"
+                    className="w-full pl-9 pr-10 py-2 rounded border border-gray-300 text-xs sm:text-sm font-medium focus:border-gold outline-none"
                   />
                   <button
                     type="button"
@@ -293,7 +293,7 @@ const AdminProfile = () => {
                       placeholder="Min. 8 chars with special symbol"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
-                      className="w-full pl-9 pr-10 py-2 rounded border border-gray-300 text-xs sm:text-sm font-medium focus:border-[#DFAC43] outline-none"
+                      className="w-full pl-9 pr-10 py-2 rounded border border-gray-300 text-xs sm:text-sm font-medium focus:border-gold outline-none"
                     />
                     <button
                       type="button"
@@ -317,7 +317,7 @@ const AdminProfile = () => {
                       placeholder="Re-type new password"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      className="w-full pl-9 pr-10 py-2 rounded border border-gray-300 text-xs sm:text-sm font-medium focus:border-[#DFAC43] outline-none"
+                      className="w-full pl-9 pr-10 py-2 rounded border border-gray-300 text-xs sm:text-sm font-medium focus:border-gold outline-none"
                     />
                     <button
                       type="button"
@@ -363,7 +363,7 @@ const AdminProfile = () => {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] px-5 py-2 rounded text-xs sm:text-sm font-black transition flex items-center gap-2 shadow"
+                  className="bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] px-5 py-2 rounded text-xs sm:text-sm font-black transition flex items-center gap-2 shadow"
                 >
                   <FiLock className="text-base" />
                   {isPending ? 'Updating...' : 'Update Password'}

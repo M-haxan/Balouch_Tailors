@@ -22,7 +22,7 @@ const CatalogueCard = ({ item, index, onEdit, onDelete, isDeleting }) => {
       <div className="p-2.5 sm:p-3 bg-white flex flex-col flex-grow justify-between gap-2 border-t border-gray-100">
         <div>
           <h3 className="font-bold text-xs sm:text-sm text-gray-900 truncate">{volTitle}</h3>
-          <span className="text-[10px] font-bold text-[#D4AF37] uppercase">{item.category}</span>
+          <span className="text-[10px] font-bold text-gold uppercase">{item.category}</span>
         </div>
 
         {/* ACTION BUTTONS */}

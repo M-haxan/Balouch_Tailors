@@ -120,7 +120,7 @@ const AdminExpenses = () => {
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-5 sm:gap-6">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="w-2 h-2 rounded-full bg-[#DFAC43] animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
               <span className="text-xs text-gray-400 font-medium">{shopName} Supply & Expense Control</span>
             </div>
             <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-white tracking-tight">
@@ -134,7 +134,7 @@ const AdminExpenses = () => {
           <div className="grid grid-cols-1 min-[450px]:grid-cols-2 lg:flex lg:flex-wrap gap-2 w-full xl:w-auto shrink-0">
             <button
               onClick={() => setIsAddSupplierOpen(true)}
-              className="bg-[#DFAC43] hover:bg-white text-[#0F172A] font-black px-3.5 sm:px-4 py-2.5 rounded text-xs sm:text-sm transition shadow-md flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="bg-gold hover:bg-white text-[#0F172A] font-black px-3.5 sm:px-4 py-2.5 rounded text-xs sm:text-sm transition shadow-md flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <FiPlus className="text-base shrink-0" /> 
               <span>{t('expenses.addExpense')}</span>
@@ -143,7 +143,7 @@ const AdminExpenses = () => {
               onClick={() => setIsDirectExpenseOpen(true)}
               className="bg-[#1E293B] hover:bg-gray-800 text-white font-bold px-3.5 sm:px-4 py-2.5 rounded text-xs sm:text-sm transition border border-gray-700 flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
-              <FaMoneyBillWave className="text-sm text-[#DFAC43] shrink-0" /> 
+              <FaMoneyBillWave className="text-sm text-gold shrink-0" /> 
               <span>{t('expenses.todayExpenses')}</span>
             </button>
           </div>
@@ -165,9 +165,9 @@ const AdminExpenses = () => {
           </div>
 
           {/* CRITICAL METRIC: Abhi Denay Hain (Material Walon Ko) */}
-          <div className="bg-amber-950/40 p-3 sm:p-3.5 rounded border border-[#DFAC43]/40">
-            <span className="text-[10px] text-amber-300 uppercase font-black block truncate">Remaining Dues</span>
-            <p className="text-lg sm:text-xl font-black text-[#DFAC43] mt-1">
+          <div className="bg-amber-950/40 p-3 sm:p-3.5 rounded border border-gold/40">
+            <span className="text-[10px] text-gold uppercase font-black block truncate">Remaining Dues</span>
+            <p className="text-lg sm:text-xl font-black text-gold mt-1">
               Rs {(supplierSummary.totalBalancePayableAll || 0).toLocaleString()}
             </p>
             <span className="text-[10px] text-amber-200/70 font-semibold block truncate">Vendor Outstanding</span>
@@ -195,7 +195,7 @@ const AdminExpenses = () => {
             }}
             className={`flex-1 py-2.5 px-3.5 rounded text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 text-center whitespace-nowrap cursor-pointer ${
               activeTab === 'suppliers'
-                ? 'bg-[#0F172A] text-[#DFAC43] shadow-sm ring-1 ring-[#DFAC43]/40'
+                ? 'bg-[#0F172A] text-gold shadow-sm ring-1 ring-gold/40'
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
@@ -211,7 +211,7 @@ const AdminExpenses = () => {
             }}
             className={`flex-1 py-2.5 px-3.5 rounded text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 text-center whitespace-nowrap cursor-pointer ${
               activeTab === 'direct'
-                ? 'bg-[#0F172A] text-[#DFAC43] shadow-sm ring-1 ring-[#DFAC43]/40'
+                ? 'bg-[#0F172A] text-gold shadow-sm ring-1 ring-gold/40'
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
@@ -226,7 +226,7 @@ const AdminExpenses = () => {
           <input 
             type="text" 
             placeholder="Search vendor, item or category..." 
-            className="w-full pl-9 pr-4 py-2 border border-gray-200 focus:border-[#DFAC43] rounded outline-none font-medium text-xs sm:text-sm transition shadow-2xs"
+            className="w-full pl-9 pr-4 py-2 border border-gray-200 focus:border-gold rounded outline-none font-medium text-xs sm:text-sm transition shadow-2xs"
             value={searchTerm}
             onChange={(e) => {
               setSearchTerm(e.target.value);
@@ -246,7 +246,7 @@ const AdminExpenses = () => {
               <p>No material vendors registered yet.</p>
               <button
                 onClick={() => setIsAddSupplierOpen(true)}
-                className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-bold px-4 py-2.5 rounded text-xs transition cursor-pointer"
+                className="bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] font-bold px-4 py-2.5 rounded text-xs transition cursor-pointer"
               >
                 Register First Vendor (Bukram, Kaj, Thread)
               </button>
@@ -257,7 +257,7 @@ const AdminExpenses = () => {
               <div className="hidden xl:block overflow-x-auto border border-gray-200 rounded">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[#0F172A] text-[#DFAC43] uppercase text-[10px] tracking-wider whitespace-nowrap">
+                    <tr className="bg-[#0F172A] text-gold uppercase text-[10px] tracking-wider whitespace-nowrap">
                       <th className="py-3 px-2.5 rounded-tl">Shop / Vendor Name</th>
                       <th className="py-3 px-2.5">Contact Person</th>
                       <th className="py-3 px-2.5">Category</th>
@@ -309,8 +309,8 @@ const AdminExpenses = () => {
                           {/* Total Dues (Payable) */}
                           <td className="py-3 px-2.5 text-right whitespace-nowrap">
                             {payable > 0 ? (
-                              <span className="inline-flex items-center gap-1.5 bg-amber-50 border border-[#DFAC43]/40 text-amber-950 px-2.5 py-1 rounded text-xs font-black whitespace-nowrap font-sans">
-                                <FiAlertTriangle className="text-xs text-[#DFAC43] shrink-0" />
+                              <span className="inline-flex items-center gap-1.5 bg-amber-50 border border-gold/40 text-amber-950 px-2.5 py-1 rounded text-xs font-black whitespace-nowrap font-sans">
+                                <FiAlertTriangle className="text-xs text-gold shrink-0" />
                                 Rs {payable.toLocaleString()}
                               </span>
                             ) : (
@@ -327,7 +327,7 @@ const AdminExpenses = () => {
                               {/* + Purchase Goods Button */}
                               <button
                                 onClick={() => openPurchaseModal(supplier)}
-                                className="bg-[#DFAC43] hover:bg-black hover:text-[#DFAC43] text-[#0F172A] font-black px-2.5 py-1.5 rounded text-xs transition shadow-2xs flex items-center gap-1 shrink-0 cursor-pointer"
+                                className="bg-gold hover:bg-black hover:text-gold text-[#0F172A] font-black px-2.5 py-1.5 rounded text-xs transition shadow-2xs flex items-center gap-1 shrink-0 cursor-pointer"
                                 title="Purchase Material Entry"
                               >
                                 <FiPlus className="shrink-0" /> <span>Purchase</span>
@@ -336,7 +336,7 @@ const AdminExpenses = () => {
                               {/* Account Book Button */}
                               <button
                                 onClick={() => openLedgerModal(supplier)}
-                                className="bg-[#0F172A] hover:bg-gray-800 text-[#DFAC43] font-bold px-2.5 py-1.5 rounded text-xs transition flex items-center gap-1 border border-gray-700 shrink-0 cursor-pointer shadow-2xs"
+                                className="bg-[#0F172A] hover:bg-gray-800 text-gold font-bold px-2.5 py-1.5 rounded text-xs transition flex items-center gap-1 border border-gray-700 shrink-0 cursor-pointer shadow-2xs"
                                 title="View Vendor Statement & Pay"
                               >
                                 <FiBook className="shrink-0" /> <span>Khata</span>
@@ -419,14 +419,14 @@ const AdminExpenses = () => {
                       <div className="flex items-center gap-1.5 pt-2 border-t border-gray-100">
                         <button
                           onClick={() => openPurchaseModal(supplier)}
-                          className="flex-1 py-2 bg-[#DFAC43] hover:bg-black hover:text-[#DFAC43] text-[#0F172A] font-black rounded text-xs transition shadow-2xs flex items-center justify-center gap-1 cursor-pointer"
+                          className="flex-1 py-2 bg-gold hover:bg-black hover:text-gold text-[#0F172A] font-black rounded text-xs transition shadow-2xs flex items-center justify-center gap-1 cursor-pointer"
                         >
                           <FiPlus className="shrink-0" /> <span>Purchase</span>
                         </button>
 
                         <button
                           onClick={() => openLedgerModal(supplier)}
-                          className="flex-1 py-2 bg-[#0F172A] hover:bg-gray-800 text-[#DFAC43] font-bold rounded text-xs transition flex items-center justify-center gap-1 border border-gray-700 cursor-pointer shadow-2xs"
+                          className="flex-1 py-2 bg-[#0F172A] hover:bg-gray-800 text-gold font-bold rounded text-xs transition flex items-center justify-center gap-1 border border-gray-700 cursor-pointer shadow-2xs"
                         >
                           <FiBook className="shrink-0" /> <span>Khata Book</span>
                         </button>
@@ -464,7 +464,7 @@ const AdminExpenses = () => {
               <p>No operational expenses recorded.</p>
               <button
                 onClick={() => setIsDirectExpenseOpen(true)}
-                className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-bold px-4 py-2.5 rounded text-xs transition cursor-pointer"
+                className="bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] font-bold px-4 py-2.5 rounded text-xs transition cursor-pointer"
               >
                 + Log Rent, Utility or Maintenance Expense
               </button>
@@ -475,7 +475,7 @@ const AdminExpenses = () => {
               <div className="hidden xl:block overflow-x-auto border border-gray-200 rounded">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[#0F172A] text-[#DFAC43] uppercase text-[10px] tracking-wider whitespace-nowrap">
+                    <tr className="bg-[#0F172A] text-gold uppercase text-[10px] tracking-wider whitespace-nowrap">
                       <th className="py-3 px-2.5 rounded-tl">Expense Detail</th>
                       <th className="py-3 px-2.5">Category</th>
                       <th className="py-3 px-2.5">Date</th>

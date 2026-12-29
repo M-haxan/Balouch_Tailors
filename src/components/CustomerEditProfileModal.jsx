@@ -154,7 +154,7 @@ const CustomerEditProfileModal = ({ customer, closeModal }) => {
             <button
               type="submit"
               disabled={isPending}
-              className="px-6 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-black rounded text-xs transition shadow"
+              className="px-6 py-2 bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] font-black rounded text-xs transition shadow"
             >
               {isPending ? 'Saving...' : 'Save Profile Changes'}
             </button>

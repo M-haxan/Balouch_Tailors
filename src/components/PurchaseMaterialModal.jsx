@@ -34,7 +34,7 @@ const PurchaseMaterialModal = ({ supplier, closeModal }) => {
         </button>
 
         <h3 className="text-lg font-black text-[#0F172A] uppercase tracking-wider mb-1 flex items-center gap-2">
-          <span className="w-1.5 h-3.5 bg-[#DFAC43] rounded-sm"></span>
+          <span className="w-1.5 h-3.5 bg-gold rounded-sm"></span>
           Goods Purchase Entry
         </h3>
         <p className="text-xs text-gray-500 mb-4">
@@ -89,7 +89,7 @@ const PurchaseMaterialModal = ({ supplier, closeModal }) => {
                 onClick={() => setForm({ ...form, paymentStatus: 'Unpaid' })}
                 className={`py-2.5 px-2 rounded font-bold text-xs transition border flex items-center justify-center gap-2 text-center cursor-pointer ${
                   form.paymentStatus === 'Unpaid'
-                    ? 'bg-amber-500 text-black border-amber-600 shadow-sm'
+                    ? 'bg-gold text-black border-gold shadow-sm'
                     : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-100'
                 }`}
               >
@@ -132,7 +132,7 @@ const PurchaseMaterialModal = ({ supplier, closeModal }) => {
           <button
             type="submit"
             disabled={isPending}
-            className="w-full bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-black p-3 rounded transition shadow-md mt-4"
+            className="w-full bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] font-black p-3 rounded transition shadow-md mt-4"
           >
             {isPending ? 'Logging Purchase...' : 'Save Purchase Entry'}
           </button>

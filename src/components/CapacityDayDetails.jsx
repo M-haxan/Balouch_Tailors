@@ -6,7 +6,7 @@ import Preloader from './Preloader';
 const OrderRow = ({ order, note, count, noteClass = 'text-gray-500' }) => (
   <Link
     to={`/admin/allorders?viewOrderId=${order._id}`}
-    className="flex justify-between items-center gap-2 border border-gray-200 hover:border-[#DFAC43] rounded p-2.5 text-xs"
+    className="flex justify-between items-center gap-2 border border-gray-200 hover:border-gold rounded p-2.5 text-xs"
   >
     <span className="min-w-0">
       <span className="block font-black text-gray-900 truncate">#BT-{order.orderNumber} • {order.customerName}</span>

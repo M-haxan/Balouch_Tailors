@@ -43,7 +43,7 @@ const CustomerMeasurementsTab = ({
               key={m.category}
               onClick={() => setSelectedCategory(m.category)}
               className={`px-3 sm:px-4 py-2 rounded text-xs font-black transition ${activeCategory.toLowerCase() === m.category.toLowerCase()
-                  ? 'bg-[#0F172A] text-[#DFAC43] shadow-sm'
+                  ? 'bg-[#0F172A] text-gold shadow-sm'
                   : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
                 }`}
             >
@@ -52,7 +52,7 @@ const CustomerMeasurementsTab = ({
           ))}
           <button
             onClick={openRecordModal}
-            className="px-3.5 sm:px-4 py-2 bg-[#DFAC43] hover:bg-[#0F172A] text-[#0F172A] hover:text-[#DFAC43] font-black text-xs rounded transition flex items-center gap-1.5 shadow-sm ml-auto sm:ml-2 whitespace-nowrap"
+            className="px-3.5 sm:px-4 py-2 bg-gold hover:bg-[#0F172A] text-[#0F172A] hover:text-gold font-black text-xs rounded transition flex items-center gap-1.5 shadow-sm ml-auto sm:ml-2 whitespace-nowrap"
           >
             <FiPlus /> Record New Size
           </button>
@@ -65,7 +65,7 @@ const CustomerMeasurementsTab = ({
           <p className="text-gray-600 font-bold text-sm">No measurements recorded for this customer yet.</p>
           <button
             onClick={openRecordModal}
-            className="mt-4 px-6 py-2.5 bg-[#0F172A] text-[#DFAC43] rounded font-black text-xs hover:bg-[#DFAC43] hover:text-[#0F172A] transition"
+            className="mt-4 px-6 py-2.5 bg-[#0F172A] text-gold rounded font-black text-xs hover:bg-gold hover:text-[#0F172A] transition"
           >
             + Add First Measurement
           </button>
@@ -96,7 +96,7 @@ const CustomerMeasurementsTab = ({
               </button>
               <button
                 onClick={() => openUpdateModal(currentMeas.category)}
-                className="flex-1 sm:flex-none justify-center px-4 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] text-xs font-black rounded border border-gray-200 transition flex items-center gap-1.5 shadow-sm whitespace-nowrap"
+                className="flex-1 sm:flex-none justify-center px-4 py-2 bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] text-xs font-black rounded border border-gray-200 transition flex items-center gap-1.5 shadow-sm whitespace-nowrap"
               >
                 <FiEdit /> Update Size
               </button>
@@ -108,7 +108,7 @@ const CustomerMeasurementsTab = ({
           <div className="hidden md:block border border-gray-200 rounded overflow-hidden shadow-2xs">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#0F172A] text-[#DFAC43] font-black uppercase text-[10px]">
+                <tr className="bg-[#0F172A] text-gold font-black uppercase text-[10px]">
                   <th className="p-3.5 w-16 text-center">#</th>
                   <th className="p-3.5">Measurement Parameter</th>
                   <th className="p-3.5 text-right pr-6">Size Value (Inches)</th>

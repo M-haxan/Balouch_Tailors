@@ -111,10 +111,10 @@ const WorkerOrderDeliveryModal = ({ order, worker = {}, closeModal, onDelivered 
         {/* Modal Header */}
         <div className="bg-[#0F172A] text-white p-4 sm:p-5 flex justify-between items-center">
           <div className="flex items-center gap-2.5">
-            <span className="w-1.5 h-6 bg-[#DFAC43] rounded-sm"></span>
+            <span className="w-1.5 h-6 bg-gold rounded-sm"></span>
             <div>
               <h3 className="text-base font-black text-white flex items-center gap-2">
-                <FiCheckCircle className="text-[#DFAC43]" /> Deliver Suit & Receive Payment
+                <FiCheckCircle className="text-gold" /> Deliver Suit & Receive Payment
               </h3>
               <p className="text-[11px] text-gray-400 font-medium">
                 Order #BT-{order.orderNumber} | Customer: <strong className="text-gray-200">{order.customer?.name || 'Customer'}</strong>
@@ -228,7 +228,7 @@ const WorkerOrderDeliveryModal = ({ order, worker = {}, closeModal, onDelivered 
                   value={billReceived}
                   onChange={(e) => setBillReceived(e.target.value)}
                   placeholder="0"
-                  className="w-full pl-12 pr-3 py-2 border-2 border-gray-300 focus:border-[#DFAC43] rounded text-base font-black outline-none font-sans text-gray-900 bg-white"
+                  className="w-full pl-12 pr-3 py-2 border-2 border-gray-300 focus:border-gold rounded text-base font-black outline-none font-sans text-gray-900 bg-white"
                 />
               </div>
             </div>
@@ -349,7 +349,7 @@ const WorkerOrderDeliveryModal = ({ order, worker = {}, closeModal, onDelivered 
             <button
               type="submit"
               disabled={isPending || loadingDues || selectedIds.length === 0}
-              className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] text-xs font-black px-5 py-2.5 rounded transition shadow flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] text-xs font-black px-5 py-2.5 rounded transition shadow flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               <FiCheckCircle /> {isPending ? 'Processing...' : 'Confirm Delivery'}
             </button>

@@ -5,7 +5,7 @@ import { showDate } from '../utils/capacity';
 import Preloader from './Preloader';
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const inputClass = 'w-full border-2 border-gray-200 focus:border-[#DFAC43] rounded p-2.5 outline-none text-sm font-bold text-gray-900 bg-white';
+const inputClass = 'w-full border-2 border-gray-200 focus:border-gold rounded p-2.5 outline-none text-sm font-bold text-gray-900 bg-white';
 const labelClass = 'block text-xs font-black text-gray-700 mb-1.5';
 
 const CapacityForm = ({ settings }) => {
@@ -32,7 +32,7 @@ const CapacityForm = ({ settings }) => {
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="border-b border-gray-100 pb-4">
         <h3 className="text-base sm:text-xl font-black text-gray-900 flex items-center gap-2">
-          <FiCalendar className="text-[#DFAC43]" /> Stitching Capacity
+          <FiCalendar className="text-gold" /> Stitching Capacity
         </h3>
         <p className="text-xs sm:text-sm text-gray-500 mt-1 font-medium">
           The booking calendar uses these numbers to show how many suits can still be taken for each date. Leave "Suits per day" empty to switch it off.
@@ -54,8 +54,8 @@ const CapacityForm = ({ settings }) => {
         <legend className={labelClass}>Weekly holiday</legend>
         <div className="flex flex-wrap gap-2">
           {WEEKDAYS.map((name, day) => (
-            <label key={day} className={`flex items-center gap-2 border rounded px-3 py-2 text-xs font-bold cursor-pointer ${form.weeklyOff.includes(day) ? 'bg-[#0F172A] text-[#DFAC43] border-[#0F172A]' : 'bg-white text-gray-700 border-gray-200'}`}>
-              <input type="checkbox" checked={form.weeklyOff.includes(day)} onChange={() => toggleDay(day)} className="accent-[#DFAC43]" />
+            <label key={day} className={`flex items-center gap-2 border rounded px-3 py-2 text-xs font-bold cursor-pointer ${form.weeklyOff.includes(day) ? 'bg-[#0F172A] text-gold border-[#0F172A]' : 'bg-white text-gray-700 border-gray-200'}`}>
+              <input type="checkbox" checked={form.weeklyOff.includes(day)} onChange={() => toggleDay(day)} className="accent-gold" />
               {name}
             </label>
           ))}
@@ -71,7 +71,7 @@ const CapacityForm = ({ settings }) => {
           <button
             type="button"
             onClick={() => set('specialDates', [...form.specialDates, { label: '', from: '', to: '', suitsPerDay: '' }])}
-            className="px-3 py-2 bg-amber-50 hover:bg-[#DFAC43] border border-amber-300 rounded text-xs font-black text-[#0F172A] flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-2 bg-amber-50 hover:bg-gold border border-amber-300 rounded text-xs font-black text-[#0F172A] flex items-center gap-1.5 cursor-pointer"
           >
             <FiPlus /> Add Dates
           </button>
@@ -118,7 +118,7 @@ const CapacityForm = ({ settings }) => {
       )}
 
       <div className="flex justify-end">
-        <button type="submit" disabled={isPending} className="px-6 py-3 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-black rounded text-sm flex items-center gap-2 disabled:opacity-50 cursor-pointer">
+        <button type="submit" disabled={isPending} className="px-6 py-3 bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] font-black rounded text-sm flex items-center gap-2 disabled:opacity-50 cursor-pointer">
           <FiSave /> {isPending ? 'Saving...' : 'Save Capacity'}
         </button>
       </div>

@@ -27,13 +27,13 @@ const AdminCapacity = () => {
       <div className="bg-white rounded shadow-sm border border-gray-200 p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-lg sm:text-2xl font-black text-gray-900 flex items-center gap-2">
-            <FiCalendar className="text-[#DFAC43]" /> {t('capacity.title')}
+            <FiCalendar className="text-gold" /> {t('capacity.title')}
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 mt-1 font-medium">{t('capacity.subtitle')}</p>
         </div>
         <Link
           to="/admin/settings?tab=capacity"
-          className="self-start shrink-0 whitespace-nowrap px-4 py-2.5 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-black rounded text-xs flex items-center gap-2"
+          className="self-start shrink-0 whitespace-nowrap px-4 py-2.5 bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] font-black rounded text-xs flex items-center gap-2"
         >
           <FiSettings /> {t('capacity.setCapacity')}
         </Link>

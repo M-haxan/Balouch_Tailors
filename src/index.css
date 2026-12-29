@@ -2,6 +2,12 @@
 
 @theme {
   --color-primary: #1a202c;
+
+  /* The one golden colour of the whole project: use the classes text-gold, bg-gold, border-gold...
+     Change it here (and in the index.html splash, which shows before this file loads). */
+  --color-gold: #DFAC43;
+  --color-gold-dark: #C99832;  /* hover */
+  --color-gold-light: #F5D77F; /* end of gradients */
 }
 
 /* Toast messages use the same square corners as the rest of the app */

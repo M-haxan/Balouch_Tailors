@@ -62,13 +62,13 @@ const Offers = () => {
         <section className="py-24 bg-[#F9F9F9] relative" id="services">
             <div className="container mx-auto px-4 max-w-7xl">
                 <div className="text-center mb-20">
-                    <span className="text-[#D4AF37] text-sm font-semibold tracking-[0.2em] uppercase mb-4 block">
+                    <span className="text-gold text-sm font-semibold tracking-[0.2em] uppercase mb-4 block">
                         Our Expertise
                     </span>
                     <h2 className="text-4xl md:text-5xl font-bold text-gray-900 font-serif">
                         What we offer our Clients
                     </h2>
-                    <div className="w-24 h-1 bg-gradient-to-r from-[#D4AF37] to-[#f4d160] mx-auto mt-8 rounded"></div>
+                    <div className="w-24 h-1 bg-gradient-to-r from-gold to-gold-light mx-auto mt-8 rounded"></div>
                 </div>
                 
                 {isLoading && offers.length === 0 ? (
@@ -80,7 +80,7 @@ const Offers = () => {
                             return (
                                 <div 
                                     key={offer._id || offer.id} 
-                                    className="group bg-white rounded overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_10px_40px_rgba(212,175,55,0.15)] transition-all duration-500 flex flex-col h-full border border-gray-100 hover:border-[#D4AF37]/30 hover:-translate-y-2"
+                                    className="group bg-white rounded overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_10px_40px_rgba(223,172,67,0.15)] transition-all duration-500 flex flex-col h-full border border-gray-100 hover:border-gold/30 hover:-translate-y-2"
                                 >
                                     <div className="relative h-80 overflow-hidden bg-gray-100">
                                         <img 
@@ -92,7 +92,7 @@ const Offers = () => {
                                     </div>
                                     
                                     <div className="p-8 md:p-10 flex flex-col flex-grow relative bg-white">
-                                        <h3 className="text-2xl font-bold mb-4 text-gray-900 group-hover:text-[#D4AF37] transition-colors duration-300 font-serif">
+                                        <h3 className="text-2xl font-bold mb-4 text-gray-900 group-hover:text-gold transition-colors duration-300 font-serif">
                                             {offer.title}
                                         </h3>
                                         <p className="text-gray-600 mb-8 leading-relaxed flex-grow font-light">
@@ -102,10 +102,10 @@ const Offers = () => {
                                         <div className="mt-auto">
                                             <button 
                                                 onClick={() => setSelectedOffer(offer)}
-                                                className="inline-flex items-center text-gray-900 font-semibold uppercase text-sm tracking-widest hover:text-[#D4AF37] transition-colors group/link focus:outline-none cursor-pointer"
+                                                className="inline-flex items-center text-gray-900 font-semibold uppercase text-sm tracking-widest hover:text-gold transition-colors group/link focus:outline-none cursor-pointer"
                                             >
                                                 Learn More 
-                                                <span className="ml-2 transform group-hover/link:translate-x-2 transition-transform duration-300 text-[#D4AF37]">
+                                                <span className="ml-2 transform group-hover/link:translate-x-2 transition-transform duration-300 text-gold">
                                                     &rarr;
                                                 </span>
                                             </button>
@@ -149,7 +149,7 @@ const Offers = () => {
                         </div>
                         
                         <div className="md:w-1/2 p-6 sm:p-8 md:p-10 flex flex-col overflow-y-auto">
-                            <span className="text-[#D4AF37] text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2 block">
+                            <span className="text-gold text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2 block">
                                 Service Details
                             </span>
                             <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 font-serif mb-4 leading-tight">
@@ -165,7 +165,7 @@ const Offers = () => {
                                     <ul className="space-y-3 mb-8 flex-grow">
                                         {selectedOffer.details.map((detail, idx) => (
                                             <li key={idx} className="flex items-start">
-                                                <svg className="w-5 h-5 text-[#D4AF37] mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <svg className="w-5 h-5 text-gold mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                                                 </svg>
                                                 <span className="text-gray-600 text-sm sm:text-base leading-relaxed">{detail}</span>

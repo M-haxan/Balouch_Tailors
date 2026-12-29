@@ -68,7 +68,7 @@ const SectionNav = ({ sections, className = '' }) => {
           aria-current={active === section.id}
           onClick={() => goTo(section.id)}
           className={`flex-1 px-3 py-2 rounded text-xs font-black whitespace-nowrap transition cursor-pointer ${
-            active === section.id ? 'bg-[#0F172A] text-[#DFAC43]' : 'text-gray-600 hover:bg-gray-100 hover:text-black'
+            active === section.id ? 'bg-[#0F172A] text-gold' : 'text-gray-600 hover:bg-gray-100 hover:text-black'
           }`}
         >
           {section.label}

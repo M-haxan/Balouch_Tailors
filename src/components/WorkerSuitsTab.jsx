@@ -48,7 +48,7 @@ const WorkerSuitsTab = ({
                 {currentSuits.map((item, idx) => (
                   <tr key={idx} className="hover:bg-gray-50 transition">
                     <td data-label="Order / Suit ID" className="p-3 whitespace-nowrap">
-                      <span className="bg-[#0F172A] text-[#DFAC43] font-mono text-[10px] font-black px-2 py-0.5 rounded">
+                      <span className="bg-[#0F172A] text-gold font-mono text-[10px] font-black px-2 py-0.5 rounded">
                         {item.suitNumber || `BT-${item.orderNumber}-${item.suitIndex || 1}`}
                       </span>
                     </td>
@@ -70,7 +70,7 @@ const WorkerSuitsTab = ({
                         <button
                           type="button"
                           onClick={() => setSelectedSuitForSpecs(item)}
-                          className="bg-gray-100 hover:bg-[#0F172A] text-gray-800 hover:text-[#DFAC43] text-xs font-black px-3 py-1.5 rounded transition flex items-center gap-1 border border-gray-200 cursor-pointer"
+                          className="bg-gray-100 hover:bg-[#0F172A] text-gray-800 hover:text-gold text-xs font-black px-3 py-1.5 rounded transition flex items-center gap-1 border border-gray-200 cursor-pointer"
                         >
                           <FiFileText /> Measurements & Specs
                         </button>
@@ -78,7 +78,7 @@ const WorkerSuitsTab = ({
                           type="button"
                           onClick={() => handleSubmitForQC(item.orderId, item.suitId)}
                           disabled={isSubmitting}
-                          className="bg-black hover:bg-[#DFAC43] hover:text-[#0F172A] text-white text-xs font-black px-3.5 py-1.5 rounded transition shadow-xs flex items-center gap-1 cursor-pointer"
+                          className="bg-black hover:bg-gold hover:text-[#0F172A] text-white text-xs font-black px-3.5 py-1.5 rounded transition shadow-xs flex items-center gap-1 cursor-pointer"
                         >
                           <FiCheckCircle /> Submit QC
                         </button>
@@ -102,7 +102,7 @@ const WorkerSuitsTab = ({
       {activeTab === 'inspection' && (
         currentSuits.length === 0 ? (
           <div className="text-center py-16 bg-white border border-gray-200 rounded shadow-sm">
-            <FiClock className="text-4xl text-amber-400 mx-auto mb-2" />
+            <FiClock className="text-4xl text-gold mx-auto mb-2" />
             <p className="text-gray-500 font-bold text-sm">
               {searchTerm ? 'No suits under QC matched your search.' : 'No suits currently under Admin Inspection.'}
             </p>
@@ -124,7 +124,7 @@ const WorkerSuitsTab = ({
                 {currentSuits.map((item, idx) => (
                   <tr key={idx} className="hover:bg-gray-50 transition">
                     <td data-label="Order / Suit ID" className="p-3 whitespace-nowrap">
-                      <span className="bg-[#0F172A] text-[#DFAC43] font-mono text-[10px] font-black px-2 py-0.5 rounded">
+                      <span className="bg-[#0F172A] text-gold font-mono text-[10px] font-black px-2 py-0.5 rounded">
                         {item.suitNumber || `BT-${item.orderNumber}-${item.suitIndex || 1}`}
                       </span>
                     </td>
@@ -147,7 +147,7 @@ const WorkerSuitsTab = ({
                       <button
                         type="button"
                         onClick={() => setSelectedSuitForSpecs(item)}
-                        className="bg-gray-100 hover:bg-[#0F172A] text-gray-800 hover:text-[#DFAC43] text-xs font-black px-3 py-1.5 rounded transition flex items-center gap-1 border border-gray-200 cursor-pointer mx-auto"
+                        className="bg-gray-100 hover:bg-[#0F172A] text-gray-800 hover:text-gold text-xs font-black px-3 py-1.5 rounded transition flex items-center gap-1 border border-gray-200 cursor-pointer mx-auto"
                       >
                         <FiFileText /> Measurements & Specs
                       </button>
@@ -189,7 +189,7 @@ const WorkerSuitsTab = ({
                 {currentSuits.map((item, idx) => (
                   <tr key={idx} className="hover:bg-gray-50 transition">
                     <td data-label="Order / Suit ID" className="p-3 whitespace-nowrap">
-                      <span className="bg-[#0F172A] text-[#DFAC43] font-mono text-[10px] font-black px-2 py-0.5 rounded">
+                      <span className="bg-[#0F172A] text-gold font-mono text-[10px] font-black px-2 py-0.5 rounded">
                         {item.suitNumber || `BT-${item.orderNumber}-${item.suitIndex || 1}`}
                       </span>
                     </td>
@@ -207,7 +207,7 @@ const WorkerSuitsTab = ({
                         <button
                           type="button"
                           onClick={() => setSelectedSuitForSpecs(item)}
-                          className="bg-gray-100 hover:bg-[#0F172A] text-gray-800 hover:text-[#DFAC43] text-xs font-black px-3 py-1.5 rounded transition flex items-center gap-1 border border-gray-200 cursor-pointer"
+                          className="bg-gray-100 hover:bg-[#0F172A] text-gray-800 hover:text-gold text-xs font-black px-3 py-1.5 rounded transition flex items-center gap-1 border border-gray-200 cursor-pointer"
                         >
                           <FiFileText /> Measurements
                         </button>
@@ -258,7 +258,7 @@ const WorkerSuitsTab = ({
                 {currentSuits.map((item, idx) => (
                   <tr key={idx} className="hover:bg-gray-50 transition">
                     <td data-label="Order / Suit ID" className="p-3 whitespace-nowrap">
-                      <span className="bg-[#0F172A] text-[#DFAC43] font-mono text-[10px] font-black px-2 py-0.5 rounded">
+                      <span className="bg-[#0F172A] text-gold font-mono text-[10px] font-black px-2 py-0.5 rounded">
                         {item.suitNumber || `BT-${item.orderNumber}-${item.suitIndex || 1}`}
                       </span>
                     </td>

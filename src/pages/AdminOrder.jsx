@@ -652,7 +652,7 @@ const CreateOrder = () => {
             </button>
             <div>
               <h2 className="text-lg sm:text-2xl font-black text-gray-900 tracking-tight flex items-center gap-2">
-                <span className="w-2 h-4 sm:h-5 bg-[#DFAC43] rounded inline-block"></span>
+                <span className="w-2 h-4 sm:h-5 bg-gold rounded inline-block"></span>
                 {isEditMode 
                   ? `Edit Order #BT-${existingOrder?.orderNumber || ''}` 
                   : (isWorker ? 'Karigar Order Booking' : 'Create New Order')}
@@ -666,7 +666,7 @@ const CreateOrder = () => {
           </div>
           <div className="flex items-center shrink-0 whitespace-nowrap gap-1.5 sm:gap-2 text-xs font-bold text-gray-700 bg-white px-2.5 sm:px-3 py-1.5 rounded border border-gray-200 shadow-sm self-start sm:self-auto">
             <span>Garment Items:</span>
-            <span className="bg-[#0F172A] text-[#DFAC43] px-2 py-0.5 rounded font-black">
+            <span className="bg-[#0F172A] text-gold px-2 py-0.5 rounded font-black">
               {suits.length} {suits.length === 1 ? 'Suit' : 'Suits'}
             </span>
           </div>

@@ -67,13 +67,13 @@ const Catalogue = () => {
         
         {/* SECTION HEADER (same as "What we offer") */}
         <div className="text-center mb-12">
-          <span className="text-[#D4AF37] text-sm font-semibold tracking-[0.2em] uppercase mb-4 block">
+          <span className="text-gold text-sm font-semibold tracking-[0.2em] uppercase mb-4 block">
             Exclusive Stitched Collections
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 font-serif">
             Design Catalogue
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-[#D4AF37] to-[#f4d160] mx-auto mt-8 mb-12 rounded"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-gold to-gold-light mx-auto mt-8 mb-12 rounded"></div>
 
           {/* 3 CATEGORY SWITCHER TABS (EACH TAB IN A SEPARATE ROW ON SMALL SCREENS / SIDE-BY-SIDE ON DESKTOP) */}
           <div className="w-full max-w-sm md:max-w-2xl mx-auto p-2 md:p-1.5 bg-gray-200/80 backdrop-blur-sm rounded border border-gray-300 shadow-inner">
@@ -91,14 +91,14 @@ const Catalogue = () => {
                     }}
                     className={`w-full py-2.5 px-4 rounded text-xs md:text-sm font-black uppercase tracking-wider transition-all duration-200 flex items-center justify-between md:justify-center gap-2 cursor-pointer ${
                       isActive
-                        ? 'bg-[#0F172A] text-[#DFAC43] shadow-md ring-1 ring-[#DFAC43]/40'
+                        ? 'bg-[#0F172A] text-gold shadow-md ring-1 ring-gold/40'
                         : 'bg-white/60 md:bg-transparent text-gray-700 hover:text-black hover:bg-white'
                     }`}
                   >
                     <span>{category}</span>
                     {count > 0 && (
                       <span className={`text-[10px] md:text-[11px] px-2 py-0.5 rounded font-bold shrink-0 ${
-                        isActive ? 'bg-[#DFAC43] text-black' : 'bg-gray-300 text-gray-700'
+                        isActive ? 'bg-gold text-black' : 'bg-gray-300 text-gray-700'
                       }`}>
                         {count}
                       </span>
@@ -118,7 +118,7 @@ const Catalogue = () => {
             </span>
             <button
               onClick={() => setSliderIndex(0)}
-              className="w-full sm:w-auto bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-black px-3.5 py-1.5 rounded transition font-black flex items-center justify-center gap-1.5 shadow-sm text-xs cursor-pointer"
+              className="w-full sm:w-auto bg-[#0F172A] hover:bg-gold text-white hover:text-black px-3.5 py-1.5 rounded transition font-black flex items-center justify-center gap-1.5 shadow-sm text-xs cursor-pointer"
             >
               <FiMaximize2 className="text-sm" />
               <span>Open Slider View</span>
@@ -157,7 +157,7 @@ const Catalogue = () => {
                     <div
                       key={item._id || index}
                       onClick={() => setSliderIndex(index)}
-                      className="group cursor-pointer bg-white rounded overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_10px_40px_rgba(212,175,55,0.15)] transition-all duration-500 flex flex-col h-full border border-gray-100 hover:border-[#D4AF37]/30 hover:-translate-y-2"
+                      className="group cursor-pointer bg-white rounded overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_10px_40px_rgba(223,172,67,0.15)] transition-all duration-500 flex flex-col h-full border border-gray-100 hover:border-gold/30 hover:-translate-y-2"
                     >
                       <div className="relative h-80 overflow-hidden bg-gray-100">
                         <img
@@ -170,7 +170,7 @@ const Catalogue = () => {
                       </div>
 
                       <div className="p-8 md:p-10 flex flex-col flex-grow relative bg-white">
-                        <h3 className="text-2xl font-bold mb-4 text-gray-900 group-hover:text-[#D4AF37] transition-colors duration-300 font-serif break-words">
+                        <h3 className="text-2xl font-bold mb-4 text-gray-900 group-hover:text-gold transition-colors duration-300 font-serif break-words">
                           {volTitle}
                         </h3>
                         {item.detail && (
@@ -181,10 +181,10 @@ const Catalogue = () => {
                           {/* The click goes up to the card, which opens the slider */}
                           <button
                             type="button"
-                            className="inline-flex items-center text-gray-900 font-semibold uppercase text-sm tracking-widest hover:text-[#D4AF37] transition-colors group/link cursor-pointer"
+                            className="inline-flex items-center text-gray-900 font-semibold uppercase text-sm tracking-widest hover:text-gold transition-colors group/link cursor-pointer"
                           >
                             View Design
-                            <span className="ml-2 transform group-hover/link:translate-x-2 transition-transform duration-300 text-[#D4AF37]">
+                            <span className="ml-2 transform group-hover/link:translate-x-2 transition-transform duration-300 text-gold">
                               &rarr;
                             </span>
                           </button>
@@ -217,7 +217,7 @@ const Catalogue = () => {
                     if (showAll) document.getElementById('catalogue')?.scrollIntoView();
                     setShowAll(!showAll);
                   }}
-                  className="bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-bold uppercase text-sm tracking-widest px-10 py-4 rounded shadow-md transition-colors duration-300 cursor-pointer"
+                  className="bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] font-bold uppercase text-sm tracking-widest px-10 py-4 rounded shadow-md transition-colors duration-300 cursor-pointer"
                 >
                   {showAll ? 'View Less' : `View More (${activeData.length - FIRST_DESIGNS})`}
                 </button>
@@ -240,7 +240,7 @@ const Catalogue = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3">
-              <span className="bg-[#DFAC43] text-black text-xs font-black px-2.5 py-0.5 rounded uppercase">
+              <span className="bg-gold text-black text-xs font-black px-2.5 py-0.5 rounded uppercase">
                 {activeTab}
               </span>
               <span className="text-sm sm:text-base font-black tracking-wide text-white">
@@ -269,7 +269,7 @@ const Catalogue = () => {
             {activeData.length > 1 && (
               <button
                 onClick={() => setSliderIndex((prev) => (prev - 1 + activeData.length) % activeData.length)}
-                className="absolute left-1 sm:left-2 z-30 bg-black/70 hover:bg-[#DFAC43] text-white hover:text-black p-2.5 sm:p-3.5 rounded backdrop-blur-sm transition-all shadow-xl"
+                className="absolute left-1 sm:left-2 z-30 bg-black/70 hover:bg-gold text-white hover:text-black p-2.5 sm:p-3.5 rounded backdrop-blur-sm transition-all shadow-xl"
                 aria-label="Previous Design"
               >
                 <AiOutlineLeft className="text-lg sm:text-2xl" />
@@ -290,7 +290,7 @@ const Catalogue = () => {
             {activeData.length > 1 && (
               <button
                 onClick={() => setSliderIndex((prev) => (prev + 1) % activeData.length)}
-                className="absolute right-1 sm:right-2 z-30 bg-black/70 hover:bg-[#DFAC43] text-white hover:text-black p-2.5 sm:p-3.5 rounded backdrop-blur-sm transition-all shadow-xl"
+                className="absolute right-1 sm:right-2 z-30 bg-black/70 hover:bg-gold text-white hover:text-black p-2.5 sm:p-3.5 rounded backdrop-blur-sm transition-all shadow-xl"
                 aria-label="Next Design"
               >
                 <AiOutlineRight className="text-lg sm:text-2xl" />
@@ -323,7 +323,7 @@ const Catalogue = () => {
                     onClick={() => setSliderIndex(idx)}
                     className={`relative w-10 h-12 sm:w-12 sm:h-14 rounded overflow-hidden shrink-0 border-2 transition-all ${
                       sliderIndex === idx 
-                        ? 'border-[#DFAC43] scale-110 shadow-md' 
+                        ? 'border-gold scale-110 shadow-md' 
                         : 'border-transparent opacity-40 hover:opacity-100'
                     }`}
                   >

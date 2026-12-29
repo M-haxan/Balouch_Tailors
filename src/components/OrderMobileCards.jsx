@@ -34,7 +34,7 @@ const OrderMobileCards = ({
           <div
             key={order._id}
             className={`bg-white rounded border border-gray-200 shadow-2xs p-3.5 space-y-3 transition hover:border-gray-300 ${
-              hasPendingQC ? 'bg-amber-50/30 ring-1 ring-[#DFAC43]/40' : ''
+              hasPendingQC ? 'bg-amber-50/30 ring-1 ring-gold/40' : ''
             }`}
           >
             {/* Header: Order #, Dates & Status Dropdown */}
@@ -76,7 +76,7 @@ const OrderMobileCards = ({
                 </span>
                 <div><PartlyDeliveredBadge order={order} /></div>
                 {hasPendingQC && (
-                  <span className="block bg-[#DFAC43] text-[#0F172A] text-[9px] font-black px-1.5 py-0.5 rounded uppercase">
+                  <span className="block bg-gold text-[#0F172A] text-[9px] font-black px-1.5 py-0.5 rounded uppercase">
                     Needs QC Pass
                   </span>
                 )}
@@ -132,7 +132,7 @@ const OrderMobileCards = ({
                   className={`flex-1 py-2 font-black rounded text-xs transition shadow-2xs flex items-center justify-center gap-1 ${
                     order.orderStatus === 'Cancelled'
                       ? 'bg-gray-100 text-gray-400 cursor-not-allowed opacity-60'
-                      : 'bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] cursor-pointer'
+                      : 'bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] cursor-pointer'
                   }`}
                   title={order.orderStatus === 'Cancelled' ? 'Cancelled order cannot be delivered' : 'Deliver Suit & Receive Payment'}
                 >
@@ -144,7 +144,7 @@ const OrderMobileCards = ({
                 onClick={() => handleOpenViewOrder(order)}
                 className={`flex-1 py-2 rounded text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer ${
                   hasPendingQC 
-                    ? 'bg-[#DFAC43] text-[#0F172A] ring-1 ring-[#DFAC43]' 
+                    ? 'bg-gold text-[#0F172A] ring-1 ring-gold' 
                     : 'bg-gray-100 hover:bg-gray-200 text-gray-800'
                 }`}
               >
@@ -158,7 +158,7 @@ const OrderMobileCards = ({
                 className={`p-2 rounded transition border shrink-0 ${
                   order.orderStatus === 'Cancelled'
                     ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-60'
-                    : 'bg-gray-100 hover:bg-[#0F172A] text-gray-700 hover:text-[#DFAC43] border-gray-200 cursor-pointer'
+                    : 'bg-gray-100 hover:bg-[#0F172A] text-gray-700 hover:text-gold border-gray-200 cursor-pointer'
                 }`}
                 title={order.orderStatus === 'Cancelled' ? 'Cancelled order invoice cannot be printed' : 'Print Invoice'}
               >

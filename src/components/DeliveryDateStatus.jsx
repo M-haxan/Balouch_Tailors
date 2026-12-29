@@ -19,7 +19,7 @@ const DeliveryDateStatus = ({ date, units, excludeOrderId, needsRoom, isWorker, 
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="w-full h-9 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded text-xs font-bold text-[#DFAC43] flex items-center justify-center gap-2 cursor-pointer"
+        className="w-full h-9 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded text-xs font-bold text-gold flex items-center justify-center gap-2 cursor-pointer"
       >
         <FiCalendar /> See available dates
       </button>
@@ -38,7 +38,7 @@ const DeliveryDateStatus = ({ date, units, excludeOrderId, needsRoom, isWorker, 
             {free < 1 ? `${showDate(date)} is full.` : `Only ${free} more suit(s) can be taken for ${showDate(date)}; this order counts as ${units}.`}
           </p>
           {check.nextDate && (
-            <button type="button" onClick={() => onPick(check.nextDate)} className="underline text-[#DFAC43] cursor-pointer">
+            <button type="button" onClick={() => onPick(check.nextDate)} className="underline text-gold cursor-pointer">
               Use the next available date: {showDate(check.nextDate)}
             </button>
           )}
@@ -47,13 +47,13 @@ const DeliveryDateStatus = ({ date, units, excludeOrderId, needsRoom, isWorker, 
           ) : (
             // required: the browser does not submit the form until it is ticked
             <label key={date} className="flex items-center gap-2 cursor-pointer text-white">
-              <input type="checkbox" required className="w-4 h-4 accent-[#DFAC43]" /> Book on this date anyway
+              <input type="checkbox" required className="w-4 h-4 accent-gold" /> Book on this date anyway
             </label>
           )}
         </div>
       )}
-      {check?.closed && <p className="text-[11px] font-bold text-amber-300">Note: this day is marked as a holiday.</p>}
-      {check?.past && <p className="text-[11px] font-bold text-amber-300">Note: this date has already passed.</p>}
+      {check?.closed && <p className="text-[11px] font-bold text-gold">Note: this day is marked as a holiday.</p>}
+      {check?.past && <p className="text-[11px] font-bold text-gold">Note: this date has already passed.</p>}
 
       {isOpen && (
         <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/60 backdrop-blur-sm p-2 sm:p-4">

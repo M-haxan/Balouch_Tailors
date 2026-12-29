@@ -22,7 +22,7 @@ const FamilyMemberFormModal = ({ head, onAdded, closeModal }) => {
       <div className="bg-white rounded shadow-2xl w-full max-w-md border border-gray-200">
         <div className="flex justify-between items-center p-4 border-b border-gray-100 bg-gray-50">
           <h2 className="text-base font-black text-gray-900 flex items-center gap-2">
-            <FiUserPlus className="text-[#DFAC43]" /> Add Family Member
+            <FiUserPlus className="text-gold" /> Add Family Member
           </h2>
           <button type="button" onClick={closeModal} className="p-2 text-gray-400 hover:text-black" aria-label="Close"><FiX /></button>
         </div>
@@ -46,7 +46,7 @@ const FamilyMemberFormModal = ({ head, onAdded, closeModal }) => {
           </label>
           <div className="flex justify-end gap-2 pt-3 border-t border-gray-100">
             <button type="button" onClick={closeModal} className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded text-xs">Cancel</button>
-            <button type="submit" disabled={isPending} className="px-5 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-black rounded text-xs disabled:opacity-50">
+            <button type="submit" disabled={isPending} className="px-5 py-2 bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] font-black rounded text-xs disabled:opacity-50">
               {isPending ? 'Saving...' : 'Save & Add Sizes'}
             </button>
           </div>

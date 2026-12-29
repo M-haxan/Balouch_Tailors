@@ -30,7 +30,7 @@ const OrderGarmentsSection = ({
     <div className="bg-white p-3.5 sm:p-5 rounded border border-gray-200 shadow-sm">
       <div className="flex items-center justify-between mb-3.5 sm:mb-4 pb-2 border-b border-gray-100">
         <h3 className="text-xs sm:text-sm font-black text-gray-900 uppercase tracking-wider flex items-center gap-1.5 sm:gap-2">
-          <span className="w-5 h-5 rounded bg-amber-100 text-[#DFAC43] flex items-center justify-center text-xs">
+          <span className="w-5 h-5 rounded bg-amber-100 text-gold flex items-center justify-center text-xs">
             <FiScissors />
           </span>
           2. Garments & Customizations
@@ -96,7 +96,7 @@ const OrderGarmentsSection = ({
                     placeholder="e.g. Shalwar Length Alteration"
                     value={alt.description}
                     onChange={(e) => handleAlterationChange(index, 'description', e.target.value)}
-                    className="w-full h-10 px-3 border border-gray-300 focus:border-[#DFAC43] rounded text-xs font-medium bg-white outline-none"
+                    className="w-full h-10 px-3 border border-gray-300 focus:border-gold rounded text-xs font-medium bg-white outline-none"
                   />
                 </div>
                 {wearers.length > 0 && (
@@ -105,7 +105,7 @@ const OrderGarmentsSection = ({
                     <select
                       value={alt.wearer || ''}
                       onChange={(e) => handleAlterationChange(index, 'wearer', e.target.value)}
-                      className="w-full h-10 px-3 border border-gray-300 focus:border-[#DFAC43] rounded text-xs sm:text-sm font-medium bg-white outline-none"
+                      className="w-full h-10 px-3 border border-gray-300 focus:border-gold rounded text-xs sm:text-sm font-medium bg-white outline-none"
                     >
                       <option value="">{selectedCustomer?.name || 'Customer'} (Self)</option>
                       {wearers.map(w => (
@@ -121,7 +121,7 @@ const OrderGarmentsSection = ({
                     placeholder="0"
                     value={alt.price}
                     onChange={(e) => handleAlterationChange(index, 'price', e.target.value)}
-                    className="w-full h-10 px-3 border border-gray-300 focus:border-[#DFAC43] rounded text-xs font-bold bg-white outline-none"
+                    className="w-full h-10 px-3 border border-gray-300 focus:border-gold rounded text-xs font-bold bg-white outline-none"
                   />
                 </div>
               </div>
@@ -135,7 +135,7 @@ const OrderGarmentsSection = ({
         <button
           type="button"
           onClick={handleAddSuit}
-          className="w-full sm:w-auto min-h-[42px] py-2 px-3.5 sm:px-4 bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-black rounded transition text-xs flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+          className="w-full sm:w-auto min-h-[42px] py-2 px-3.5 sm:px-4 bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] font-black rounded transition text-xs flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
         >
           <FiPlus className="text-sm shrink-0" />
           <span>Add Blank Suit</span>
@@ -145,7 +145,7 @@ const OrderGarmentsSection = ({
           <button
             type="button"
             onClick={() => handleAddSuitCopy(suits.length - 1)}
-            className="w-full sm:w-auto min-h-[42px] py-2 px-3.5 sm:px-4 bg-[#DFAC43] hover:bg-amber-500 text-[#0F172A] font-black rounded transition text-xs flex items-center justify-center gap-1.5 shadow-sm cursor-pointer text-center"
+            className="w-full sm:w-auto min-h-[42px] py-2 px-3.5 sm:px-4 bg-gold hover:bg-gold-dark text-[#0F172A] font-black rounded transition text-xs flex items-center justify-center gap-1.5 shadow-sm cursor-pointer text-center"
             title="Add new suit pre-filled with the same specifications and styling"
           >
             <FiCopy className="text-sm shrink-0" />

@@ -11,7 +11,7 @@ const Hero = () => {
             {/* Background Image with Gradient Overlay */}
             <div 
                 className="absolute inset-0 bg-cover bg-[position:75%_center] md:bg-center" 
-                style={{ backgroundImage: 'url(/assets/img/hero/h1_hero.jpeg)' }}
+                style={{ backgroundImage: 'url(/assets/img/hero/h1_hero_hd.webp)' }}
             >
                 {/* Gradient overlay for perfect text readability while showing image */}
                 <div className="absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r from-gray-950/95 via-gray-900/80 md:via-gray-900/80 to-gray-900/40 md:to-transparent"></div>
@@ -20,12 +20,12 @@ const Hero = () => {
             
             <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center pt-20 pb-16 md:py-0">
                 <div className="max-w-3xl">
-                    <span className="block text-[#D4AF37] font-bold tracking-[0.3em] uppercase mb-4 text-xs sm:text-sm md:text-base animate-fade-in-up">
+                    <span className="block text-gold font-bold tracking-[0.3em] uppercase mb-4 text-xs sm:text-sm md:text-base animate-fade-in-up">
                         Welcome to {shopName}
                     </span>
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
                         Wear Your <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] to-yellow-200">
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-gold-light">
                             Confidence.
                         </span>
                     </h1>

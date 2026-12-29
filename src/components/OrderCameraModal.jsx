@@ -14,7 +14,7 @@ const OrderCameraModal = ({
     <div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-3 sm:p-4">
       <div className="bg-[#0F172A] border border-gray-800 text-white rounded p-3 sm:p-4 max-w-lg w-full space-y-3 shadow-xl">
         <div className="flex items-center justify-between pb-2 border-b border-gray-800">
-          <h4 className="text-xs sm:text-sm font-bold text-[#DFAC43] flex items-center gap-2">
+          <h4 className="text-xs sm:text-sm font-bold text-gold flex items-center gap-2">
             <FiCamera /> Capture Fabric Sample (Suit #{cameraSuitIndex + 1})
           </h4>
           <button
@@ -46,7 +46,7 @@ const OrderCameraModal = ({
           <button
             type="button"
             onClick={capturePhoto}
-            className="h-10 px-4 sm:px-5 bg-[#DFAC43] hover:bg-white text-[#0F172A] rounded text-xs font-black transition flex items-center gap-1.5 sm:gap-2"
+            className="h-10 px-4 sm:px-5 bg-gold hover:bg-white text-[#0F172A] rounded text-xs font-black transition flex items-center gap-1.5 sm:gap-2"
           >
             <FiCamera /> Capture Snapshot
           </button>

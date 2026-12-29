@@ -143,7 +143,7 @@ const Allorders = () => {
       <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center border-b border-gray-100 pb-5 mb-4 gap-4">
         <div className="w-full xl:w-auto">
           <h2 className="text-xl sm:text-2xl font-black text-black flex items-center gap-2">
-            <FiBox className="text-[#D4AF37] shrink-0" /> <span>{t('orders.title')}</span>
+            <FiBox className="text-gold shrink-0" /> <span>{t('orders.title')}</span>
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 mt-1 font-medium">{t('orders.subtitle')}</p>
         </div>
@@ -208,15 +208,15 @@ const Allorders = () => {
               }`}
             >
               <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
-                <Icon className={`shrink-0 text-xs sm:text-sm ${isActive ? 'text-[#DFAC43]' : tab.isAlert ? 'text-amber-600' : 'text-gray-500'}`} />
+                <Icon className={`shrink-0 text-xs sm:text-sm ${isActive ? 'text-gold' : tab.isAlert ? 'text-amber-600' : 'text-gray-500'}`} />
                 <span className="truncate">{tab.label}</span>
               </div>
               {tab.count !== undefined && (
                 <span className={`px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold shrink-0 ${
                   isActive 
-                    ? 'bg-[#DFAC43] text-[#0F172A]' 
+                    ? 'bg-gold text-[#0F172A]' 
                     : tab.isAlert
-                    ? 'bg-amber-400 text-black'
+                    ? 'bg-gold text-black'
                     : 'bg-white text-gray-700 shadow-2xs'
                 }`}>
                   {tab.count}

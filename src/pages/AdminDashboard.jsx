@@ -158,7 +158,7 @@ const AdminDashboard = () => {
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-5 sm:gap-6">
           <div className="w-full xl:w-auto">
             <div className="flex items-center gap-2 mb-2">
-              <span className="w-2 h-2 rounded bg-[#DFAC43] animate-pulse"></span>
+              <span className="w-2 h-2 rounded bg-gold animate-pulse"></span>
               <span className="text-[11px] sm:text-xs text-gray-400 font-medium">
                 {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
               </span>
@@ -175,7 +175,7 @@ const AdminDashboard = () => {
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2 w-full xl:w-auto shrink-0">
             <button
               onClick={() => navigate('/admin/customers')}
-              className="min-h-[40px] sm:min-h-[44px] py-2 bg-[#DFAC43] hover:bg-white text-[#0F172A] font-black px-2 sm:px-3 rounded text-[11px] sm:text-xs transition shadow-md flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="min-h-[40px] sm:min-h-[44px] py-2 bg-gold hover:bg-white text-[#0F172A] font-black px-2 sm:px-3 rounded text-[11px] sm:text-xs transition shadow-md flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <FiPlus className="text-xs sm:text-sm shrink-0" /> 
               <span>{t('dashboard.bookNewOrder')}</span>
@@ -184,7 +184,7 @@ const AdminDashboard = () => {
               onClick={() => navigate('/admin/allorders?status=PendingQC')}
               className={`min-h-[40px] sm:min-h-[44px] py-2 px-2 sm:px-3 rounded text-[11px] sm:text-xs font-black transition border flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
                 counts.pendingInspectionCount > 0 
-                  ? 'bg-[#DFAC43] text-[#0F172A] border-[#DFAC43] shadow-md animate-pulse' 
+                  ? 'bg-gold text-[#0F172A] border-gold shadow-md animate-pulse' 
                   : 'bg-[#1E293B] hover:bg-gray-800 text-white border-gray-700'
               }`}
             >
@@ -213,7 +213,7 @@ const AdminDashboard = () => {
       <section className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center px-1 gap-1 sm:gap-2">
           <h2 className="text-xs sm:text-sm font-black uppercase text-gray-800 tracking-wider flex items-center gap-2">
-            <span className="w-1.5 h-3.5 bg-[#DFAC43] rounded shrink-0"></span>
+            <span className="w-1.5 h-3.5 bg-gold rounded shrink-0"></span>
             <span>{t('dashboard.overview')}</span>
           </h2>
           <span className="text-[11px] sm:text-xs text-gray-500 font-bold">Total {totalSuitsCount} Suits ({activeOrders.length} {t('dashboard.activeOrders')})</span>
@@ -245,11 +245,11 @@ const AdminDashboard = () => {
           {/* Stage 4: In QC Inspection */}
           <div className={`p-3 sm:p-4 rounded border text-center space-y-1 transition shadow-2xs ${
             counts.pendingInspectionCount > 0 
-              ? 'bg-amber-50 border-[#DFAC43] text-amber-950 shadow-sm' 
+              ? 'bg-amber-50 border-gold text-amber-950 shadow-sm' 
               : 'bg-white border-gray-200 text-gray-700'
           }`}>
             <span className="text-[10px] font-black uppercase tracking-wider block text-gray-600 truncate">{t('orders.qcInspection')}</span>
-            <p className={`text-xl sm:text-2xl font-black ${counts.pendingInspectionCount > 0 ? 'text-[#DFAC43]' : 'text-gray-900'}`}>
+            <p className={`text-xl sm:text-2xl font-black ${counts.pendingInspectionCount > 0 ? 'text-gold' : 'text-gray-900'}`}>
               {counts.pendingInspectionCount || 0}
             </p>
             <span className="text-[10px] font-bold text-gray-500 block truncate">{t('workers.qcStatus')}</span>
@@ -269,9 +269,9 @@ const AdminDashboard = () => {
           </div>
 
           {/* Stage 6: Stitched & Ready */}
-          <div className="bg-white p-3 sm:p-4 rounded border border-[#DFAC43]/40 text-center space-y-1 bg-amber-50/20 hover:border-[#DFAC43] transition shadow-2xs">
+          <div className="bg-white p-3 sm:p-4 rounded border border-gold/40 text-center space-y-1 bg-amber-50/20 hover:border-gold transition shadow-2xs">
             <span className="text-[10px] font-black text-amber-800 uppercase tracking-wider block truncate">{t('dashboard.readyForDelivery')}</span>
-            <p className="text-xl sm:text-2xl font-black text-[#DFAC43]">{readySuitsCount}</p>
+            <p className="text-xl sm:text-2xl font-black text-gold">{readySuitsCount}</p>
             <span className="text-[10px] text-gray-500 font-semibold block truncate">{t('orders.ready')}</span>
           </div>
 
@@ -285,7 +285,7 @@ const AdminDashboard = () => {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-gray-100 pb-4">
           <div>
             <h3 className="text-sm sm:text-base font-black text-[#0F172A] uppercase tracking-wider flex items-center gap-2">
-              <span className="w-1.5 h-3.5 bg-[#DFAC43] rounded-sm shrink-0"></span>
+              <span className="w-1.5 h-3.5 bg-gold rounded-sm shrink-0"></span>
               <span>{t('dashboard.deliveryPipeline')}</span>
             </h3>
             <p className="text-xs text-gray-500 font-medium mt-0.5">
@@ -295,7 +295,7 @@ const AdminDashboard = () => {
 
           <button
             onClick={() => navigate('/admin/allorders')}
-            className="text-xs font-black text-[#DFAC43] hover:underline flex items-center gap-1 shrink-0 cursor-pointer"
+            className="text-xs font-black text-gold hover:underline flex items-center gap-1 shrink-0 cursor-pointer"
           >
             {t('dashboard.viewAll')} <FiArrowRight className="rtl:rotate-180" />
           </button>
@@ -309,7 +309,7 @@ const AdminDashboard = () => {
             onClick={() => handleDeliveryFilterChange('today')}
             className={`w-full lg:w-auto px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded text-[11px] sm:text-xs font-black transition flex items-center justify-between lg:justify-start gap-1.5 cursor-pointer ${
               deliveryFilter === 'today'
-                ? 'bg-[#0F172A] text-[#DFAC43] shadow-sm'
+                ? 'bg-[#0F172A] text-gold shadow-sm'
                 : todayOrders.length > 0
                 ? 'bg-amber-100 text-amber-950 hover:bg-amber-200'
                 : 'text-gray-600 hover:bg-gray-200 bg-white sm:bg-transparent'
@@ -317,7 +317,7 @@ const AdminDashboard = () => {
           >
             <span className="whitespace-nowrap">{t('dashboard.todayDeliveries')}</span>
             <span className={`text-[10px] px-1.5 py-0.2 rounded font-black ${
-              todayOrders.length > 0 ? 'bg-[#DFAC43] text-[#0F172A]' : 'bg-gray-200 text-gray-700'
+              todayOrders.length > 0 ? 'bg-gold text-[#0F172A]' : 'bg-gray-200 text-gray-700'
             }`}>
               {todayOrders.length}
             </span>
@@ -328,7 +328,7 @@ const AdminDashboard = () => {
             onClick={() => handleDeliveryFilterChange('in3days')}
             className={`w-full lg:w-auto px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded text-[11px] sm:text-xs font-black transition flex items-center justify-between lg:justify-start gap-1.5 cursor-pointer ${
               deliveryFilter === 'in3days'
-                ? 'bg-[#0F172A] text-[#DFAC43] shadow-sm'
+                ? 'bg-[#0F172A] text-gold shadow-sm'
                 : 'text-gray-600 hover:bg-gray-200 bg-white sm:bg-transparent'
             }`}
           >
@@ -343,7 +343,7 @@ const AdminDashboard = () => {
             onClick={() => handleDeliveryFilterChange('nextWeek')}
             className={`w-full lg:w-auto px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded text-[11px] sm:text-xs font-black transition flex items-center justify-between lg:justify-start gap-1.5 cursor-pointer ${
               deliveryFilter === 'nextWeek'
-                ? 'bg-[#0F172A] text-[#DFAC43] shadow-sm'
+                ? 'bg-[#0F172A] text-gold shadow-sm'
                 : 'text-gray-600 hover:bg-gray-200 bg-white sm:bg-transparent'
             }`}
           >
@@ -378,7 +378,7 @@ const AdminDashboard = () => {
             onClick={() => handleDeliveryFilterChange('all')}
             className={`w-full lg:w-auto px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded text-[11px] sm:text-xs font-black transition flex items-center justify-between lg:justify-start gap-1.5 cursor-pointer ${
               deliveryFilter === 'all'
-                ? 'bg-[#0F172A] text-[#DFAC43] shadow-sm'
+                ? 'bg-[#0F172A] text-gold shadow-sm'
                 : 'text-gray-600 hover:bg-gray-200 bg-white sm:bg-transparent'
             }`}
           >
@@ -470,7 +470,7 @@ const AdminDashboard = () => {
                                 isOverdue 
                                   ? 'bg-red-100 text-red-800 border border-red-200' 
                                   : isToday 
-                                  ? 'bg-[#DFAC43] text-[#0F172A] font-black shadow-xs' 
+                                  ? 'bg-gold text-[#0F172A] font-black shadow-xs' 
                                   : isIn3Days 
                                   ? 'bg-amber-100 text-amber-900 border border-amber-200' 
                                   : 'bg-gray-100 text-gray-600'
@@ -510,7 +510,7 @@ const AdminDashboard = () => {
                           <td className="p-3 text-center">
                             <button
                               onClick={() => navigate(`/admin/allorders?viewOrderId=${ord._id}`)}
-                              className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-black px-3 py-1.5 rounded text-[10px] uppercase transition shadow-sm cursor-pointer"
+                              className="bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] font-black px-3 py-1.5 rounded text-[10px] uppercase transition shadow-sm cursor-pointer"
                             >
                               {t('common.view')}
                             </button>
@@ -579,7 +579,7 @@ const AdminDashboard = () => {
                           </span>
                           <span className={`text-[8px] px-1 py-0.2 rounded font-black uppercase ${
                             isOverdue ? 'bg-red-100 text-red-800' :
-                            isToday ? 'bg-[#DFAC43] text-[#0F172A]' :
+                            isToday ? 'bg-gold text-[#0F172A]' :
                             isIn3Days ? 'bg-amber-100 text-amber-900' :
                             'bg-gray-200 text-gray-600'
                           }`}>
@@ -603,7 +603,7 @@ const AdminDashboard = () => {
                     {/* Action */}
                     <button
                       onClick={() => navigate(`/admin/allorders?viewOrderId=${ord._id}`)}
-                      className="w-full bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] font-black py-2 rounded text-xs uppercase transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] font-black py-2 rounded text-xs uppercase transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <FiEye className="text-xs" /> {t('common.view')}
                     </button>

@@ -28,7 +28,7 @@ const OrderDesktopTable = ({
     <div className="hidden xl:block overflow-x-auto border border-gray-200 rounded shadow-xs">
       <table className="w-full text-left border-collapse text-xs">
         <thead>
-          <tr className="bg-[#0F172A] text-[#DFAC43] uppercase text-[10px] tracking-wider border-b border-gray-200">
+          <tr className="bg-[#0F172A] text-gold uppercase text-[10px] tracking-wider border-b border-gray-200">
             <th className="py-3 px-2 rounded-tl">{t('orders.orderNo')}</th>
             <th className="py-3 px-2">{t('orders.customer')}</th>
             <th className="py-3 px-2">{t('orders.bookedBy', 'Booked By')}</th>
@@ -93,7 +93,7 @@ const OrderDesktopTable = ({
                     </span>
                     <PartlyDeliveredBadge order={order} />
                     {hasPendingQC && (
-                      <span className="bg-[#DFAC43] text-[#0F172A] text-[8px] sm:text-[9px] font-black px-1 py-0.5 rounded uppercase inline-flex items-center gap-0.5 animate-pulse whitespace-nowrap">
+                      <span className="bg-gold text-[#0F172A] text-[8px] sm:text-[9px] font-black px-1 py-0.5 rounded uppercase inline-flex items-center gap-0.5 animate-pulse whitespace-nowrap">
                         <FiClock /> Needs QC
                       </span>
                     )}
@@ -142,7 +142,7 @@ const OrderDesktopTable = ({
                         className={`text-[11px] sm:text-xs font-black px-2 py-1 sm:py-1.5 rounded transition shadow-2xs flex items-center gap-1 shrink-0 ${
                           order.orderStatus === 'Cancelled'
                             ? 'bg-gray-100 text-gray-400 cursor-not-allowed opacity-60'
-                            : 'bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] cursor-pointer'
+                            : 'bg-[#0F172A] hover:bg-gold text-gold hover:text-[#0F172A] cursor-pointer'
                         }`}
                         title={order.orderStatus === 'Cancelled' ? 'Cancelled order cannot be delivered' : 'Deliver Suit & Receive Payment'}
                       >
@@ -154,7 +154,7 @@ const OrderDesktopTable = ({
                       onClick={() => handleOpenViewOrder(order)}
                       className={`p-1 sm:p-1.5 rounded transition shadow-2xs cursor-pointer ${
                         hasPendingQC 
-                          ? 'bg-[#DFAC43] text-[#0F172A] font-bold hover:bg-white ring-1 ring-[#DFAC43]' 
+                          ? 'bg-gold text-[#0F172A] font-bold hover:bg-white ring-1 ring-gold' 
                           : 'bg-gray-100 hover:bg-gray-200 text-gray-800'
                       }`}
                       title="View Details / QC Inspect / Assign Worker"
@@ -168,7 +168,7 @@ const OrderDesktopTable = ({
                       className={`p-1 sm:p-1.5 rounded transition shadow-2xs ${
                         order.orderStatus === 'Cancelled'
                           ? 'bg-gray-100 text-gray-400 cursor-not-allowed opacity-60'
-                          : 'bg-[#0F172A] hover:bg-gray-800 text-[#DFAC43] cursor-pointer'
+                          : 'bg-[#0F172A] hover:bg-gray-800 text-gold cursor-pointer'
                       }`}
                       title={order.orderStatus === 'Cancelled' ? 'Cancelled order invoice cannot be printed' : 'Print Invoice'}
                     >

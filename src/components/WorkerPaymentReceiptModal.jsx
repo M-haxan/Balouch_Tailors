@@ -26,11 +26,11 @@ const WorkerPaymentReceiptModal = ({ payment, worker = {}, closeModal }) => {
         {/* HEADER */}
         <div className="bg-[#0F172A] text-white p-4 sm:p-5 flex justify-between items-center shrink-0 border-b border-gray-800">
           <div className="flex items-center gap-2.5">
-            <span className="w-2 h-6 bg-[#DFAC43] rounded"></span>
+            <span className="w-2 h-6 bg-gold rounded"></span>
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base sm:text-lg font-black text-white">Salary Payment & Settlement Details</h3>
-                <span className="bg-[#DFAC43] text-[#0F172A] font-mono text-xs font-black px-2.5 py-0.5 rounded shadow-xs">
+                <span className="bg-gold text-[#0F172A] font-mono text-xs font-black px-2.5 py-0.5 rounded shadow-xs">
                   {receiptNum}
                 </span>
               </div>
@@ -179,7 +179,7 @@ const WorkerPaymentReceiptModal = ({ payment, worker = {}, closeModal }) => {
           <button
             type="button"
             onClick={closeModal}
-            className="px-5 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] rounded font-black text-xs transition cursor-pointer shadow"
+            className="px-5 py-2 bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] rounded font-black text-xs transition cursor-pointer shadow"
           >
             Close
           </button>
