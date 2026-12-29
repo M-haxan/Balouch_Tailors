@@ -33,7 +33,7 @@ const AdminCapacity = () => {
         </div>
         <Link
           to="/admin/settings?tab=capacity"
-          className="self-start px-4 py-2.5 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-black rounded text-xs flex items-center gap-2"
+          className="self-start shrink-0 whitespace-nowrap px-4 py-2.5 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-black rounded text-xs flex items-center gap-2"
         >
           <FiSettings /> {t('capacity.setCapacity')}
         </Link>

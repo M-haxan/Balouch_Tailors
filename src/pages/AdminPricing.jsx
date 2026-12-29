@@ -22,7 +22,7 @@ const AdminPricing = () => {
     deletePricing(id);
   };
 
-  if (isLoading) return <div className="flex justify-center py-20"><Preloader /></div>;
+  if (isLoading) return <Preloader size="page" />;
   if (isError) return <div className="text-red-500 text-center py-10">Failed to load pricing data.</div>;
 
   return (

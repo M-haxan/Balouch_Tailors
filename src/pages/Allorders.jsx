@@ -20,6 +20,7 @@ import OrderMobileCards from '../components/OrderMobileCards';
 import OrderDetailsModal from '../components/OrderDetailsModal';
 import OrderDeliveryModal from '../components/OrderDeliveryModal';
 import { getStatusColor } from '../utils/orderStatus';
+import Preloader from '../components/Preloader';
 
 export { getStatusColor };
 
@@ -228,7 +229,7 @@ const Allorders = () => {
 
       {/* ORDERS TABLE */}
       {isLoading ? (
-        <div className="text-center py-20 text-gray-500 font-bold">{t('common.loading')}</div>
+        <Preloader label={t('common.loading')} />
       ) : filteredOrders.length === 0 ? (
         <div className="text-center py-20 bg-gray-50 border-2 border-dashed border-gray-200 rounded">
           <p className="text-gray-500 font-medium">{t('orders.noOrdersFound')}</p>

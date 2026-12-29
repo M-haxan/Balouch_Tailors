@@ -35,12 +35,12 @@ const OrderSummaryTable = ({
 
       <div className="border border-gray-200 rounded overflow-hidden bg-gray-50/40">
         <div className="overflow-x-auto w-full">
-          <table className="w-full text-left text-xs min-w-[300px]">
+          <table className="w-full text-left text-xs">
             <thead className="bg-gray-100 text-gray-700 font-bold uppercase text-[10px] border-b border-gray-200">
               <tr>
                 <th className="py-2.5 px-2.5 sm:px-3">Item / Service Details</th>
-                <th className="py-2.5 px-2 text-center w-12 sm:w-16">Qty</th>
-                <th className="py-2.5 px-2.5 sm:px-3 text-right w-24 sm:w-32">Amount (Rs)</th>
+                <th className="py-2.5 px-2 text-center w-10 sm:w-16">Qty</th>
+                <th className="py-2.5 px-2.5 sm:px-3 text-right w-20 sm:w-32">Amount (Rs)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 bg-white font-medium">

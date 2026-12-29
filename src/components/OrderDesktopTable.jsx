@@ -25,18 +25,18 @@ const OrderDesktopTable = ({
   t
 }) => {
   return (
-    <div className="hidden md:block overflow-x-auto border border-gray-200 rounded shadow-xs">
+    <div className="hidden xl:block overflow-x-auto border border-gray-200 rounded shadow-xs">
       <table className="w-full text-left border-collapse text-xs">
         <thead>
           <tr className="bg-[#0F172A] text-[#DFAC43] uppercase text-[10px] tracking-wider border-b border-gray-200">
-            <th className="py-3 px-3 rounded-tl min-w-[130px] lg:min-w-[145px]">{t('orders.orderNo')}</th>
-            <th className="py-3 px-3 min-w-[120px] lg:min-w-[135px]">{t('orders.customer')}</th>
-            <th className="py-3 px-3 min-w-[105px] lg:min-w-[120px]">{t('orders.bookedBy', 'Booked By')}</th>
-            <th className="py-3 px-3 min-w-[110px] lg:min-w-[125px]">{t('orders.deliveredBy', 'Delivered By')}</th>
-            <th className="py-3 px-3 text-center min-w-[80px] lg:min-w-[95px]">{t('orders.garments')}</th>
-            <th className="py-3 px-3 min-w-[95px] lg:min-w-[110px]">{t('orders.totalBill')}</th>
-            <th className="py-3 px-3 text-center min-w-[95px] lg:min-w-[110px]">{t('orders.status')}</th>
-            <th className="py-3 px-3 rounded-tr text-right min-w-[125px] lg:min-w-[145px]">{t('common.actions')}</th>
+            <th className="py-3 px-2 rounded-tl">{t('orders.orderNo')}</th>
+            <th className="py-3 px-2">{t('orders.customer')}</th>
+            <th className="py-3 px-2">{t('orders.bookedBy', 'Booked By')}</th>
+            <th className="py-3 px-2">{t('orders.deliveredBy', 'Delivered By')}</th>
+            <th className="py-3 px-2 text-center">{t('orders.garments')}</th>
+            <th className="py-3 px-2">{t('orders.totalBill')}</th>
+            <th className="py-3 px-2 text-center">{t('orders.status')}</th>
+            <th className="py-3 px-2 rounded-tr text-right">{t('common.actions')}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-gray-100 font-medium">
@@ -48,7 +48,7 @@ const OrderDesktopTable = ({
               <tr key={order._id} className={`hover:bg-gray-50/80 transition-colors group ${hasPendingQC ? 'bg-amber-50/30' : ''}`}>
                 
                 {/* Order ID & Dates */}
-                <td className="py-3 px-3">
+                <td className="py-3 px-2">
                   <span className="font-black text-black text-xs sm:text-sm uppercase">#BT-{order.orderNumber}</span>
                   <div className="flex flex-wrap items-center gap-1.5 text-[10px] sm:text-[11px] text-gray-500 font-medium mt-0.5">
                     <span>{new Date(order.bookingDate).toLocaleDateString()}</span>
@@ -58,13 +58,13 @@ const OrderDesktopTable = ({
                 </td>
 
                 {/* Customer Info */}
-                <td className="py-3 px-3">
-                  <p className="font-bold text-gray-900 text-xs sm:text-sm whitespace-nowrap">{order.customer?.name || 'Unknown'}</p>
+                <td className="py-3 px-2">
+                  <p className="font-bold text-gray-900 text-xs sm:text-sm">{order.customer?.name || 'Unknown'}</p>
                   <p className="text-[11px] text-gray-500 font-mono mt-0.5">{formatPhone(order.customer?.phone)}</p>
                 </td>
 
                 {/* Booked By Column */}
-                <td className="py-3 px-3 whitespace-nowrap">
+                <td className="py-3 px-2 whitespace-nowrap">
                   <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-700 font-bold px-2 py-1 rounded text-[11px] border border-slate-200" title="Booked by">
                     <FiUser className="text-[9px] text-slate-400" />
                     <span>{order.createdBy?.name || 'Admin'}</span>
@@ -72,7 +72,7 @@ const OrderDesktopTable = ({
                 </td>
 
                 {/* Delivered By Column */}
-                <td className="py-3 px-3 whitespace-nowrap">
+                <td className="py-3 px-2 whitespace-nowrap">
                   {order.orderStatus === 'Delivered' ? (
                     <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 font-bold px-2 py-1 rounded text-[11px] border border-emerald-200" title="Delivered by">
                       <FiCheck className="text-[9px] text-emerald-600" />
@@ -86,7 +86,7 @@ const OrderDesktopTable = ({
                 </td>
 
                 {/* Suit Count & QC Badges */}
-                <td className="py-3 px-3 text-center">
+                <td className="py-3 px-2 text-center">
                   <div className="inline-flex flex-col items-center gap-0.5">
                     <span className="bg-gray-100 text-black font-bold px-2 py-0.5 rounded text-[11px] sm:text-xs">
                       {order.suits?.length || 0} Suits
@@ -106,7 +106,7 @@ const OrderDesktopTable = ({
                 </td>
 
                 {/* Cash Flow */}
-                <td className="py-3 px-3 whitespace-nowrap">
+                <td className="py-3 px-2 whitespace-nowrap">
                   <p className="text-xs sm:text-sm font-black text-black font-sans">Rs {Number(order.totalAmount || 0).toLocaleString()}</p>
                   {order.balanceAmount > 0 ? (
                     <p className="text-[10px] sm:text-[11px] font-black text-amber-950 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded inline-block mt-0.5 font-sans">
@@ -118,7 +118,7 @@ const OrderDesktopTable = ({
                 </td>
 
                 {/* Live Status Updater Dropdown */}
-                <td className="py-3 px-3 text-center whitespace-nowrap">
+                <td className="py-3 px-2 text-center whitespace-nowrap">
                   <select
                     value={order.orderStatus}
                     disabled={['Delivered', 'Cancelled'].includes(order.orderStatus)}
@@ -131,7 +131,7 @@ const OrderDesktopTable = ({
                 </td>
 
                 {/* Actions */}
-                <td className="py-3 px-3 text-right whitespace-nowrap">
+                <td className="py-3 px-2 text-right whitespace-nowrap">
                   <div className="flex justify-end items-center gap-1 sm:gap-1.5">
                     {/* Quick Deliver Button */}
                     {order.orderStatus !== 'Delivered' && (

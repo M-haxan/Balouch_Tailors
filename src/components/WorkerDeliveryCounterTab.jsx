@@ -3,6 +3,7 @@ import Pagination from './Pagination';
 import { formatPhone } from '../utils/formatters';
 import PartlyDeliveredBadge from './PartlyDeliveredBadge';
 import { FiTruck, FiPlus, FiSearch, FiX, FiCheckCircle, FiPhone, FiPrinter } from 'react-icons/fi';
+import Preloader from './Preloader';
 
 const WorkerDeliveryCounterTab = ({
   canCreateOrder,
@@ -66,7 +67,7 @@ const WorkerDeliveryCounterTab = ({
       </div>
 
       {loadingOrders ? (
-        <div className="p-10 text-center text-gray-400 font-bold">Loading delivery counter orders...</div>
+        <Preloader size="section" label="Loading delivery counter orders..." />
       ) : undeliveredOrders.length === 0 ? (
         <div className="text-center py-16 bg-white border border-gray-200 rounded shadow-sm">
           <FiCheckCircle className="text-4xl text-green-500 mx-auto mb-2" />
@@ -77,7 +78,7 @@ const WorkerDeliveryCounterTab = ({
         </div>
       ) : (
         <div className="overflow-x-auto bg-white border border-gray-200 rounded shadow-xs">
-          <table className="w-full min-w-[850px] text-left border-collapse text-xs">
+          <table className="stack-table w-full min-w-[850px] text-left border-collapse text-xs">
             <thead>
               <tr className="bg-[#0F172A] text-[#DFAC43] font-black uppercase text-[10px] border-b border-gray-800 whitespace-nowrap">
                 <th className="p-3">Order #</th>
@@ -97,7 +98,7 @@ const WorkerDeliveryCounterTab = ({
                   <tr key={order._id} className="hover:bg-gray-50/80 transition">
                     
                     {/* Order Number & Booking Date */}
-                    <td className="p-3 whitespace-nowrap">
+                    <td data-label="Order #" className="p-3 whitespace-nowrap">
                       <span className="bg-[#0F172A] text-[#DFAC43] font-mono text-xs font-black px-2 py-0.5 rounded shadow-2xs block w-fit">
                         #BT-{order.orderNumber}
                       </span>
@@ -107,7 +108,7 @@ const WorkerDeliveryCounterTab = ({
                     </td>
 
                     {/* Customer Details */}
-                    <td className="p-3 whitespace-nowrap">
+                    <td data-label="Customer Details" className="p-3 whitespace-nowrap">
                       <span className="font-bold text-gray-900 block">{order.customer?.name || 'Walk-in Customer'}</span>
                       <span className="text-[11px] text-gray-500 font-mono font-semibold flex items-center gap-1 mt-0.5">
                         <FiPhone className="text-gray-400 text-[10px]" /> {formatPhone(order.customer?.phone)}
@@ -115,7 +116,7 @@ const WorkerDeliveryCounterTab = ({
                     </td>
 
                     {/* Suits list summary */}
-                    <td className="p-3 max-w-[220px]">
+                    <td data-label="Suits / Items" className="p-3 max-w-[220px]">
                       <div className="space-y-0.5">
                         <span className="font-bold text-gray-800 text-[11px] block">
                           {order.suits?.length || 1} Suit(s)
@@ -128,17 +129,17 @@ const WorkerDeliveryCounterTab = ({
                     </td>
 
                     {/* Total Bill */}
-                    <td className="p-3 text-right font-black text-gray-900 font-sans whitespace-nowrap">
+                    <td data-label="Total Bill" className="p-3 text-right font-black text-gray-900 font-sans whitespace-nowrap">
                       Rs {Number(order.totalAmount || 0).toLocaleString()}
                     </td>
 
                     {/* Advance Paid */}
-                    <td className="p-3 text-right font-bold text-green-700 font-sans whitespace-nowrap">
+                    <td data-label="Paid" className="p-3 text-right font-bold text-green-700 font-sans whitespace-nowrap">
                       Rs {Number(order.paidAmount ?? order.advancePaid ?? 0).toLocaleString()}
                     </td>
 
                     {/* Balance Due */}
-                    <td className="p-3 text-right whitespace-nowrap">
+                    <td data-label="Balance Due" className="p-3 text-right whitespace-nowrap">
                       <span className={`font-black font-sans text-xs px-2 py-0.5 rounded ${
                         balanceDue > 0 ? 'bg-red-50 text-red-600 border border-red-200' : 'bg-green-50 text-green-700 border border-green-200'
                       }`}>
@@ -147,7 +148,7 @@ const WorkerDeliveryCounterTab = ({
                     </td>
 
                     {/* Order Status */}
-                    <td className="p-3 text-center whitespace-nowrap">
+                    <td data-label="Status" className="p-3 text-center whitespace-nowrap">
                       <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase inline-block ${
                         order.orderStatus === 'Completed' 
                           ? 'bg-green-100 text-green-800 border border-green-200' 

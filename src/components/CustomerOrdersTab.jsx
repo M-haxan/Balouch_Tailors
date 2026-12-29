@@ -9,7 +9,7 @@ import PartlyDeliveredBadge from './PartlyDeliveredBadge';
 // ====================================================================
 const CustomerOrdersTab = ({ orders = [], customer, newOrderUrl }) => {
   const [filterStatus, setFilterStatus] = useState('all');
-  const isMobile = useIsMobile(768);
+  const isMobile = useIsMobile(1280);
 
   const filteredOrders = orders.filter(o => {
     if (filterStatus === 'all') return true;
@@ -175,15 +175,15 @@ const CustomerOrdersTab = ({ orders = [], customer, newOrderUrl }) => {
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-[#0F172A] text-[#DFAC43] font-black uppercase text-[10px]">
-                      <th className="p-3.5 whitespace-nowrap">Order #</th>
-                      <th className="p-3.5 whitespace-nowrap">Booking Date</th>
-                      <th className="p-3.5 whitespace-nowrap">Delivery Date</th>
-                      <th className="p-3.5 whitespace-nowrap">Suits & Fabric</th>
-                      <th className="p-3.5 whitespace-nowrap">Status</th>
-                      <th className="p-3.5 text-right whitespace-nowrap">Total Bill</th>
-                      <th className="p-3.5 text-right whitespace-nowrap">Advance</th>
-                      <th className="p-3.5 text-right whitespace-nowrap">Balance</th>
-                      <th className="p-3.5 text-right whitespace-nowrap">Actions</th>
+                      <th className="p-2.5 whitespace-nowrap">Order #</th>
+                      <th className="p-2.5 whitespace-nowrap">Booking Date</th>
+                      <th className="p-2.5 whitespace-nowrap">Delivery Date</th>
+                      <th className="p-2.5 whitespace-nowrap">Suits & Fabric</th>
+                      <th className="p-2.5 whitespace-nowrap">Status</th>
+                      <th className="p-2.5 text-right whitespace-nowrap">Total Bill</th>
+                      <th className="p-2.5 text-right whitespace-nowrap">Advance</th>
+                      <th className="p-2.5 text-right whitespace-nowrap">Balance</th>
+                      <th className="p-2.5 text-right whitespace-nowrap">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-100 font-medium">
@@ -193,43 +193,43 @@ const CustomerOrdersTab = ({ orders = [], customer, newOrderUrl }) => {
                       const bal = order.balanceAmount != null ? Number(order.balanceAmount) : Math.max(0, total - advance);
                       return (
                         <tr key={order._id} className="bg-white hover:bg-gray-50/80 transition">
-                          <td className="p-3.5 font-black text-gray-900 whitespace-nowrap">
+                          <td className="p-2.5 font-black text-gray-900 whitespace-nowrap">
                             <span className="bg-gray-100 border border-gray-200 px-2 py-0.5 rounded font-sans whitespace-nowrap">
                               #BT-{order.orderNumber}
                             </span>
                           </td>
-                          <td className="p-3.5 text-gray-500 whitespace-nowrap">
+                          <td className="p-2.5 text-gray-500 whitespace-nowrap">
                             {new Date(order.bookingDate || order.orderDate || order.createdAt).toLocaleDateString()}
                           </td>
-                          <td className="p-3.5 text-gray-800 font-bold whitespace-nowrap">
+                          <td className="p-2.5 text-gray-800 font-bold whitespace-nowrap">
                             {order.deliveryDate ? (
                               <span className="flex items-center gap-1 text-gray-900">
                                 <FiCalendar className="text-[#DFAC43]" /> {new Date(order.deliveryDate).toLocaleDateString()}
                               </span>
                             ) : '-'}
                           </td>
-                          <td className="p-3.5 text-gray-600 max-w-xs truncate whitespace-nowrap">
+                          <td className="p-2.5 text-gray-600 max-w-[11rem] truncate whitespace-nowrap">
                             {order.suits?.length || 0} suits
                             {order.suits?.[0]?.fabricDetails && ` (${order.suits[0].fabricDetails})`}
                           </td>
-                          <td className="p-3.5 whitespace-nowrap">
+                          <td className="p-2.5 whitespace-nowrap">
                             <span className={`px-2.5 py-0.5 rounded text-[10px] font-black uppercase ${getStatusBadgeClass(order.orderStatus)}`}>
                               {order.orderStatus || 'Pending'}
                             </span>
                             <div className="mt-1"><PartlyDeliveredBadge order={order} /></div>
                           </td>
-                          <td className="p-3.5 text-right font-black text-gray-900 font-sans whitespace-nowrap">
+                          <td className="p-2.5 text-right font-black text-gray-900 font-sans whitespace-nowrap">
                             Rs {total.toLocaleString()}
                           </td>
-                          <td className="p-3.5 text-right font-bold text-green-600 font-sans whitespace-nowrap">
+                          <td className="p-2.5 text-right font-bold text-green-600 font-sans whitespace-nowrap">
                             Rs {advance.toLocaleString()}
                           </td>
-                          <td className="p-3.5 text-right font-black font-sans whitespace-nowrap">
+                          <td className="p-2.5 text-right font-black font-sans whitespace-nowrap">
                             <span className={bal > 0 ? 'text-red-600' : 'text-gray-600'}>
                               Rs {bal.toLocaleString()}
                             </span>
                           </td>
-                          <td className="p-3.5 text-right whitespace-nowrap">
+                          <td className="p-2.5 text-right whitespace-nowrap">
                             {order.orderStatus === 'Cancelled' ? (
                               <button
                                 type="button"

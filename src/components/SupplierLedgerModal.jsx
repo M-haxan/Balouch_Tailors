@@ -8,6 +8,7 @@ import { newIdempotencyKey } from '../utils/idempotency';
 import { paidByEntry, withRunningBalance } from '../utils/supplierLedger';
 import Pagination from './Pagination';
 import VendorStatementPrintModal from './VendorStatementPrintModal';
+import Preloader from './Preloader';
 
 // -------------------------------------------------------------
 // MODAL: SUPPLIER KHATA STATEMENT & SETTLEMENT MODAL
@@ -342,7 +343,7 @@ const SupplierLedgerModal = ({ supplier, closeModal }) => {
           </div>
           
           {isLoading ? (
-            <div className="text-center py-12 text-gray-500 font-bold">Loading statement...</div>
+            <Preloader size="section" label="Loading statement..." />
           ) : filteredEntries.length === 0 ? (
             <div className="text-center py-12 text-gray-400 text-xs font-bold space-y-1">
               <p>No transactions found for this period.</p>

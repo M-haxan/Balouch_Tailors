@@ -3,7 +3,7 @@ import { createElement, Fragment } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { findUrdu, isUrdu } from '../translate';
 
-const TEXT_PROPS = ['title', 'placeholder', 'alt', 'aria-label'];
+const TEXT_PROPS = ['title', 'placeholder', 'alt', 'aria-label', 'data-label'];
 const SKIP = new Set(['textarea', 'script', 'style', 'code']);
 const MARK = 0xe000; // private characters that stand for elements inside a sentence
 

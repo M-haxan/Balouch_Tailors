@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { useCapacityCalendar } from '../hooks/useCapacity';
 import { monthRange, shiftMonth, showDate, thisMonth } from '../utils/capacity';
+import Preloader from './Preloader';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const COLORS = {
@@ -41,7 +42,7 @@ const DayCell = ({ day, units, selected, isToday, onSelect, allowPast }) => {
 const CapacityCalendar = ({ selected, onSelect, units = 0, allowPast = false }) => {
   const [month, setMonth] = useState((selected || thisMonth()).slice(0, 7));
   const { from, to } = monthRange(month);
-  const { data, isLoading, isError } = useCapacityCalendar(from, to);
+  const { data, isError } = useCapacityCalendar(from, to);
 
   if (isError) return <p className="text-center py-10 text-sm font-bold text-red-600">Could not load the calendar. Please try again.</p>;
   if (data && !data.enabled) {
@@ -65,9 +66,9 @@ const CapacityCalendar = ({ selected, onSelect, units = 0, allowPast = false }) 
       </div>
       <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
         {WEEKDAYS.map((d) => <div key={d} className="text-center text-[10px] font-bold text-gray-500 uppercase">{d}</div>)}
-        {isLoading ? (
-          <p className="col-span-7 text-center py-10 text-sm font-bold text-gray-500">Loading calendar...</p>
-        ) : days[0]?.date === from && (
+        {days[0]?.date !== from ? (
+          <Preloader className="col-span-7" label="Loading calendar..." />
+        ) : (
           <>
             {Array.from({ length: blanks }, (_, i) => <div key={i} />)}
             {days.map((day) => (

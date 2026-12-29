@@ -48,9 +48,7 @@ const AdminDashboard = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-[80vh] flex items-center justify-center">
-        <Preloader />
-      </div>
+      <Preloader size="page" />
     );
   }
 
@@ -408,7 +406,7 @@ const AdminDashboard = () => {
           <div className="space-y-4">
             
             {/* 1. DESKTOP & TABLET VIEW (TABLE) */}
-            <div className="hidden md:block border border-gray-200 rounded overflow-hidden bg-white shadow-2xs">
+            <div className="hidden xl:block border border-gray-200 rounded overflow-hidden bg-white shadow-2xs">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead className="bg-gray-50 text-gray-600 font-black uppercase text-[10px] border-b border-gray-200">
@@ -527,7 +525,7 @@ const AdminDashboard = () => {
             </div>
 
             {/* 2. MOBILE VIEW (TABLE-TO-CARD PATTERN) */}
-            <div className="block md:hidden space-y-3">
+            <div className="xl:hidden grid md:grid-cols-2 gap-3 items-start">
               {paginatedDisplayedOrders.map((ord) => {
                 const dInfo = getDeliveryInfo(ord.deliveryDate);
                 const isOverdue = dInfo.key === 'overdue';
@@ -575,7 +573,7 @@ const AdminDashboard = () => {
                     <div className="grid grid-cols-2 gap-2 text-xs bg-gray-50/70 p-2.5 rounded border border-gray-150">
                       <div>
                         <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">{t('orders.deliveryDate')}</span>
-                        <div className="flex items-center gap-1 mt-0.5">
+                        <div className="flex flex-wrap items-center gap-1 mt-0.5">
                           <span className="font-bold text-gray-800 text-[11px]">
                             {ord.deliveryDate ? new Date(ord.deliveryDate).toLocaleDateString() : 'N/A'}
                           </span>

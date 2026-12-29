@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { FiAlertTriangle, FiCalendar, FiPlus, FiSave, FiTrash2 } from 'react-icons/fi';
 import { useCapacitySettings, useSaveCapacitySettings } from '../hooks/useCapacity';
 import { showDate } from '../utils/capacity';
+import Preloader from './Preloader';
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const inputClass = 'w-full border-2 border-gray-200 focus:border-[#DFAC43] rounded p-2.5 outline-none text-sm font-bold text-gray-900 bg-white';
@@ -129,7 +130,7 @@ const CapacitySettings = () => {
   const { data, isError, isFetchedAfterMount } = useCapacitySettings();
   if (isError) return <p className="text-center py-12 text-sm font-bold text-red-600">Could not load the capacity settings. Please refresh the page.</p>;
   // Never start the form from an old cached copy
-  if (!data || !isFetchedAfterMount) return <p className="text-center py-12 text-sm font-bold text-gray-500">Loading...</p>;
+  if (!data || !isFetchedAfterMount) return <Preloader size="section" label="Loading..." />;
   return <CapacityForm settings={data} />;
 };
 

@@ -7,6 +7,7 @@ import Pagination from '../components/Pagination';
 import CustomerDesktopTable from '../components/CustomerDesktopTable';
 import CustomerMobileCards from '../components/CustomerMobileCards';
 import CustomerFormModal from '../components/CustomerFormModal';
+import Preloader from '../components/Preloader';
 
 const AdminCustomers = () => {
   const { t } = useTranslation();
@@ -15,7 +16,7 @@ const AdminCustomers = () => {
   const PAGE_SIZE = 10;
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingCustomer, setEditingCustomer] = useState(null);
-  const isMobile = useIsMobile(768);
+  const isMobile = useIsMobile(1280);
 
   // Server-side paginated customer fetch
   const { data: customersResponse, isLoading } = useGetCustomers({
@@ -87,7 +88,7 @@ const AdminCustomers = () => {
 
       {/* CUSTOMERS DISPLAY (TABLE ON MD+, CARDS ON MOBILE) */}
       {isLoading ? (
-        <div className="text-center py-20 text-gray-500 font-medium">{t('common.loading')}</div>
+        <Preloader label={t('common.loading')} />
       ) : filteredCustomers.length === 0 ? (
         <div className="text-center py-20 bg-gray-50 border-2 border-dashed border-gray-200 rounded">
           <p className="text-gray-500 mb-2 font-bold text-sm">{t('customers.noCustomersFound')}</p>

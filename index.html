@@ -9,7 +9,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="body-bg">
-    <div id="root"></div>
+    <!-- Shown while the program downloads; React replaces it -->
+    <div id="root">
+        <style>
+            .splash { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #fff; }
+            .splash div { position: relative; width: clamp(96px, 24vw, 128px); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
+            .splash i { position: absolute; inset: 0; border: 4px solid #e5e7eb; border-top-color: #DFAC43; border-radius: 50%; animation: splash 1s linear infinite; }
+            .splash img { width: 62%; }
+            @keyframes splash { to { transform: rotate(360deg); } }
+        </style>
+        <div class="splash"><div><i></i><img src="/src/assets/BT_Logo.png" alt=""></div></div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

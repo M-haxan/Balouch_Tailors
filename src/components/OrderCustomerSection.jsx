@@ -4,6 +4,7 @@ import { formatPhone } from '../utils/formatters';
 import { familyCode } from '../utils/family';
 import { useCustomerDues } from '../hooks/useCustomers';
 import useAuthStore from '../Store/authStore';
+import Preloader from './Preloader';
 
 const OrderCustomerSection = ({
   customers,
@@ -41,7 +42,7 @@ const OrderCustomerSection = ({
       </div>
 
       {loadingCustomers ? (
-        <div className="text-xs text-gray-500 font-bold py-2">Loading customer list...</div>
+        <Preloader size="small" label="Loading customer list..." />
       ) : (
         <select 
           required

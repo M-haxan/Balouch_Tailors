@@ -42,7 +42,7 @@ const AdminServices = () => {
     offer.desc?.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  if (isLoading) return <div className="flex justify-center items-center h-64"><Preloader /></div>;
+  if (isLoading) return <Preloader size="page" />;
   if (isError) return <div className="text-red-500 text-center py-10 font-bold">Failed to load services & offers data.</div>;
 
   return (

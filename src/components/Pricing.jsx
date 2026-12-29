@@ -1,6 +1,7 @@
 import React from 'react';
 import { AiOutlineCheck } from 'react-icons/ai';
 import { useGetPricing } from '../hooks/usePricing';
+import Preloader from './Preloader';
 
 const Pricing = () => {
     // Fetching From DB 
@@ -30,9 +31,7 @@ const Pricing = () => {
                     <div className="divide-y divide-gray-100">
                         {/* Loading aur Error Status */}
                         {isLoading && (
-                            <div className="px-4 sm:px-8 py-10 text-center text-gray-500 font-medium text-xs sm:text-sm">
-                                Loading pricing details...
-                            </div>
+                            <Preloader label="Loading pricing details..." />
                         )}
                         
                         {isError && (

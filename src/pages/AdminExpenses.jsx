@@ -69,9 +69,7 @@ const AdminExpenses = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-[80vh] flex items-center justify-center">
-        <Preloader />
-      </div>
+      <Preloader size="page" />
     );
   }
 
@@ -256,17 +254,17 @@ const AdminExpenses = () => {
           ) : (
             <>
               {/* 1. DESKTOP VIEW (TABLE) */}
-              <div className="hidden md:block overflow-x-auto border border-gray-200 rounded">
+              <div className="hidden xl:block overflow-x-auto border border-gray-200 rounded">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-[#0F172A] text-[#DFAC43] uppercase text-[10px] tracking-wider whitespace-nowrap">
-                      <th className="p-4 rounded-tl min-w-[200px]">Shop / Vendor Name</th>
-                      <th className="p-4 min-w-[160px]">Contact Person</th>
-                      <th className="p-4 min-w-[150px]">Category</th>
-                      <th className="p-4 text-right min-w-[130px]">Total Purchases</th>
-                      <th className="p-4 text-right min-w-[120px]">Total Paid</th>
-                      <th className="p-4 text-right min-w-[140px]">Total Dues</th>
-                      <th className="p-4 rounded-tr text-right min-w-[250px]">Actions</th>
+                      <th className="py-3 px-2.5 rounded-tl">Shop / Vendor Name</th>
+                      <th className="py-3 px-2.5">Contact Person</th>
+                      <th className="py-3 px-2.5">Category</th>
+                      <th className="py-3 px-2.5 text-right">Total Purchases</th>
+                      <th className="py-3 px-2.5 text-right">Total Paid</th>
+                      <th className="py-3 px-2.5 text-right">Total Dues</th>
+                      <th className="py-3 px-2.5 rounded-tr text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-100 font-medium">
@@ -276,7 +274,7 @@ const AdminExpenses = () => {
                         <tr key={supplier._id} className="hover:bg-gray-50/80 transition">
                           
                           {/* Shop Name & Address */}
-                          <td className="p-4">
+                          <td className="py-3 px-2.5">
                             <p className="font-black text-gray-900 text-sm whitespace-nowrap">{supplier.shopName}</p>
                             <p className="text-[11px] text-gray-500 flex items-center gap-1 mt-0.5 whitespace-nowrap">
                               <FiMapPin className="text-gray-400 shrink-0" /> {supplier.address || 'Local Market'}
@@ -284,7 +282,7 @@ const AdminExpenses = () => {
                           </td>
 
                           {/* Contact Person */}
-                          <td className="p-4 whitespace-nowrap">
+                          <td className="py-3 px-2.5 whitespace-nowrap">
                             <p className="font-bold text-gray-800">{supplier.name}</p>
                             <p className="text-[11px] text-gray-500 flex items-center gap-1 font-mono">
                               <FiPhone className="text-gray-400 shrink-0" /> {formatPhone(supplier.phone)}
@@ -292,24 +290,24 @@ const AdminExpenses = () => {
                           </td>
 
                           {/* Category */}
-                          <td className="p-4 whitespace-nowrap">
+                          <td className="py-3 px-2.5 whitespace-nowrap">
                             <span className="inline-block bg-slate-100 text-gray-800 px-2.5 py-1 rounded text-[10px] font-bold uppercase border border-gray-200 whitespace-nowrap">
                               {supplier.category}
                             </span>
                           </td>
 
                           {/* Total Purchases */}
-                          <td className="p-4 text-right font-bold text-gray-800 whitespace-nowrap font-sans">
+                          <td className="py-3 px-2.5 text-right font-bold text-gray-800 whitespace-nowrap font-sans">
                             Rs {(supplier.totalPurchases || 0).toLocaleString()}
                           </td>
 
                           {/* Total Paid */}
-                          <td className="p-4 text-right font-bold text-green-700 whitespace-nowrap font-sans">
+                          <td className="py-3 px-2.5 text-right font-bold text-green-700 whitespace-nowrap font-sans">
                             Rs {(supplier.totalPaid || 0).toLocaleString()}
                           </td>
 
                           {/* Total Dues (Payable) */}
-                          <td className="p-4 text-right whitespace-nowrap">
+                          <td className="py-3 px-2.5 text-right whitespace-nowrap">
                             {payable > 0 ? (
                               <span className="inline-flex items-center gap-1.5 bg-amber-50 border border-[#DFAC43]/40 text-amber-950 px-2.5 py-1 rounded text-xs font-black whitespace-nowrap font-sans">
                                 <FiAlertTriangle className="text-xs text-[#DFAC43] shrink-0" />
@@ -323,7 +321,7 @@ const AdminExpenses = () => {
                           </td>
 
                           {/* Actions */}
-                          <td className="p-4 text-right whitespace-nowrap">
+                          <td className="py-3 px-2.5 text-right whitespace-nowrap">
                             <div className="flex justify-end gap-1.5 items-center whitespace-nowrap">
                               
                               {/* + Purchase Goods Button */}
@@ -364,7 +362,7 @@ const AdminExpenses = () => {
               </div>
 
               {/* 2. MOBILE VIEW (TABLE-TO-CARD PATTERN) */}
-              <div className="block md:hidden space-y-3">
+              <div className="xl:hidden grid md:grid-cols-2 gap-3 items-start">
                 {filteredSuppliers.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE).map((supplier) => {
                   const payable = Number(supplier.balancePayable) || 0;
                   return (
@@ -474,44 +472,44 @@ const AdminExpenses = () => {
           ) : (
             <>
               {/* 1. DESKTOP VIEW (TABLE) */}
-              <div className="hidden md:block overflow-x-auto border border-gray-200 rounded">
+              <div className="hidden xl:block overflow-x-auto border border-gray-200 rounded">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-[#0F172A] text-[#DFAC43] uppercase text-[10px] tracking-wider whitespace-nowrap">
-                      <th className="p-4 rounded-tl min-w-[200px]">Expense Detail</th>
-                      <th className="p-4 min-w-[140px]">Category</th>
-                      <th className="p-4 min-w-[120px]">Date</th>
-                      <th className="p-4 min-w-[140px]">Paid To</th>
-                      <th className="p-4 min-w-[110px]">Method</th>
-                      <th className="p-4 text-right min-w-[120px]">Amount</th>
-                      <th className="p-4 rounded-tr text-right min-w-[80px]">Action</th>
+                      <th className="py-3 px-2.5 rounded-tl">Expense Detail</th>
+                      <th className="py-3 px-2.5">Category</th>
+                      <th className="py-3 px-2.5">Date</th>
+                      <th className="py-3 px-2.5">Paid To</th>
+                      <th className="py-3 px-2.5">Method</th>
+                      <th className="py-3 px-2.5 text-right">Amount</th>
+                      <th className="py-3 px-2.5 rounded-tr text-right">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-100 font-medium">
                     {filteredExpenses.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE).map((exp) => (
                       <tr key={exp._id} className="hover:bg-gray-50/80 transition">
-                        <td className="p-4">
+                        <td className="py-3 px-2.5">
                           <p className="font-black text-gray-900 text-sm">{exp.title}</p>
                           {exp.notes && <p className="text-[11px] text-gray-500 mt-0.5">{exp.notes}</p>}
                         </td>
-                        <td className="p-4 whitespace-nowrap">
+                        <td className="py-3 px-2.5 whitespace-nowrap">
                           <span className="bg-slate-100 text-gray-800 px-2.5 py-1 rounded text-[10px] font-bold border border-gray-200 whitespace-nowrap">
                             {exp.category}
                           </span>
                         </td>
-                        <td className="p-4 text-gray-600 font-bold whitespace-nowrap">
+                        <td className="py-3 px-2.5 text-gray-600 font-bold whitespace-nowrap">
                           {new Date(exp.date).toLocaleDateString()}
                         </td>
-                        <td className="p-4 text-gray-800 font-bold whitespace-nowrap">{exp.paidTo || '-'}</td>
-                        <td className="p-4 whitespace-nowrap">
+                        <td className="py-3 px-2.5 text-gray-800 font-bold whitespace-nowrap">{exp.paidTo || '-'}</td>
+                        <td className="py-3 px-2.5 whitespace-nowrap">
                           <span className="bg-gray-100 text-gray-700 px-2 py-0.5 rounded text-[10px] font-semibold whitespace-nowrap">
                             {exp.paymentMethod || 'Cash'}
                           </span>
                         </td>
-                        <td className="p-4 text-right font-black text-gray-900 text-sm font-sans whitespace-nowrap">
+                        <td className="py-3 px-2.5 text-right font-black text-gray-900 text-sm font-sans whitespace-nowrap">
                           Rs {(exp.amount || 0).toLocaleString()}
                         </td>
-                        <td className="p-4 text-right whitespace-nowrap">
+                        <td className="py-3 px-2.5 text-right whitespace-nowrap">
                           <button
                             onClick={() => handleDeleteExpense(exp._id)}
                             disabled={deletingExpense}
@@ -528,7 +526,7 @@ const AdminExpenses = () => {
               </div>
 
               {/* 2. MOBILE VIEW (TABLE-TO-CARD PATTERN) */}
-              <div className="block md:hidden space-y-3">
+              <div className="xl:hidden grid md:grid-cols-2 gap-3 items-start">
                 {filteredExpenses.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE).map((exp) => (
                   <div 
                     key={exp._id} 

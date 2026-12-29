@@ -33,7 +33,7 @@ const WorkerSuitsTab = ({
           </div>
         ) : (
           <div className="overflow-x-auto bg-white border border-gray-200 rounded shadow-xs">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="stack-table w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="bg-gray-100 text-gray-700 font-black uppercase text-[10px] border-b border-gray-200">
                   <th className="p-3">Order / Suit ID</th>
@@ -47,22 +47,22 @@ const WorkerSuitsTab = ({
               <tbody className="divide-y divide-gray-100">
                 {currentSuits.map((item, idx) => (
                   <tr key={idx} className="hover:bg-gray-50 transition">
-                    <td className="p-3 whitespace-nowrap">
+                    <td data-label="Order / Suit ID" className="p-3 whitespace-nowrap">
                       <span className="bg-[#0F172A] text-[#DFAC43] font-mono text-[10px] font-black px-2 py-0.5 rounded">
                         {item.suitNumber || `BT-${item.orderNumber}-${item.suitIndex || 1}`}
                       </span>
                     </td>
-                    <td className="p-3">
+                    <td data-label="Fabric Details" className="p-3">
                       <span className="font-black text-gray-900 block">{item.fabricDetails}</span>
                       {item.volumeNo && <span className="text-[10px] text-gray-500 font-medium">Vol: {item.volumeNo}</span>}
                     </td>
-                    <td className="p-3 font-bold text-gray-800">
+                    <td data-label="Wearer / Customer" className="p-3 font-bold text-gray-800">
                       {item.wearerName || item.customerName}
                     </td>
-                    <td className="p-3 font-bold text-red-600 font-sans whitespace-nowrap">
+                    <td data-label="Delivery Due" className="p-3 font-bold text-red-600 font-sans whitespace-nowrap">
                       {new Date(item.deliveryDate).toLocaleDateString()}
                     </td>
-                    <td className="p-3 text-right font-black text-gray-900 font-sans whitespace-nowrap">
+                    <td data-label="Wage" className="p-3 text-right font-black text-gray-900 font-sans whitespace-nowrap">
                       Rs {worker.perSuitWage}
                     </td>
                     <td className="p-3 text-center whitespace-nowrap">
@@ -109,7 +109,7 @@ const WorkerSuitsTab = ({
           </div>
         ) : (
           <div className="overflow-x-auto bg-white border border-gray-200 rounded shadow-xs">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="stack-table w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="bg-gray-100 text-gray-700 font-black uppercase text-[10px] border-b border-gray-200">
                   <th className="p-3">Order / Suit ID</th>
@@ -123,22 +123,22 @@ const WorkerSuitsTab = ({
               <tbody className="divide-y divide-gray-100">
                 {currentSuits.map((item, idx) => (
                   <tr key={idx} className="hover:bg-gray-50 transition">
-                    <td className="p-3 whitespace-nowrap">
+                    <td data-label="Order / Suit ID" className="p-3 whitespace-nowrap">
                       <span className="bg-[#0F172A] text-[#DFAC43] font-mono text-[10px] font-black px-2 py-0.5 rounded">
                         {item.suitNumber || `BT-${item.orderNumber}-${item.suitIndex || 1}`}
                       </span>
                     </td>
-                    <td className="p-3">
+                    <td data-label="Fabric Details" className="p-3">
                       <span className="font-black text-gray-900 block">{item.fabricDetails}</span>
                       {item.volumeNo && <span className="text-[10px] text-gray-500 font-medium">Vol: {item.volumeNo}</span>}
                     </td>
-                    <td className="p-3 font-bold text-gray-800">
+                    <td data-label="Wearer / Customer" className="p-3 font-bold text-gray-800">
                       {item.wearerName || item.customerName}
                     </td>
-                    <td className="p-3 text-right font-black text-amber-700 font-sans whitespace-nowrap">
+                    <td data-label="Wage on Hold" className="p-3 text-right font-black text-amber-700 font-sans whitespace-nowrap">
                       Rs {worker.perSuitWage}
                     </td>
-                    <td className="p-3 text-center whitespace-nowrap">
+                    <td data-label="QC Status" className="p-3 text-center whitespace-nowrap">
                       <span className="bg-amber-100 text-amber-900 border border-amber-200 px-2.5 py-0.5 rounded text-[10px] font-black uppercase inline-flex items-center gap-1">
                         <FiClock /> Waiting QC Approval
                       </span>
@@ -175,7 +175,7 @@ const WorkerSuitsTab = ({
           </div>
         ) : (
           <div className="overflow-x-auto bg-white border border-gray-200 rounded shadow-xs">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="stack-table w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="bg-gray-100 text-gray-700 font-black uppercase text-[10px] border-b border-gray-200">
                   <th className="p-3">Order / Suit ID</th>
@@ -188,18 +188,18 @@ const WorkerSuitsTab = ({
               <tbody className="divide-y divide-gray-100">
                 {currentSuits.map((item, idx) => (
                   <tr key={idx} className="hover:bg-gray-50 transition">
-                    <td className="p-3 whitespace-nowrap">
+                    <td data-label="Order / Suit ID" className="p-3 whitespace-nowrap">
                       <span className="bg-[#0F172A] text-[#DFAC43] font-mono text-[10px] font-black px-2 py-0.5 rounded">
                         {item.suitNumber || `BT-${item.orderNumber}-${item.suitIndex || 1}`}
                       </span>
                     </td>
-                    <td className="p-3 font-black text-gray-900">
+                    <td data-label="Fabric Details" className="p-3 font-black text-gray-900">
                       {item.fabricDetails}
                     </td>
-                    <td className="p-3 font-bold text-gray-800">
+                    <td data-label="Wearer" className="p-3 font-bold text-gray-800">
                       {item.wearerName}
                     </td>
-                    <td className="p-3 text-red-900 font-bold bg-red-50/50">
+                    <td data-label="Admin Alteration Instructions" className="p-3 text-red-900 font-bold bg-red-50/50">
                       {item.reworkNotes || 'Please correct stitching and re-submit for QC.'}
                     </td>
                     <td className="p-3 text-center whitespace-nowrap">
@@ -244,7 +244,7 @@ const WorkerSuitsTab = ({
           </div>
         ) : (
           <div className="overflow-x-auto bg-white border border-gray-200 rounded shadow-xs">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="stack-table w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="bg-gray-100 text-gray-700 font-black uppercase text-[10px] border-b border-gray-200">
                   <th className="p-3">Order / Suit ID</th>
@@ -257,22 +257,22 @@ const WorkerSuitsTab = ({
               <tbody className="divide-y divide-gray-100">
                 {currentSuits.map((item, idx) => (
                   <tr key={idx} className="hover:bg-gray-50 transition">
-                    <td className="p-3 whitespace-nowrap">
+                    <td data-label="Order / Suit ID" className="p-3 whitespace-nowrap">
                       <span className="bg-[#0F172A] text-[#DFAC43] font-mono text-[10px] font-black px-2 py-0.5 rounded">
                         {item.suitNumber || `BT-${item.orderNumber}-${item.suitIndex || 1}`}
                       </span>
                     </td>
-                    <td className="p-3">
+                    <td data-label="Fabric Details" className="p-3">
                       <span className="font-black text-gray-900 block">{item.fabricDetails}</span>
                       {item.volumeNo && <span className="text-[10px] text-gray-500 font-medium">Vol: {item.volumeNo}</span>}
                     </td>
-                    <td className="p-3 font-bold text-gray-800">
+                    <td data-label="Wearer / Customer" className="p-3 font-bold text-gray-800">
                       {item.wearerName || item.customerName}
                     </td>
-                    <td className="p-3 text-right font-black text-green-600 font-sans whitespace-nowrap">
+                    <td data-label="Earned Wage" className="p-3 text-right font-black text-green-600 font-sans whitespace-nowrap">
                       + Rs {worker.perSuitWage}
                     </td>
-                    <td className="p-3 text-center whitespace-nowrap">
+                    <td data-label="Status" className="p-3 text-center whitespace-nowrap">
                       <span className="bg-green-100 text-green-800 border border-green-200 px-2.5 py-0.5 rounded text-[10px] font-black uppercase inline-flex items-center gap-1">
                         <FiCheckCircle /> QC Passed
                       </span>

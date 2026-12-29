@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useGetOffers } from '../hooks/useOffers';
+import Preloader from './Preloader';
 
 const defaultFallbackOffers = [
     {
@@ -71,18 +72,7 @@ const Offers = () => {
                 </div>
                 
                 {isLoading && offers.length === 0 ? (
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-                        {[1, 2, 3].map((n) => (
-                            <div key={n} className="bg-white rounded overflow-hidden shadow-sm animate-pulse h-96 flex flex-col">
-                                <div className="h-60 bg-gray-200"></div>
-                                <div className="p-6 space-y-4">
-                                    <div className="h-6 bg-gray-200 rounded w-3/4"></div>
-                                    <div className="h-4 bg-gray-200 rounded w-full"></div>
-                                    <div className="h-4 bg-gray-200 rounded w-1/2"></div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                    <Preloader />
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
                         {offers.map((offer) => {

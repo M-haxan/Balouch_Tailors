@@ -3,6 +3,7 @@ import { useGetCustomers } from '../hooks/useCustomers';
 import { FiSearch, FiScissors, FiChevronDown, FiChevronUp, FiUser, FiPhone } from 'react-icons/fi';
 import { formatPhone } from '../utils/formatters';
 import { contactOf } from '../utils/family';
+import Preloader from '../components/Preloader';
 
 const AdminMeasurements = () => {
   const { data: customers = [], isLoading } = useGetCustomers();
@@ -56,7 +57,7 @@ const AdminMeasurements = () => {
 
       {/* CONTENT AREA */}
       {isLoading ? (
-        <div className="text-center py-20 text-gray-500 font-bold">Loading measurement records...</div>
+        <Preloader size="section" label="Loading measurement records..." />
       ) : filteredCustomers.length === 0 ? (
         <div className="text-center py-16 bg-gray-50 rounded border-2 border-dashed border-gray-200 text-gray-500">
           No records matching your search.

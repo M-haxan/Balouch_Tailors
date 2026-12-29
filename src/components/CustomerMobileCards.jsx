@@ -14,7 +14,7 @@ const CustomerMobileCards = ({ customers = [] }) => {
   const navigate = useNavigate();
 
   return (
-    <div className="block md:hidden space-y-3">
+    <div className="xl:hidden grid md:grid-cols-2 gap-3 items-start">
       {customers.map((customer) => {
         const bal = Number(customer.khataBalance) || 0;
         const formattedId = customer.customerNumber 

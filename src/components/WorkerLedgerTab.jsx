@@ -1,5 +1,6 @@
 import React from 'react';
 import Pagination from './Pagination';
+import Preloader from './Preloader';
 
 const WorkerLedgerTab = ({
   loadingLedger,
@@ -19,12 +20,12 @@ const WorkerLedgerTab = ({
       <div className="bg-white border border-gray-200 rounded p-5 shadow-sm space-y-4">
         <h3 className="font-black text-black text-sm uppercase tracking-wider border-b border-gray-100 pb-2">Active Ledger (Pending Settle)</h3>
         {loadingLedger ? (
-          <div className="text-center py-4 text-xs text-gray-500">Loading ledger entries...</div>
+          <Preloader size="section" label="Loading ledger entries..." />
         ) : pendingLedger.length === 0 ? (
           <p className="text-xs text-gray-400 italic">No pending entries. Your account is fully settled!</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="stack-table w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="bg-gray-50 text-gray-600 font-bold uppercase border-b border-gray-200 text-[10px]">
                   <th className="p-2.5">Date</th>
@@ -37,15 +38,15 @@ const WorkerLedgerTab = ({
               <tbody className="divide-y divide-gray-100">
                 {paginatedLedger.map(entry => (
                   <tr key={entry._id} className="hover:bg-gray-50">
-                    <td className="p-2.5 text-gray-500 font-semibold">{new Date(entry.date).toLocaleDateString()}</td>
-                    <td className="p-2.5 font-bold text-gray-800">{entry.description}</td>
-                    <td className="p-2.5 text-right font-black text-green-600 font-sans">
+                    <td data-label="Date" className="p-2.5 text-gray-500 font-semibold">{new Date(entry.date).toLocaleDateString()}</td>
+                    <td data-label="Details" className="p-2.5 font-bold text-gray-800">{entry.description}</td>
+                    <td data-label="Wages (+)" className="p-2.5 text-right font-black text-green-600 font-sans">
                       {entry.type === 'suit' ? `+ Rs ${entry.amount}` : '-'}
                     </td>
-                    <td className="p-2.5 text-right font-black text-red-600 font-sans">
+                    <td data-label="Advance (-)" className="p-2.5 text-right font-black text-red-600 font-sans">
                       {entry.type === 'advance' ? `${entry.amount > 0 ? '-' : '+'} Rs ${Math.abs(entry.amount)}` : '-'}
                     </td>
-                    <td className="p-2.5 text-center">
+                    <td data-label="Status" className="p-2.5 text-center">
                       <span className="bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded text-[9px] font-black uppercase">
                         {entry.status}
                       </span>
@@ -68,7 +69,7 @@ const WorkerLedgerTab = ({
       <div className="bg-white border border-gray-200 rounded p-5 shadow-sm space-y-4">
         <h3 className="font-black text-black text-sm uppercase tracking-wider border-b border-gray-100 pb-2">Paid Salary History</h3>
         {loadingPayments ? (
-          <div className="text-center py-4 text-xs text-gray-500">Loading payment history...</div>
+          <Preloader size="section" label="Loading payment history..." />
         ) : paymentsData.length === 0 ? (
           <p className="text-xs text-gray-400 italic">No paid salary records found.</p>
         ) : (

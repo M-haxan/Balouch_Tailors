@@ -8,6 +8,7 @@ import { formatPhone } from '../utils/formatters';
 import { rs, slipDate, volumeOf } from '../utils/slip';
 import PrintSlip from '../components/print/PrintSlip';
 import { SlipFooter, SlipHeader, SlipRow, SlipSection } from '../components/print/SlipParts';
+import Preloader from '../components/Preloader';
 
 const TrackingQr = ({ orderNumber }) => {
   const [failed, setFailed] = useState(false);
@@ -33,9 +34,10 @@ const InvoicePrint = () => {
   const { data: order, isLoading } = useGetOrderById(id);
 
   const customerId = order?.customer?._id;
-  const { data: duesData } = useCustomerDues(customerId, { enabled: Boolean(customerId) });
+  const { data: duesData, isLoading: loadingDues } = useCustomerDues(customerId, { enabled: Boolean(customerId) });
 
-  if (isLoading) return <div className="p-10 text-center font-bold text-gray-500">Loading slip data...</div>;
+  // The dues are printed on the slip, so it waits for them too
+  if (isLoading || loadingDues) return <Preloader size="page" label="Loading slip data..." />;
   if (!order) return <div className="p-10 text-center text-red-500 font-bold">Order not found!</div>;
 
   // Dues of the customer's other orders

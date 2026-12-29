@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useCapacityDay } from '../hooks/useCapacity';
 import { showDate } from '../utils/capacity';
+import Preloader from './Preloader';
 
 const OrderRow = ({ order, note, count, noteClass = 'text-gray-500' }) => (
   <Link
@@ -27,7 +28,7 @@ const CapacityDayDetails = ({ date }) => {
   const { data, isLoading, isError } = useCapacityDay(date);
 
   if (!date) return <h3 className="font-black text-sm text-gray-900">Click a date to see its orders</h3>;
-  if (isLoading) return <p className="text-xs font-bold text-gray-500">Loading...</p>;
+  if (isLoading) return <Preloader size="small" label="Loading..." />;
   if (isError) return <p className="text-xs font-bold text-red-600">Could not load the details. Please try again.</p>;
 
   const { room, due, others, finishedToday } = data;

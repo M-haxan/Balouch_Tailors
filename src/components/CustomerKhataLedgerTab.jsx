@@ -16,7 +16,7 @@ const CustomerKhataLedgerTab = ({
   openSettleModal,
   openRefundModal
 }) => {
-  const isMobile = useIsMobile(768);
+  const isMobile = useIsMobile(1280);
   const [isPrintModalOpen, setIsPrintModalOpen] = useState(false);
   const { data: shopSettings } = useGetShopSettings();
   const shopName = shopSettings?.shopName || 'Balouch Tailors';
@@ -124,7 +124,7 @@ const CustomerKhataLedgerTab = ({
               </h3>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs bg-white border border-amber-200 rounded">
+              <table className="stack-table w-full text-left text-xs bg-white border border-amber-200 rounded">
                 <thead>
                   <tr className="bg-amber-100/60 text-amber-950 font-black text-[10px] uppercase border-b border-amber-200">
                     <th className="p-2.5">Order No</th>
@@ -138,11 +138,11 @@ const CustomerKhataLedgerTab = ({
                 <tbody className="divide-y divide-amber-100">
                   {openOrders.map(o => (
                     <tr key={o._id} className="hover:bg-amber-50/50">
-                      <td className="p-2.5 font-black font-sans">#BT-{o.orderNumber}</td>
-                      <td className="p-2.5 text-gray-600">{new Date(o.bookingDate).toLocaleDateString()}</td>
-                      <td className="p-2.5 text-right font-bold">Rs {(o.netAmount || o.totalAmount)?.toLocaleString()}</td>
-                      <td className="p-2.5 text-right font-bold text-emerald-700">Rs {(o.paidAmount || o.advancePaid || 0)?.toLocaleString()}</td>
-                      <td className="p-2.5 text-right font-black text-red-600">Rs {o.due?.toLocaleString()}</td>
+                      <td data-label="Order No" className="p-2.5 font-black font-sans">#BT-{o.orderNumber}</td>
+                      <td data-label="Booking Date" className="p-2.5 text-gray-600">{new Date(o.bookingDate).toLocaleDateString()}</td>
+                      <td data-label="Net Bill" className="p-2.5 text-right font-bold">Rs {(o.netAmount || o.totalAmount)?.toLocaleString()}</td>
+                      <td data-label="Paid" className="p-2.5 text-right font-bold text-emerald-700">Rs {(o.paidAmount || o.advancePaid || 0)?.toLocaleString()}</td>
+                      <td data-label="Due" className="p-2.5 text-right font-black text-red-600">Rs {o.due?.toLocaleString()}</td>
                       <td className="p-2.5 text-center">
                         <button
                           type="button"

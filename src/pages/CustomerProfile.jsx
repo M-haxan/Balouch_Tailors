@@ -51,6 +51,7 @@ import {
 import { FaMoneyBillWave } from 'react-icons/fa';
 import { FaWhatsapp } from 'react-icons/fa';
 import { toast } from 'react-toastify';
+import Preloader from '../components/Preloader';
 
 const CUSTOMER_TABS = ['overview', 'family', 'measurements', 'orders', 'khata'];
 
@@ -85,10 +86,7 @@ const CustomerProfile = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-[80vh] flex flex-col items-center justify-center bg-white p-6">
-        <div className="w-12 h-12 border-4 border-gray-200 border-t-[#DFAC43] rounded-full animate-spin mb-4"></div>
-        <p className="text-gray-600 font-bold text-sm tracking-wide">Loading Customer Profile...</p>
-      </div>
+      <Preloader size="page" label="Loading Customer Profile..." />
     );
   }
 

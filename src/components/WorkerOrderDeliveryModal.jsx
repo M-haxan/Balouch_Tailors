@@ -5,6 +5,7 @@ import { newIdempotencyKey } from '../utils/idempotency';
 import { defaultSelection, summarizeDelivery } from '../utils/orderDelivery';
 import DeliveryItemsPicker from './DeliveryItemsPicker';
 import { FiCheckCircle, FiX, FiAlertTriangle, FiCheck } from 'react-icons/fi';
+import Preloader from './Preloader';
 
 const PAYMENT_METHODS = ['Cash', 'JazzCash', 'EasyPaisa', 'Bank Transfer', 'Card'];
 
@@ -16,7 +17,7 @@ const WorkerOrderDeliveryModal = ({ order, worker = {}, closeModal, onDelivered 
   const voidedPayments = useMemo(() => orderPayments.filter(p => p.status === 'voided' || p.status === 'void'), [orderPayments]);
 
   const customerId = order.customer?._id || order.customer;
-  const { data: duesData } = useCustomerDues(customerId, {
+  const { data: duesData, isLoading: loadingDues } = useCustomerDues(customerId, {
     enabled: Boolean(customerId)
   });
 
@@ -234,6 +235,7 @@ const WorkerOrderDeliveryModal = ({ order, worker = {}, closeModal, onDelivered 
           </div>
 
           {/* Section 2: Previous Dues Collection (Optional) */}
+          {loadingDues && <Preloader size="small" label="Loading previous dues..." />}
           {otherOpenOrders.length > 0 && (
             <div className="bg-amber-50/60 border border-amber-200 rounded p-3 space-y-2">
               <div className="flex justify-between items-center">
@@ -346,7 +348,7 @@ const WorkerOrderDeliveryModal = ({ order, worker = {}, closeModal, onDelivered 
             </button>
             <button
               type="submit"
-              disabled={isPending || selectedIds.length === 0}
+              disabled={isPending || loadingDues || selectedIds.length === 0}
               className="bg-[#0F172A] hover:bg-[#DFAC43] text-white hover:text-[#0F172A] text-xs font-black px-5 py-2.5 rounded transition shadow flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               <FiCheckCircle /> {isPending ? 'Processing...' : 'Confirm Delivery'}

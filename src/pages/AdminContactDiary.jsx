@@ -7,6 +7,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 import { useGetCustomers } from '../hooks/useCustomers';
 import Pagination from '../components/Pagination';
 import { formatPhone, getCleanPhoneForWA, isValidWANumber } from '../utils/formatters';
+import Preloader from '../components/Preloader';
 
 const PAGE_SIZE = 25;
 
@@ -88,7 +89,7 @@ const AdminContactDiary = () => {
       )}
 
       {isLoading ? (
-        <div className="text-center py-20 text-gray-500 font-medium">{t('common.loading')}</div>
+        <Preloader label={t('common.loading')} />
       ) : isError ? (
         <div className="text-center py-20 text-red-600 font-bold text-sm">{t('contacts.loadFailed')}</div>
       ) : filtered.length === 0 ? (
@@ -100,7 +101,7 @@ const AdminContactDiary = () => {
               <thead className="bg-[#0F172A] text-[#DFAC43] text-[10px] sm:text-xs uppercase">
                 <tr>
                   <th className="p-3">{t('contacts.name')}</th>
-                  <th className="p-3">{t('contacts.phone')}</th>
+                  <th className="p-3 hidden sm:table-cell">{t('contacts.phone')}</th>
                   <th className="p-3">{t('contacts.whatsapp')}</th>
                   <th className="p-3 text-right">{t('contacts.message')}</th>
                 </tr>
@@ -110,8 +111,10 @@ const AdminContactDiary = () => {
                   <tr key={c.id} className="hover:bg-gray-50">
                     <td className="p-3 font-bold text-gray-900">
                       <Link to={`/admin/customers/${c.id}`} className="hover:underline">{c.name}</Link>
+                      {/* phones: the number is below the name instead of in its own column */}
+                      <a href={`tel:${c.phone}`} dir="ltr" className="sm:hidden block font-semibold text-gray-500 mt-0.5">{c.phone}</a>
                     </td>
-                    <td className="p-3 whitespace-nowrap">
+                    <td className="p-3 whitespace-nowrap hidden sm:table-cell">
                       <a href={`tel:${c.phone}`} dir="ltr" className="hover:underline">{c.phone}</a>
                     </td>
                     <td className="p-3 whitespace-nowrap" dir="ltr">{c.whatsapp}</td>
@@ -121,9 +124,10 @@ const AdminContactDiary = () => {
                           href={`https://wa.me/${c.waNumber}`}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={t('contacts.whatsapp')}
                           className="inline-flex items-center gap-1.5 bg-green-600 hover:bg-green-700 text-white font-bold px-2.5 py-1.5 rounded text-xs"
                         >
-                          <FaWhatsapp /> {t('contacts.whatsapp')}
+                          <FaWhatsapp /> <span className="hidden sm:inline">{t('contacts.whatsapp')}</span>
                         </a>
                       ) : (
                         <span className="text-red-600 font-bold text-xs">{t('contacts.invalid')}</span>

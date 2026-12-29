@@ -22,7 +22,7 @@ const OrderMobileCards = ({
   navigate
 }) => {
   return (
-    <div className="block md:hidden space-y-3">
+    <div className="xl:hidden grid md:grid-cols-2 gap-3 items-start">
       {orders.map((order) => {
         const hasPendingQC = order.suits?.some(s => s.stitchingStatus === 'Submitted for Inspection');
         const hasRework = order.suits?.some(s => s.stitchingStatus === 'Rework Required');
@@ -43,9 +43,8 @@ const OrderMobileCards = ({
                 <span className="font-black text-base text-[#0F172A] block">
                   #BT-{order.orderNumber}
                 </span>
-                <div className="flex items-center gap-1.5 text-[11px] text-gray-500 font-medium mt-0.5">
+                <div className="flex flex-wrap items-center gap-x-1.5 text-[11px] text-gray-500 font-medium mt-0.5">
                   <span>Booked: {new Date(order.bookingDate).toLocaleDateString()}</span>
-                  <span>•</span>
                   <span className="font-bold text-amber-950">Due: {new Date(order.deliveryDate).toLocaleDateString()}</span>
                 </div>
               </div>

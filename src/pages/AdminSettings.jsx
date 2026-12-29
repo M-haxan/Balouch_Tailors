@@ -43,6 +43,7 @@ import { useTranslation } from 'react-i18next';
 import { useUrlState } from '../hooks/useNavigationState';
 import StickyBar from '../components/StickyBar';
 import CapacitySettings from '../components/CapacitySettings';
+import Preloader from '../components/Preloader';
 
 const AdminSettings = () => {
   const { t } = useTranslation();
@@ -288,7 +289,7 @@ const AdminSettings = () => {
                 </div>
 
                 {loadingTailoring ? (
-                  <div className="py-20 text-center text-sm font-bold text-gray-400">Loading Categories...</div>
+                  <Preloader size="section" label="Loading Categories..." />
                 ) : garmentServices.length === 0 ? (
                   <div className="text-center py-16 border-2 border-dashed border-gray-200 rounded p-6">
                     <FiLayers className="text-4xl text-gray-300 mx-auto mb-3" />
@@ -369,7 +370,7 @@ const AdminSettings = () => {
                 </div>
 
                 {loadingTailoring ? (
-                  <div className="py-20 text-center text-sm font-bold text-gray-400">Loading Customizations...</div>
+                  <Preloader size="section" label="Loading Customizations..." />
                 ) : customizations.length === 0 ? (
                   <div className="text-center py-16 border-2 border-dashed border-gray-200 rounded p-6">
                     <FiTag className="text-4xl text-gray-300 mx-auto mb-3" />
@@ -459,7 +460,7 @@ const AdminSettings = () => {
             </div>
 
             {loadingTemplates ? (
-              <div className="text-center py-10 text-gray-500">Loading templates...</div>
+              <Preloader size="section" label="Loading templates..." />
             ) : templates.length === 0 ? (
               <div className="text-center py-16 border-2 border-dashed border-gray-200 rounded">
                 <p className="text-gray-500 mb-4">No measurement templates found.</p>
@@ -869,7 +870,7 @@ const ShopGeneralSettings = () => {
   };
 
   if (isLoading) {
-    return <div className="text-center py-16 text-gray-500 font-bold">Loading shop branding settings...</div>;
+    return <Preloader size="section" label="Loading shop branding settings..." />;
   }
 
   return (

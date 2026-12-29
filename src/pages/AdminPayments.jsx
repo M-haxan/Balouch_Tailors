@@ -73,9 +73,7 @@ const AdminPayments = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-[80vh] flex items-center justify-center">
-        <Preloader />
-      </div>
+      <Preloader size="page" />
     );
   }
 
@@ -292,7 +290,7 @@ const AdminPayments = () => {
         </div>
 
         {/* Invoices List Content */}
-        {orders.length === 0 ? (
+        {isPlaceholderData ? <Preloader /> : orders.length === 0 ? (
           <div className="text-center py-12 border-2 border-dashed border-gray-200 rounded p-6">
             <FiCreditCard className="text-3xl text-gray-300 mx-auto mb-2" />
             <p className="text-gray-600 text-xs font-bold">No orders found matching the filter.</p>
@@ -301,19 +299,19 @@ const AdminPayments = () => {
           <div className="space-y-4">
             
             {/* 1. DESKTOP VIEW (TABLE) */}
-            <div className="hidden md:block border border-gray-200 rounded overflow-hidden shadow-xs">
+            <div className="hidden xl:block border border-gray-200 rounded overflow-hidden shadow-xs">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead className="bg-[#0F172A] text-[#DFAC43] font-black uppercase text-[10px] tracking-wider border-b border-gray-200">
                     <tr>
-                      <th className="py-3.5 px-4 w-28">Invoice #</th>
-                      <th className="py-3.5 px-4 min-w-[160px]">Customer</th>
-                      <th className="py-3.5 px-4 min-w-[110px]">Booking Date</th>
-                      <th className="py-3.5 px-4 text-right min-w-[100px]">Total Bill</th>
-                      <th className="py-3.5 px-4 text-right min-w-[110px]">Advance Paid</th>
-                      <th className="py-3.5 px-4 text-right min-w-[130px]">Remaining Balance</th>
-                      <th className="py-3.5 px-4 text-center min-w-[110px]">Payment Status</th>
-                      <th className="py-3.5 px-4 text-center min-w-[120px]">Actions</th>
+                      <th className="py-3.5 px-3 w-28">Invoice #</th>
+                      <th className="py-3.5 px-3">Customer</th>
+                      <th className="py-3.5 px-3">Booking Date</th>
+                      <th className="py-3.5 px-3 text-right">Total Bill</th>
+                      <th className="py-3.5 px-3 text-right">Advance Paid</th>
+                      <th className="py-3.5 px-3 text-right">Remaining Balance</th>
+                      <th className="py-3.5 px-3 text-center">Payment Status</th>
+                      <th className="py-3.5 px-3 text-center">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-100 font-medium">
@@ -329,12 +327,12 @@ const AdminPayments = () => {
                         <tr key={ord._id} className="hover:bg-gray-50/80 transition">
                           
                           {/* Invoice # */}
-                          <td className="py-3.5 px-4 font-black text-[#0F172A]">
+                          <td className="py-3.5 px-3 font-black text-[#0F172A]">
                             #BT-{ord.orderNumber}
                           </td>
 
                           {/* Customer */}
-                          <td className="py-3.5 px-4">
+                          <td className="py-3.5 px-3">
                             <div className="flex items-center gap-2">
                               <div>
                                 <span className="font-bold text-gray-900 block">
@@ -357,22 +355,22 @@ const AdminPayments = () => {
                           </td>
 
                           {/* Booking Date */}
-                          <td className="py-3.5 px-4 text-gray-700 whitespace-nowrap">
+                          <td className="py-3.5 px-3 text-gray-700 whitespace-nowrap">
                             {new Date(ord.bookingDate || ord.createdAt).toLocaleDateString()}
                           </td>
 
                           {/* Total Bill */}
-                          <td className="py-3.5 px-4 text-right font-black font-sans text-gray-900">
+                          <td className="py-3.5 px-3 text-right whitespace-nowrap font-black font-sans text-gray-900">
                             Rs {total.toLocaleString()}
                           </td>
 
                           {/* Advance Paid */}
-                          <td className="py-3.5 px-4 text-right font-bold font-sans text-green-700">
+                          <td className="py-3.5 px-3 text-right whitespace-nowrap font-bold font-sans text-green-700">
                             Rs {advance.toLocaleString()}
                           </td>
 
                           {/* Remaining Balance */}
-                          <td className="py-3.5 px-4 text-right font-black font-sans">
+                          <td className="py-3.5 px-3 text-right whitespace-nowrap font-black font-sans">
                             {balance > 0 ? (
                               <span className="text-amber-950 bg-amber-50 border border-[#DFAC43]/40 px-2 py-0.5 rounded text-xs">
                                 Rs {balance.toLocaleString()}
@@ -383,7 +381,7 @@ const AdminPayments = () => {
                           </td>
 
                           {/* Payment Status Badge */}
-                          <td className="py-3.5 px-4 text-center whitespace-nowrap">
+                          <td className="py-3.5 px-3 text-center whitespace-nowrap">
                             <span className={`px-2.5 py-0.5 rounded text-[10px] font-black uppercase ${
                               isPaid 
                                 ? 'bg-green-100 text-green-800 border border-green-200' 
@@ -396,7 +394,7 @@ const AdminPayments = () => {
                           </td>
 
                           {/* Actions */}
-                          <td className="py-3.5 px-4 text-center">
+                          <td className="py-3.5 px-3 text-center">
                             <div className="flex items-center justify-center gap-1.5">
                               <button
                                 onClick={() => navigate(`/admin/print/${ord._id}`)}
@@ -427,7 +425,7 @@ const AdminPayments = () => {
             </div>
 
             {/* 2. MOBILE VIEW (TABLE-TO-CARD PATTERN) */}
-            <div className="block md:hidden space-y-3">
+            <div className="xl:hidden grid md:grid-cols-2 gap-3 items-start">
               {orders.map((ord) => {
                 const total = Number(ord.totalAmount) || 0;
                 const advance = Number(ord.paidAmount ?? ord.advancePaid) || 0;

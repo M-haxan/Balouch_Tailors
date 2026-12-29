@@ -15,16 +15,16 @@ const CustomerDesktopTable = ({ customers = [] }) => {
   const navigate = useNavigate();
 
   return (
-    <div className="hidden md:block overflow-x-auto border border-gray-200 rounded">
+    <div className="hidden xl:block overflow-x-auto border border-gray-200 rounded">
       <table className="w-full text-left border-collapse">
         <thead>
           <tr className="bg-[#0F172A] text-[#DFAC43] text-xs uppercase tracking-wider">
-            <th className="p-4">ID</th>
-            <th className="p-4">{t('customers.customerName')}</th>
-            <th className="p-4">{t('customers.phone')}</th>
-            <th className="p-4">{t('customers.balanceDue')}</th>
-            <th className="p-4">{t('customers.address')}</th>
-            <th className="p-4 text-right">{t('common.actions')}</th>
+            <th className="py-3 px-2">ID</th>
+            <th className="py-3 px-2">{t('customers.customerName')}</th>
+            <th className="py-3 px-2">{t('customers.phone')}</th>
+            <th className="py-3 px-2">{t('customers.balanceDue')}</th>
+            <th className="py-3 px-2">{t('customers.address')}</th>
+            <th className="py-3 px-2 text-right">{t('common.actions')}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-gray-100">
@@ -37,23 +37,23 @@ const CustomerDesktopTable = ({ customers = [] }) => {
             return (
               <tr key={customer._id} className="hover:bg-gray-50 transition text-sm">
                 {/* CUSTOMER ID */}
-                <td className="p-4 font-black text-gray-900 whitespace-nowrap">
+                <td className="py-3 px-2 font-black text-gray-900 whitespace-nowrap">
                   <span className="bg-gray-100 border border-gray-200 text-gray-800 text-xs px-2 py-1 rounded font-sans">
                     {formattedId}
                   </span>
                 </td>
 
                 {/* CLIENT NAME & AVATAR */}
-                <td className="p-4 font-bold text-gray-900">
+                <td className="py-3 px-2 font-bold text-gray-900">
                   <div className="flex items-center gap-3">
                     {customer.profileImage?.url ? (
                       <img
                         src={customer.profileImage.url} 
                         alt={customer.name} 
-                        className="w-9 h-9 rounded object-cover border border-gray-200" 
+                        className="w-9 h-9 shrink-0 rounded object-cover border border-gray-200" 
                       />
                     ) : (
-                      <div className="w-9 h-9 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center text-xs font-black uppercase">
+                      <div className="w-9 h-9 shrink-0 rounded bg-[#0F172A] text-[#DFAC43] flex items-center justify-center text-xs font-black uppercase">
                         {customer.name[0]}
                       </div>
                     )}
@@ -69,17 +69,17 @@ const CustomerDesktopTable = ({ customers = [] }) => {
                 </td>
 
                 {/* CONTACT & WHATSAPP */}
-                <td className="p-4 text-gray-600 font-medium whitespace-nowrap">
+                <td className="py-3 px-2 text-gray-600 font-medium whitespace-nowrap">
                   <div>
                     <p className="font-semibold text-gray-900">{formatPhone(contactOf(customer).phone)}</p>
                   </div>
                 </td>
                 
                 {/* KHATA BALANCE BADGE */}
-                <td className="p-4 whitespace-nowrap">
+                <td className="py-3 px-2 whitespace-nowrap">
                   {bal > 0 ? (
                     <span className="inline-flex items-center gap-1 bg-red-50 border border-red-200 text-red-900 px-2.5 py-1 rounded text-xs font-black">
-                      <FiAlertTriangle className="text-xs text-red-600" /> {t('customers.balanceDue')}: Rs {bal.toLocaleString()}
+                      <FiAlertTriangle className="text-xs text-red-600" /> Rs {bal.toLocaleString()}
                     </span>
                   ) : bal < 0 ? (
                     <span className="inline-flex items-center gap-1 bg-green-50 border border-green-200 text-green-900 px-2.5 py-1 rounded text-xs font-black">
@@ -92,10 +92,10 @@ const CustomerDesktopTable = ({ customers = [] }) => {
                   )}
                 </td>
 
-                <td className="p-4 text-gray-600 text-xs max-w-xs truncate">{contactOf(customer).address || '-'}</td>
+                <td className="py-3 px-2 text-gray-600 text-xs max-w-[9rem] truncate" title={contactOf(customer).address || undefined}>{contactOf(customer).address || '-'}</td>
                 
                 {/* 2 CLEAN ACTION BUTTONS ONLY: VIEW PROFILE & + NEW ORDER */}
-                <td className="p-4 text-right whitespace-nowrap">
+                <td className="py-3 px-2 text-right whitespace-nowrap">
                   <div className="flex items-center justify-end gap-2">
                     {/* 1. View Profile Button */}
                     <button 

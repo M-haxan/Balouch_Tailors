@@ -37,6 +37,7 @@ import {
 import { FaMoneyBillWave } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
+import Preloader from '../components/Preloader';
 
 const AdminWorkers = () => {
   const { t } = useTranslation();
@@ -156,7 +157,7 @@ const AdminWorkers = () => {
 
       {/* WORKERS LIST (TABLE ON MD+, CARDS ON MOBILE) */}
       {isLoading ? (
-        <div className="text-center py-20 text-gray-500 font-medium">{t('common.loading')}</div>
+        <Preloader label={t('common.loading')} />
       ) : filteredWorkers.length === 0 ? (
         <div className="text-center py-20 bg-gray-50 border-2 border-dashed border-gray-200 rounded">
           <p className="text-gray-500 mb-2">{t('workers.noWorkersFound')}</p>
@@ -165,7 +166,7 @@ const AdminWorkers = () => {
         <div className="space-y-4">
           
           {/* 1. DESKTOP & TABLET VIEW (TABLE) */}
-          <div className="hidden md:block overflow-x-auto rounded border border-gray-200 shadow-2xs bg-white">
+          <div className="hidden xl:block overflow-x-auto rounded border border-gray-200 shadow-2xs bg-white">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-[#0F172A] text-[#DFAC43] text-xs uppercase tracking-wider whitespace-nowrap">
@@ -260,7 +261,7 @@ const AdminWorkers = () => {
           </div>
 
           {/* 2. MOBILE VIEW (TABLE-TO-CARD PATTERN) */}
-          <div className="block md:hidden space-y-3">
+          <div className="xl:hidden grid md:grid-cols-2 gap-3 items-start">
             {paginatedWorkers.map((worker) => (
               <div 
                 key={worker._id} 
@@ -1515,14 +1516,14 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
           {/* 1. ASSIGNED SUITS (PENDING STITCHING) TAB */}
           {activeSubTab === 'assigned' && (
             loadingDetails ? (
-              <div className="text-center py-10 text-gray-500 font-bold">Loading assignments...</div>
+              <Preloader size="section" label="Loading assignments..." />
             ) : assignedSuits.length === 0 ? (
               <div className="text-center py-16 bg-gray-50 border border-gray-200 rounded text-gray-400 font-bold text-xs italic">
                 No suits currently assigned for stitching.
               </div>
             ) : (
               <div className="overflow-x-auto bg-white border border-gray-200 rounded shadow-xs">
-                <table className="w-full text-left border-collapse text-xs">
+                <table className="stack-table w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-gray-100 text-gray-700 font-black uppercase text-[10px] border-b border-gray-200">
                       <th className="p-3">Order / Suit ID</th>
@@ -1536,25 +1537,25 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
                   <tbody className="divide-y divide-gray-100">
                     {paginatedAssignedSuits.map((suit, sIdx) => (
                       <tr key={suit.suitId || sIdx} className="hover:bg-gray-50 transition">
-                        <td className="p-3">
+                        <td data-label="Order / Suit ID" className="p-3">
                           <span className="bg-[#0F172A] text-[#DFAC43] font-mono text-[10px] font-black px-2 py-0.5 rounded">
                             #BT-{suit.orderNumber}
                           </span>
                         </td>
-                        <td className="p-3">
+                        <td data-label="Fabric & Suit Details" className="p-3">
                           <span className="font-black text-gray-900 block">{suit.fabricDetails}</span>
                           {suit.volumeNo && <span className="text-[10px] text-gray-500 font-medium">Vol: {suit.volumeNo}</span>}
                         </td>
-                        <td className="p-3">
+                        <td data-label="Wearer / Customer" className="p-3">
                           <span className="font-bold text-gray-800">{suit.wearerName || 'Customer'}</span>
                         </td>
-                        <td className="p-3 font-bold text-red-600 font-sans">
+                        <td data-label="Delivery Due" className="p-3 font-bold text-red-600 font-sans">
                           {new Date(suit.deliveryDate).toLocaleDateString()}
                         </td>
-                        <td className="p-3 text-right font-black text-gray-900 font-sans">
+                        <td data-label="Stitch Wage" className="p-3 text-right font-black text-gray-900 font-sans">
                           Rs {worker.perSuitWage}
                         </td>
-                        <td className="p-3 text-center">
+                        <td data-label="Status" className="p-3 text-center">
                           <span className="bg-yellow-100 text-yellow-800 border border-yellow-200 text-[10px] font-black px-2.5 py-0.5 rounded uppercase">
                             Assigned
                           </span>
@@ -1576,14 +1577,14 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
           {/* 2. STITCHED SUITS (COMPLETED) TAB */}
           {activeSubTab === 'stitched' && (
             loadingDetails ? (
-              <div className="text-center py-10 text-gray-500 font-bold">Loading completed suits...</div>
+              <Preloader size="section" label="Loading completed suits..." />
             ) : stitchedSuits.length === 0 ? (
               <div className="text-center py-16 bg-gray-50 border border-gray-200 rounded text-gray-400 font-bold text-xs italic">
                 No suits marked as completed in current cycle.
               </div>
             ) : (
               <div className="overflow-x-auto bg-white border border-gray-200 rounded shadow-xs">
-                <table className="w-full text-left border-collapse text-xs">
+                <table className="stack-table w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-gray-100 text-gray-700 font-black uppercase text-[10px] border-b border-gray-200">
                       <th className="p-3">Order / Suit ID</th>
@@ -1596,22 +1597,22 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
                   <tbody className="divide-y divide-gray-100">
                     {paginatedStitchedSuits.map((suit, sIdx) => (
                       <tr key={suit.suitId || sIdx} className="hover:bg-gray-50 transition">
-                        <td className="p-3">
+                        <td data-label="Order / Suit ID" className="p-3">
                           <span className="bg-[#0F172A] text-[#DFAC43] font-mono text-[10px] font-black px-2 py-0.5 rounded">
                             #BT-{suit.orderNumber}
                           </span>
                         </td>
-                        <td className="p-3">
+                        <td data-label="Fabric & Suit Details" className="p-3">
                           <span className="font-black text-gray-900 block">{suit.fabricDetails}</span>
                           {suit.volumeNo && <span className="text-[10px] text-gray-500 font-medium">Vol: {suit.volumeNo}</span>}
                         </td>
-                        <td className="p-3">
+                        <td data-label="Wearer / Customer" className="p-3">
                           <span className="font-bold text-gray-800">{suit.wearerName || 'Customer'}</span>
                         </td>
-                        <td className="p-3 text-right font-black text-green-600 font-sans">
+                        <td data-label="Earned Wage" className="p-3 text-right font-black text-green-600 font-sans">
                           + Rs {worker.perSuitWage}
                         </td>
-                        <td className="p-3 text-center">
+                        <td data-label="Status" className="p-3 text-center">
                           <span className="bg-green-100 text-green-800 border border-green-200 text-[10px] font-black px-2.5 py-0.5 rounded uppercase">
                             Stitched
                           </span>
@@ -1633,12 +1634,12 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
           {/* LEDGER TAB */}
           {activeSubTab === 'ledger' && (
             loadingLedger ? (
-              <div className="text-center py-10 text-gray-500 font-bold">Loading ledger entries...</div>
+              <Preloader size="section" label="Loading ledger entries..." />
             ) : ledgerData.length === 0 ? (
               <div className="text-center py-16 text-gray-400 font-bold">Ledger is clean. No entries found.</div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+                <table className="stack-table w-full text-left border-collapse">
                   <thead>
                     <tr className="bg-gray-100 text-gray-600 text-xs font-bold uppercase border-b border-gray-200">
                       <th className="p-3">Date</th>
@@ -1652,15 +1653,15 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
                   <tbody className="divide-y divide-gray-150">
                     {paginatedLedgerData.map(entry => (
                       <tr key={entry._id} className="hover:bg-gray-55 text-xs">
-                        <td className="p-3 font-semibold text-gray-500">{new Date(entry.date).toLocaleDateString()}</td>
-                        <td className="p-3 font-bold text-gray-900">{entry.description}</td>
-                        <td className="p-3 text-right font-black text-green-600 font-sans">
+                        <td data-label="Date" className="p-3 font-semibold text-gray-500">{new Date(entry.date).toLocaleDateString()}</td>
+                        <td data-label="Description" className="p-3 font-bold text-gray-900">{entry.description}</td>
+                        <td data-label="Credit (Stitching +)" className="p-3 text-right font-black text-green-600 font-sans">
                           {entry.type === 'suit' ? `+ Rs ${entry.amount}` : '-'}
                         </td>
-                        <td className="p-3 text-right font-black text-red-650 font-sans">
+                        <td data-label="Debit (Advance -)" className="p-3 text-right font-black text-red-650 font-sans">
                           {entry.type === 'advance' ? `${entry.amount > 0 ? '-' : '+'} Rs ${Math.abs(entry.amount)}` : '-'}
                         </td>
-                        <td className="p-3 text-center">
+                        <td data-label="Status" className="p-3 text-center">
                           <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${
                             entry.status === 'Paid' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
                           }`}>
@@ -1826,7 +1827,7 @@ const WorkerLedgerModal = ({ worker, closeModal }) => {
           {/* PAYMENT HISTORY TAB */}
           {activeSubTab === 'history' && (
             loadingPayments ? (
-              <div className="text-center py-10 text-gray-500 font-bold">Loading payment logs...</div>
+              <Preloader size="section" label="Loading payment logs..." />
             ) : paymentsData.length === 0 ? (
               <div className="text-center py-16 text-gray-400 font-bold">No paid salary records found.</div>
             ) : (

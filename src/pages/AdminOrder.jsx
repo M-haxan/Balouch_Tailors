@@ -22,6 +22,7 @@ import OrderSummaryTable from '../components/OrderSummaryTable';
 import OrderPaymentSection from '../components/OrderPaymentSection';
 import OrderCameraModal from '../components/OrderCameraModal';
 import { COMMON_TAGS } from '../components/OrderSuitCard';
+import Preloader from '../components/Preloader';
 
 export { COMMON_TAGS };
 
@@ -631,6 +632,9 @@ const CreateOrder = () => {
     }
   };
 
+  // An empty form must not be edited before the saved order fills it
+  if (isEditMode && loadingExistingOrder) return <Preloader size="page" label="Loading Order Details..." />;
+
   return (
     <div className="bg-gray-50 min-h-[85vh] p-2 sm:p-4 md:p-6">
       <div className="max-w-5xl mx-auto space-y-4 sm:space-y-5">
@@ -660,7 +664,7 @@ const CreateOrder = () => {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-bold text-gray-700 bg-white px-2.5 sm:px-3 py-1.5 rounded border border-gray-200 shadow-sm self-start sm:self-auto">
+          <div className="flex items-center shrink-0 whitespace-nowrap gap-1.5 sm:gap-2 text-xs font-bold text-gray-700 bg-white px-2.5 sm:px-3 py-1.5 rounded border border-gray-200 shadow-sm self-start sm:self-auto">
             <span>Garment Items:</span>
             <span className="bg-[#0F172A] text-[#DFAC43] px-2 py-0.5 rounded font-black">
               {suits.length} {suits.length === 1 ? 'Suit' : 'Suits'}

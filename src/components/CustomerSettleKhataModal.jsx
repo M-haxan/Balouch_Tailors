@@ -4,12 +4,13 @@ import { useSettleCustomerKhata, useCustomerDues } from '../hooks/useCustomers';
 import { newIdempotencyKey } from '../utils/idempotency';
 import { FaMoneyBillWave } from 'react-icons/fa';
 import { FiX, FiCheckCircle } from 'react-icons/fi';
+import Preloader from './Preloader';
 
 const PAYMENT_METHODS = ['Cash', 'Bank Transfer', 'EasyPaisa', 'JazzCash', 'Card'];
 
 const CustomerSettleKhataModal = ({ customer, initialOrderId = null, closeModal }) => {
   const { mutate: settleKhata, isPending } = useSettleCustomerKhata();
-  const { data: duesData } = useCustomerDues(customer._id);
+  const { data: duesData, isLoading: loadingDues } = useCustomerDues(customer._id);
 
   const [amount, setAmount] = useState('');
   const [method, setMethod] = useState('Cash');
@@ -131,6 +132,7 @@ const CustomerSettleKhataModal = ({ customer, initialOrderId = null, closeModal 
                 </option>
               ))}
             </select>
+            {loadingDues && <Preloader size="small" label="Loading previous dues..." />}
           </div>
 
           <div className="grid grid-cols-2 gap-3">

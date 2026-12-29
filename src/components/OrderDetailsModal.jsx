@@ -34,6 +34,7 @@ import {
   FiCheckCircle
 } from 'react-icons/fi';
 import SuitJobCardPrintModal from './SuitJobCardPrintModal';
+import Preloader from './Preloader';
 
 // Helper: Map measurement keys to Urdu labels
 export const MEASUREMENT_URDU_MAP = {
@@ -166,9 +167,8 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
     if (isLoadingOrder) {
       return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 font-sans">
-          <div className="bg-white rounded p-8 text-center space-y-3 max-w-sm w-full shadow-2xl border border-gray-200">
-            <div className="w-9 h-9 border-4 border-[#0F172A] border-t-[#DFAC43] rounded-full animate-spin mx-auto"></div>
-            <p className="text-xs font-bold text-gray-800">Loading Order Details...</p>
+          <div className="bg-white rounded p-2 max-w-sm w-full shadow-2xl border border-gray-200">
+            <Preloader label="Loading Order Details..." />
           </div>
         </div>
       );
@@ -607,7 +607,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                 {/* Parchi Top Header Bar */}
                 <div className="bg-[#0F172A] text-white px-3.5 py-2 flex flex-wrap justify-between items-center gap-2 border-b-2 border-black">
                   <div className="flex items-center gap-2">
-                    <span className="bg-[#DFAC43] text-[#0F172A] font-mono text-xs font-black px-2 py-0.5 rounded shadow-2xs">
+                    <span className="bg-[#DFAC43] text-[#0F172A] font-mono text-xs font-black px-2 py-0.5 rounded shadow-2xs whitespace-nowrap shrink-0">
                       {suitIdBadge}
                     </span>
                     <span className="font-bold text-xs text-gray-200">
@@ -793,7 +793,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                       onChange={(e) => handleModalStatusChange(e.target.value)}
                       disabled={statusDropdownDisabled}
                       title={isWorker ? 'Only admin can change the order status' : orderLocked ? `${order.orderStatus} orders are locked` : ''}
-                      className="flex-1 border-2 border-gray-200 focus:border-black rounded py-2  text-xs font-bold outline-none bg-white cursor-pointer disabled:bg-gray-100 disabled:cursor-not-allowed"
+                      className="flex-1 min-w-0 border-2 border-gray-200 focus:border-black rounded py-2 text-xs font-bold outline-none bg-white cursor-pointer disabled:bg-gray-100 disabled:cursor-not-allowed"
                     >
                       {ORDER_STATUS_OPTIONS.map((opt) => {
                         const { disabled, hint } = getStatusOptionState(opt);
@@ -989,7 +989,7 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                   <p className="text-gray-400 text-xs p-3 text-center">No payment receipts recorded for this order.</p>
                 ) : (
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
+                    <table className="stack-table w-full text-left text-xs">
                       <thead>
                         <tr className="bg-gray-50 text-gray-600 font-black text-[10px] uppercase border-b border-gray-200">
                           <th className="p-2.5">Receipt #</th>
@@ -1005,12 +1005,12 @@ const OrderDetailsModal = ({ orderId, closeModal, onOpenDelivery }) => {
                         {payments.map((p, pIdx) => (
                           <React.Fragment key={p._id ? `${p._id}-${pIdx}` : pIdx}>
                             <tr className="hover:bg-gray-50/50">
-                              <td className="p-2.5 font-mono font-bold">{p.receiptNumber || '---'}</td>
-                              <td className="p-2.5 text-gray-500">{new Date(p.date).toLocaleDateString()}</td>
-                              <td className="p-2.5 font-bold capitalize">{p.kind}</td>
-                              <td className="p-2.5 text-gray-600">{p.method}</td>
-                              <td className="p-2.5 text-right font-black font-sans">Rs {p.amount?.toLocaleString()}</td>
-                              <td className="p-2.5 text-center">
+                              <td data-label="Receipt #" className="p-2.5 font-mono font-bold">{p.receiptNumber || '---'}</td>
+                              <td data-label="Date" className="p-2.5 text-gray-500">{new Date(p.date).toLocaleDateString()}</td>
+                              <td data-label="Kind" className="p-2.5 font-bold capitalize">{p.kind}</td>
+                              <td data-label="Method" className="p-2.5 text-gray-600">{p.method}</td>
+                              <td data-label="Amount" className="p-2.5 text-right font-black font-sans">Rs {p.amount?.toLocaleString()}</td>
+                              <td data-label="Status" className="p-2.5 text-center">
                                 <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${p.status === 'void' || p.status === 'voided' ? 'bg-red-100 text-red-700 line-through' : 'bg-emerald-100 text-emerald-800'}`}>
                                   {p.status}
                                 </span>

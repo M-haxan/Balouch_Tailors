@@ -47,55 +47,55 @@ const AdminSidebar = ({ collapsed = false, mobileOpen = false, onCloseMobile }) 
         )}
 
         <nav className="flex flex-col pr-4">
-          <NavLink to="/admin/dashboard" className={getLinkStyle} onClick={onCloseMobile}>
+          <NavLink to="/admin/dashboard" className={getLinkStyle} onClick={onCloseMobile} title={collapsed ? t('admin.dashboard') : undefined}>
             <FiTrendingUp className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
             {!collapsed && <span>{t('admin.dashboard')}</span>}
           </NavLink>
-          <NavLink to="/admin/catalogue" className={getLinkStyle} onClick={onCloseMobile}>
+          <NavLink to="/admin/catalogue" className={getLinkStyle} onClick={onCloseMobile} title={collapsed ? t('admin.catalogue') : undefined}>
             <FiShoppingBag className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
             {!collapsed && <span>{t('admin.catalogue')}</span>}
           </NavLink>
-          <NavLink to="/admin/services" className={getLinkStyle} onClick={onCloseMobile}>
+          <NavLink to="/admin/services" className={getLinkStyle} onClick={onCloseMobile} title={collapsed ? t('admin.services') : undefined}>
             <FiLayers className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
             {!collapsed && <span>{t('admin.services')}</span>}
           </NavLink>
-          <NavLink to="/admin/pricing" className={getLinkStyle} onClick={onCloseMobile}>
+          <NavLink to="/admin/pricing" className={getLinkStyle} onClick={onCloseMobile} title={collapsed ? t('admin.rates') : undefined}>
             <FiCreditCard className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
             {!collapsed && <span>{t('admin.rates')}</span>}
           </NavLink>
-          <NavLink to="/admin/customers" className={getLinkStyle} onClick={onCloseMobile}>
+          <NavLink to="/admin/customers" className={getLinkStyle} onClick={onCloseMobile} title={collapsed ? t('admin.customers') : undefined}>
             <CgProfile className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
             {!collapsed && <span>{t('admin.customers')}</span>}
           </NavLink>
-          <NavLink to="/admin/contacts" className={getLinkStyle} onClick={onCloseMobile}>
+          <NavLink to="/admin/contacts" className={getLinkStyle} onClick={onCloseMobile} title={collapsed ? t('admin.contactDiary') : undefined}>
             <FiBookOpen className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
             {!collapsed && <span>{t('admin.contactDiary')}</span>}
           </NavLink>
-          <NavLink to="/admin/workers" className={getLinkStyle} onClick={onCloseMobile}>
+          <NavLink to="/admin/workers" className={getLinkStyle} onClick={onCloseMobile} title={collapsed ? t('admin.workers') : undefined}>
             <FiUsers className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
             {!collapsed && <span>{t('admin.workers')}</span>}
           </NavLink>
-          <NavLink to="/admin/expenses" className={getLinkStyle} onClick={onCloseMobile}>
+          <NavLink to="/admin/expenses" className={getLinkStyle} onClick={onCloseMobile} title={collapsed ? t('admin.expenses') : undefined}>
             <FiCreditCard className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
             {!collapsed && <span>{t('admin.expenses')}</span>}
           </NavLink>
-          <NavLink to="/admin/financial-reports" className={getLinkStyle} onClick={onCloseMobile}>
+          <NavLink to="/admin/financial-reports" className={getLinkStyle} onClick={onCloseMobile} title={collapsed ? t('admin.reports') : undefined}>
             <FaMoneyBillWave className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
             {!collapsed && <span>{t('admin.reports')}</span>}
           </NavLink>
-          <NavLink to="/admin/payments" className={getLinkStyle} onClick={onCloseMobile}>
+          <NavLink to="/admin/payments" className={getLinkStyle} onClick={onCloseMobile} title={collapsed ? t('admin.payments') : undefined}>
             <FiCreditCard className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
             {!collapsed && <span>{t('admin.payments')}</span>}
           </NavLink>
-          <NavLink to="/admin/allorders" className={getLinkStyle} onClick={onCloseMobile}>
+          <NavLink to="/admin/allorders" className={getLinkStyle} onClick={onCloseMobile} title={collapsed ? t('admin.allOrders') : undefined}>
             <FiBox className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
             {!collapsed && <span>{t('admin.allOrders')}</span>}
           </NavLink>
-          <NavLink to="/admin/capacity" className={getLinkStyle} onClick={onCloseMobile}>
+          <NavLink to="/admin/capacity" className={getLinkStyle} onClick={onCloseMobile} title={collapsed ? t('admin.capacity') : undefined}>
             <FiCalendar className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
             {!collapsed && <span>{t('admin.capacity')}</span>}
           </NavLink>
-           <NavLink to="/admin/settings" className={getLinkStyle} onClick={onCloseMobile}>
+           <NavLink to="/admin/settings" className={getLinkStyle} onClick={onCloseMobile} title={collapsed ? t('admin.settings') : undefined}>
             <IoMdSettings className={`w-5 h-5 ${collapsed ? 'mx-auto' : 'mr-3'}`} />
             {!collapsed && <span>{t('admin.settings')}</span>}
           </NavLink>

@@ -84,7 +84,7 @@ const OrderPaymentSection = ({
         <span className="text-[10px] font-bold text-gray-400">Final Step</span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
         
         {/* Delivery Date & Discount Inputs */}
         <div className="space-y-3 sm:space-y-4">
@@ -146,8 +146,8 @@ const OrderPaymentSection = ({
               )}
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-2">
-              <div className="relative flex-1">
+            <div className="flex flex-wrap gap-2">
+              <div className="relative flex-1 min-w-[7rem]">
                 <span className="absolute right-3 top-1/2 -translate-y-1/2 font-bold text-gray-500 text-xs">%</span>
                 <input 
                   type="number"

@@ -48,11 +48,7 @@ const ResetPassword = () => {
   return (
     <div className="min-h-[100dvh] w-full bg-white flex items-center justify-center p-4 sm:p-6 md:p-8 overflow-y-auto">
       {/* Preloader Overlay */}
-      {resetPasswordMutation.isPending && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/70 backdrop-blur-sm">
-          <Preloader />
-        </div>
-      )}
+      {resetPasswordMutation.isPending && <Preloader size="screen" />}
 
       <div className="w-full max-w-sm sm:max-w-md my-auto">
         {/* Logo & Header */}

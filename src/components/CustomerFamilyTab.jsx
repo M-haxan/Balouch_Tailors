@@ -7,6 +7,7 @@ import { familyCode, newOrderPath } from '../utils/family';
 import { formatPhone } from '../utils/formatters';
 import CustomerMeasurementFormModal from './CustomerMeasurementFormModal';
 import FamilyMemberFormModal, { RELATIONS } from './FamilyMemberFormModal';
+import Preloader from './Preloader';
 
 const inputClass = 'w-full border-2 border-gray-200 focus:border-black rounded p-2.5 text-xs font-bold outline-none bg-white mt-1';
 const primaryButton = 'px-4 py-2 bg-[#0F172A] hover:bg-[#DFAC43] text-[#DFAC43] hover:text-[#0F172A] font-black rounded text-xs disabled:opacity-50 cursor-pointer';
@@ -144,7 +145,7 @@ const CustomerFamilyTab = ({ customer }) => {
   const [dialog, setDialog] = useState(null); // { type: 'add' | 'link' | 'sizes' | 'independent' | 'head', member }
   const closeDialog = () => setDialog(null);
 
-  if (isLoading) return <p className="text-center py-12 text-gray-500 font-bold text-sm">Loading family...</p>;
+  if (isLoading) return <Preloader size="section" label="Loading family..." />;
   if (isError) return <p className="text-center py-12 text-red-600 font-bold text-sm">Could not load the family. Please refresh the page.</p>;
 
   const { head, members } = family;

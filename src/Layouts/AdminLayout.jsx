@@ -9,7 +9,8 @@ const AdminLayout = () => {
   // Zustand persistence hydrate hone ka wait karna zaroori hai
   const hasHydrated = useAuthStore.persist.hasHydrated();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
- const [collapsed, setCollapsed] = useState(false);
+ // Tablets and small laptops start with the narrow menu, so the tables get the room
+  const [collapsed, setCollapsed] = useState(() => window.innerWidth < 1280);
 const [mobileOpen, setMobileOpen] = useState(false);
   if (!hasHydrated) {
     return null; // Ya loading spinner dikhayen agar chahein
@@ -36,7 +37,7 @@ const [mobileOpen, setMobileOpen] = useState(false);
 
       <div className="flex flex-1">
         {/* Left Sidebar */}
-        <AdminSidebar collapsed={collapsed} mobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} />
+        <AdminSidebar collapsed={collapsed && !mobileOpen} mobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} />
 
         {/* Mobile overlay when sidebar is open */}
         {mobileOpen && (

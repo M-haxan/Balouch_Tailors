@@ -92,7 +92,7 @@ const AdminProfile = () => {
     );
   };
 
-  if (isLoading) return <div className="flex justify-center items-center h-64"><Preloader /></div>;
+  if (isLoading) return <Preloader size="page" />;
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">

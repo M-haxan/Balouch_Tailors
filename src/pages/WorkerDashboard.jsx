@@ -118,9 +118,7 @@ const WorkerDashboard = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-        <Preloader />
-      </div>
+      <Preloader size="page" className="min-h-screen bg-gray-50" />
     );
   }
 
@@ -146,7 +144,7 @@ const WorkerDashboard = () => {
 
   // Delivery Orders Filtering - Strictly filter out orders that are 'Delivered'
   const allOrdersList = Array.isArray(ordersResponse) ? ordersResponse : (ordersResponse?.data || []);
-  const undeliveredOrders = allOrdersList.filter(o => o.orderStatus !== 'Delivered');
+  const undeliveredOrders = allOrdersList.filter(o => !['Delivered', 'Cancelled'].includes(o.orderStatus));
   const paginatedDeliveryOrders = undeliveredOrders.slice((deliveryPage - 1) * PAGE_SIZE, deliveryPage * PAGE_SIZE);
 
   return (
