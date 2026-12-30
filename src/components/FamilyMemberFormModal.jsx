@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { FiUserPlus, FiX } from 'react-icons/fi';
 import { useAddFamilyMember } from '../hooks/useFamily';
+import RelationSelect from './RelationSelect';
 
-export const RELATIONS = ['Son', 'Daughter', 'Wife', 'Husband', 'Brother', 'Sister', 'Father', 'Mother', 'Grandson', 'Nephew', 'Other'];
 
 // Adds a person to the head's family. Only the name is needed; sizes are recorded in the next step (onAdded).
 const FamilyMemberFormModal = ({ head, onAdded, closeModal }) => {
@@ -36,9 +36,7 @@ const FamilyMemberFormModal = ({ head, onAdded, closeModal }) => {
           </label>
           <label className="block text-xs font-bold text-gray-600">
             Relation to {head.name}
-            <select value={form.relation} onChange={set('relation')} className={`${inputClass} mt-1`}>
-              {RELATIONS.map((r) => <option key={r}>{r}</option>)}
-            </select>
+            <RelationSelect value={form.relation} onChange={(relation) => setForm({ ...form, relation })} className={`${inputClass} mt-1`} />
           </label>
           <label className="block text-xs font-bold text-gray-600">
             Own phone (optional)

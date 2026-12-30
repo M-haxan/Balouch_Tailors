@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { useGetCustomers } from '../hooks/useCustomers';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { FiPlus, FiSearch, FiX } from 'react-icons/fi';
@@ -19,11 +20,11 @@ const AdminCustomers = () => {
   const isMobile = useIsMobile(1280);
 
   // Server-side paginated customer fetch
-  const { data: customersResponse, isLoading } = useGetCustomers({
+  const { data: customersResponse, isLoading, isPlaceholderData } = useGetCustomers({
     page: currentPage,
     limit: PAGE_SIZE,
-    search: searchTerm
-  });
+    search: useDebouncedValue(searchTerm)
+  }, { placeholderData: (previous) => previous });
 
   const customers = Array.isArray(customersResponse) 
     ? customersResponse 
@@ -94,7 +95,7 @@ const AdminCustomers = () => {
           <p className="text-gray-500 mb-2 font-bold text-sm">{t('customers.noCustomersFound')}</p>
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className={`space-y-4 transition-opacity ${isPlaceholderData ? 'opacity-50' : ''}`}>
           {/* Render single responsive view so .map executes only once */}
           {isMobile ? (
             <CustomerMobileCards customers={filteredCustomers} />

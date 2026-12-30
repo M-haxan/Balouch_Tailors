@@ -1,15 +1,17 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import API from '../api/axios';
 import { toast } from 'react-toastify';
+import { refresh } from './refresh';
 
 // 1. Get All Workers (Supports server-side pagination & search)
-export const useGetWorkers = (params = {}) => {
+export const useGetWorkers = (params = {}, options = {}) => {
   return useQuery({
     queryKey: ['workers', params],
     queryFn: async () => {
       const response = await API.get('/workers', { params });
       return response.data;
-    }
+    },
+    ...options
   });
 };
 
@@ -63,8 +65,7 @@ export const useDeleteWorker = () => {
     },
     onSuccess: () => {
       toast.success('Worker profile deleted successfully!');
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['workers'] });
+      refresh(queryClient, 'financialSummary', 'workers');
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to delete worker.');
@@ -83,8 +84,7 @@ export const useAssignWorker = () => {
     },
     onSuccess: () => {
       toast.success('Suit assigned successfully!');
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['order'] });
+      refresh(queryClient, 'orders', 'order');
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to assign suit.');
@@ -115,9 +115,7 @@ export const useSubmitSuitForInspection = () => {
     },
     onSuccess: (data) => {
       toast.success(data?.message || 'Suit submitted for admin inspection!');
-      queryClient.invalidateQueries({ queryKey: ['workerDashboard'] });
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['order'] });
+      refresh(queryClient, 'workerDashboard', 'orders', 'order');
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to submit suit for inspection.');
@@ -136,11 +134,7 @@ export const useApproveSuit = () => {
     },
     onSuccess: (data) => {
       toast.success(data?.message || 'Suit QC Approved & Wage Credited!');
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['workerDashboard'] });
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['workers'] });
-      queryClient.invalidateQueries({ queryKey: ['order'] });
+      refresh(queryClient, 'orders', 'workerDashboard', 'financialSummary', 'workers', 'order');
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to approve suit.');
@@ -159,10 +153,7 @@ export const useRejectSuit = () => {
     },
     onSuccess: (data) => {
       toast.info(data?.message || 'Suit sent for rework.');
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['workerDashboard'] });
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['order'] });
+      refresh(queryClient, 'orders', 'workerDashboard', 'financialSummary', 'order');
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to reject suit.');
@@ -181,9 +172,7 @@ export const useAssignSuitStage = () => {
     },
     onSuccess: () => {
       toast.success('Suit stage assigned successfully!');
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['order'] });
+      refresh(queryClient, 'orders', 'financialSummary', 'order');
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to assign stage.');
@@ -213,10 +202,7 @@ export const useMarkSuitStitched = () => {
     },
     onSuccess: () => {
       toast.success('Suit updated successfully!');
-      queryClient.invalidateQueries({ queryKey: ['workerDashboard'] });
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['order'] });
+      refresh(queryClient, 'workerDashboard', 'orders', 'financialSummary', 'order');
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to update suit status.');
@@ -247,10 +233,7 @@ export const useAddWorkerAdvance = () => {
     },
     onSuccess: (data, variables) => {
       toast.success('Advance payment logged successfully!');
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['workers'] });
-      queryClient.invalidateQueries({ queryKey: ['workerLedger', variables.id] });
-      queryClient.invalidateQueries({ queryKey: ['workerDashboard'] });
+      refresh(queryClient, 'financialSummary', 'workers', ['workerLedger', variables.id], 'workerDashboard');
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to record advance.');
@@ -284,11 +267,10 @@ export const usePaySalary = () => {
     },
     onSuccess: (data, variables) => {
       toast.success('Salary payment processed and archived successfully!');
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['workers'] });
-      queryClient.invalidateQueries({ queryKey: ['workerLedger', variables.id] });
-      queryClient.invalidateQueries({ queryKey: ['workerPayments', variables.id] });
-      queryClient.invalidateQueries({ queryKey: ['workerDashboard'] });
+      refresh(
+        queryClient,
+        'financialSummary', 'workers', ['workerLedger', variables.id], ['workerPayments', variables.id], 'workerDashboard'
+      );
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to process payment.');
@@ -331,11 +313,7 @@ export const useUpdateLedgerEntry = () => {
     },
     onSuccess: (data, variables) => {
       toast.success('Ledger entry updated successfully!');
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['workers'] });
-      queryClient.invalidateQueries({ queryKey: ['workerLedger'] });
-      queryClient.invalidateQueries({ queryKey: ['workerDetails'] });
-      queryClient.invalidateQueries({ queryKey: ['workerDashboard'] });
+      refresh(queryClient, 'financialSummary', 'workers', 'workerLedger', 'workerDetails', 'workerDashboard');
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to update ledger entry.');
@@ -354,13 +332,10 @@ export const useDeleteLedgerEntry = () => {
     },
     onSuccess: () => {
       toast.success('Ledger entry deleted successfully!');
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['workers'] });
-      queryClient.invalidateQueries({ queryKey: ['workerLedger'] });
-      queryClient.invalidateQueries({ queryKey: ['workerDetails'] });
-      queryClient.invalidateQueries({ queryKey: ['workerDashboard'] });
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['order'] });
+      refresh(
+        queryClient,
+        'financialSummary', 'workers', 'workerLedger', 'workerDetails', 'workerDashboard', 'orders', 'order'
+      );
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to delete ledger entry.');

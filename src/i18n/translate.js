@@ -6,7 +6,6 @@
 // - {0}, {1} stand for changing parts: "Order #{0}" matches "Order #25".
 // - Names, notes and other saved data stay as typed, because they are not in the file.
 import i18n from './i18n';
-import dictionary from './locales/ui.ur.json';
 
 export const isUrdu = () => i18n.language === 'ur';
 
@@ -25,7 +24,10 @@ const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Very short patterns ("{0} to {1}") could match normal sentences, so their parts must be numbers or dates
 const isLoose = (key) => /^(From |Until |Due )?\{0\}( (to|of) \{1\}| free| due)?$/.test(key);
 
-const patterns = Object.keys(dictionary)
+let dictionary = {};
+let patterns = [];
+
+const buildPatterns = () => Object.keys(dictionary)
   .filter((key) => key.includes('{0}'))
   .map((key) => {
     const literals = key.split(/\{\d+\}/);
@@ -52,6 +54,14 @@ const translateDate = (text) => {
 };
 
 const cache = new Map();
+
+// The Urdu words are a large file: they are downloaded only for people who use Urdu
+export const loadUrdu = async () => {
+  if (patterns.length) return;
+  dictionary = (await import('./locales/ui.ur.json')).default;
+  patterns = buildPatterns();
+  cache.clear();
+};
 
 // Returns null when there is no translation. `text` is trimmed and has single spaces.
 const lookup = (text) => {

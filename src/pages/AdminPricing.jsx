@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGetPricing, useAddPricing, useUpdatePricing, useDeletePricing } from '../hooks/usePricing';
 import Preloader from '../components/Preloader';
@@ -26,9 +26,9 @@ const AdminPricing = () => {
   if (isError) return <div className="text-red-500 text-center py-10">Failed to load pricing data.</div>;
 
   return (
-    <div className="bg-white rounded shadow-sm p-6 relative">
+    <div className="bg-white rounded shadow-sm p-4 sm:p-6 relative">
       {/* Header Section */}
-      <div className="flex justify-between items-center border-b pb-4 mb-6">
+      <div className="flex flex-wrap justify-between items-center gap-3 border-b pb-4 mb-6">
         <div>
           <h2 className="text-2xl font-bold text-gray-800">{t('pricing.title')}</h2>
           <p className="text-sm text-gray-500 mt-1">{t('pricing.subtitle')}</p>
@@ -41,50 +41,55 @@ const AdminPricing = () => {
         </button>
       </div>
 
-      {/* Grid of Pricing Cards */}
+      {/* Table on large screens; the same rows become cards on small ones (stack-table) */}
       {pricingList.length === 0 ? (
         <div className="text-center py-10 text-gray-400">No pricing data found. Add your first service!</div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {pricingList.map((item) => {
-            const displayPrice = item.price !== undefined && item.price !== null ? item.price : (item.minPrice || 0);
-            return (
-              <div key={item._id} className="border border-gray-100 rounded p-5 shadow-sm hover:shadow-md transition">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="font-bold text-lg text-gray-900">{item.serviceName}</h3>
-                  <span className="bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold px-2 py-1 rounded">
-                    {item.deliveryTime}
-                  </span>
-                </div>
-                <p className="text-sm text-gray-500 mb-4 h-10 overflow-hidden line-clamp-2">
-                  {item.description}
-                </p>
-
-                <div className="bg-gray-50 p-3 rounded mb-4">
-                  <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-1">Tailoring Rate</p>
-                  <p className="text-xl font-black text-gold">
-                    Rs. {Number(displayPrice).toLocaleString()}
-                  </p>
-                </div>
-
-                <div className="flex justify-end gap-2 border-t pt-3">
-                  <button
-                    onClick={() => openModal(item)}
-                    className="flex items-center gap-1 text-gray-700 hover:text-black text-sm font-bold px-3 py-1.5 bg-gray-100 rounded transition"
-                  >
-                    <FiEdit className="w-4 h-4" /> Edit
-                  </button>
-                  <button
-                    onClick={() => handleDelete(item._id)}
-                    disabled={isDeleting}
-                    className="flex items-center gap-1 text-red-600 hover:text-red-800 text-sm font-bold px-3 py-1.5 bg-red-50 rounded transition"
-                  >
-                    <FiTrash2 className="w-4 h-4" /> Delete
-                  </button>
-                </div>
-              </div>
-            );
-          })}
+        <div className="border border-gray-200 rounded overflow-hidden">
+          <table className="stack-table w-full text-left border-collapse text-sm">
+            <thead>
+              <tr className="bg-[#0F172A] text-gold text-xs uppercase tracking-wider">
+                <th className="py-3 px-4">Service Name</th>
+                <th className="py-3 px-4">Description</th>
+                <th className="py-3 px-4">Delivery Time</th>
+                <th className="py-3 px-4 text-right">Tailoring Rate</th>
+                <th className="py-3 px-4 text-right">{t('common.actions')}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              {pricingList.map((item) => (
+                <tr key={item._id} className="hover:bg-gray-50 transition">
+                  <td data-label="Service Name" className="py-3 px-4 font-bold text-gray-900"><span>{item.serviceName}</span></td>
+                  <td data-label="Description" className="py-3 px-4 text-gray-600 max-w-md"><span>{item.description || '-'}</span></td>
+                  <td data-label="Delivery Time" className="py-3 px-4 lg:whitespace-nowrap">
+                    <span className="bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold px-2 py-1 rounded">
+                      {item.deliveryTime}
+                    </span>
+                  </td>
+                  <td data-label="Tailoring Rate" className="py-3 px-4 text-right font-black text-gray-900 whitespace-nowrap">
+                    <span>Rs. {Number(item.price ?? item.minPrice ?? 0).toLocaleString()}</span>
+                  </td>
+                  <td className="py-3 px-4">
+                    <div className="flex justify-end gap-2">
+                      <button
+                        onClick={() => openModal(item)}
+                        className="flex items-center gap-1 text-gray-700 hover:text-black text-xs font-bold px-3 py-1.5 bg-gray-100 hover:bg-gray-200 rounded transition cursor-pointer"
+                      >
+                        <FiEdit className="w-4 h-4" /> Edit
+                      </button>
+                      <button
+                        onClick={() => handleDelete(item._id)}
+                        disabled={isDeleting}
+                        className="flex items-center gap-1 text-red-600 hover:text-red-800 text-xs font-bold px-3 py-1.5 bg-red-50 hover:bg-red-100 rounded transition cursor-pointer"
+                      >
+                        <FiTrash2 className="w-4 h-4" /> Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
 

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { useUrlState } from '../hooks/useNavigationState';
 import StickyBar from '../components/StickyBar';
 import { useGetWorkerDashboard, useSubmitSuitForInspection, useGetWorkerLedger, useGetWorkerPayments } from '../hooks/useWorkers';
@@ -21,7 +22,7 @@ import WorkerLedgerTab from '../components/WorkerLedgerTab';
 import WorkerDeliveryCounterTab from '../components/WorkerDeliveryCounterTab';
 import WorkerSuitSpecsModal from '../components/WorkerSuitSpecsModal';
 import WorkerPaymentReceiptModal from '../components/WorkerPaymentReceiptModal';
-import WorkerOrderDeliveryModal from '../components/WorkerOrderDeliveryModal';
+import OrderDeliveryModal from '../components/OrderDeliveryModal';
 import { useLogout } from '../hooks/useLogout';
 
 const WORKER_TABS = ['assigned', 'inspection', 'rework', 'completed', 'ledger', 'delivery_counter'];
@@ -50,7 +51,7 @@ const WorkerDashboard = () => {
     tab: urlTab === 'delivery_counter' ? 'assigned' : urlTab,
     page: currentPage,
     limit: PAGE_SIZE,
-    search: searchTerm
+    search: useDebouncedValue(searchTerm)
   });
 
    // Orders for Delivery Counter: only fetched if this worker is allowed to deliver
@@ -59,8 +60,9 @@ const WorkerDashboard = () => {
     {
       page: deliveryPage,
       limit: PAGE_SIZE,
-      search: deliverySearchTerm,
-      status: 'Active'
+      search: useDebouncedValue(deliverySearchTerm),
+      status: 'Active',
+      stats: 0
     },
     {
       enabled: Boolean(dashboardData?.worker?.canDeliverOrder ?? user?.canDeliverOrder),
@@ -69,18 +71,17 @@ const WorkerDashboard = () => {
   );
 
   const { mutate: submitForQC, isPending: isSubmitting } = useSubmitSuitForInspection();
-  const { data: ledgerData = [], isLoading: loadingLedger } = useGetWorkerLedger(workerId);
-  const { data: paymentsData = [], isLoading: loadingPayments } = useGetWorkerPayments(workerId);
+  // Asked for only when the Ledger tab is open
+  const ledgerWorkerId = urlTab === 'ledger' ? workerId : null;
+  const { data: ledgerData = [], isLoading: loadingLedger } = useGetWorkerLedger(ledgerWorkerId);
+  const { data: paymentsData = [], isLoading: loadingPayments } = useGetWorkerPayments(ledgerWorkerId);
 
   const { 
     worker = {}, 
     stats = {}, 
     suits: tabSuits = [],
     pagination = { totalRecords: 0, currentPage: 1, totalPages: 1, pageSize: PAGE_SIZE },
-    assignedSuits = [], 
-    underInspectionSuits = [], 
-    reworkSuits = [], 
-    stitchedSuits = [] 
+    orderSuits = [] // this karigar's suits in the orders of the open page
   } = dashboardData || {};
 
   // Check worker special permissions
@@ -125,18 +126,7 @@ const WorkerDashboard = () => {
     );
   }
 
-  const assignedCount = stats.assignedCount !== undefined ? stats.assignedCount : assignedSuits.length;
-  const inspectionCount = stats.inspectionCount !== undefined ? stats.inspectionCount : underInspectionSuits.length;
-  const reworkCount = stats.reworkCount !== undefined ? stats.reworkCount : reworkSuits.length;
-  const completedCount = stats.completedCount !== undefined ? stats.completedCount : stitchedSuits.length;
-
-  // Active tab suits (server-side paginated)
-  const currentSuits = tabSuits.length > 0 || pagination.totalRecords > 0 ? tabSuits : (
-    activeTab === 'assigned' ? assignedSuits.slice(0, PAGE_SIZE) :
-    activeTab === 'inspection' ? underInspectionSuits.slice(0, PAGE_SIZE) :
-    activeTab === 'rework' ? reworkSuits.slice(0, PAGE_SIZE) :
-    stitchedSuits.slice(0, PAGE_SIZE)
-  );
+  const { assignedCount = 0, inspectionCount = 0, reworkCount = 0, completedCount = 0 } = stats;
 
   const pendingLedger = Array.isArray(ledgerData) ? ledgerData.filter(e => e.status === 'Pending') : (ledgerData?.data || []).filter(e => e.status === 'Pending');
   const paginatedLedger = pendingLedger.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
@@ -284,14 +274,10 @@ const WorkerDashboard = () => {
             {['assigned', 'inspection', 'rework', 'completed'].includes(activeTab) && (isPlaceholderData ? <Preloader /> : (
               <WorkerSuitsTab
                 activeTab={activeTab}
-                currentSuits={currentSuits}
+                currentSuits={tabSuits}
                 worker={worker}
                 searchTerm={searchTerm}
-                assignedCount={assignedCount}
-                inspectionCount={inspectionCount}
-                reworkCount={reworkCount}
-                completedCount={completedCount}
-                pagination={pagination}
+                totalSuits={pagination.totalRecords || 0}
                 currentPage={currentPage}
                 setCurrentPage={setCurrentPage}
                 PAGE_SIZE={PAGE_SIZE}
@@ -344,7 +330,7 @@ const WorkerDashboard = () => {
       {selectedSuitForSpecs && (
         <WorkerSuitSpecsModal
           suit={selectedSuitForSpecs}
-          allSuits={[...assignedSuits, ...underInspectionSuits, ...reworkSuits, ...stitchedSuits]}
+          allSuits={orderSuits}
           worker={worker}
           closeModal={() => setSelectedSuitForSpecs(null)}
           onSubmitForQC={handleSubmitForQC}
@@ -363,7 +349,7 @@ const WorkerDashboard = () => {
 
       {/* Worker Order Delivery & Settlement Modal */}
       {orderToDeliver && (
-        <WorkerOrderDeliveryModal
+        <OrderDeliveryModal
           order={orderToDeliver}
           worker={worker}
           closeModal={() => setOrderToDeliver(null)}

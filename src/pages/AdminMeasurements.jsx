@@ -4,10 +4,14 @@ import { FiSearch, FiScissors, FiChevronDown, FiChevronUp, FiUser, FiPhone } fro
 import { formatPhone } from '../utils/formatters';
 import { contactOf } from '../utils/family';
 import Preloader from '../components/Preloader';
+import Pagination from '../components/Pagination';
+
+const PAGE_SIZE = 25;
 
 const AdminMeasurements = () => {
-  const { data: customers = [], isLoading } = useGetCustomers();
+  const { data: customers = [], isLoading } = useGetCustomers({ view: 'sizes' });
   const [searchTerm, setSearchTerm] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
   
   // Jis customer par click ho, uska naap expand karne ke liye state
   const [expandedCustomerId, setExpandedCustomerId] = useState(null);
@@ -50,7 +54,7 @@ const AdminMeasurements = () => {
             placeholder="Quick search by name or phone..." 
             className="w-full pl-10 pr-4 py-2.5 border-2 border-gray-100 focus:border-black rounded outline-none transition font-medium text-sm"
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
           />
         </div>
       </div>
@@ -64,7 +68,7 @@ const AdminMeasurements = () => {
         </div>
       ) : (
         <div className="space-y-3">
-          {filteredCustomers.map((customer) => {
+          {filteredCustomers.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE).map((customer) => {
             const isExpanded = expandedCustomerId === customer._id;
             const hasMeasurements = customer.measurements && customer.measurements.length > 0;
 
@@ -152,6 +156,12 @@ const AdminMeasurements = () => {
               </div>
             );
           })}
+          <Pagination
+            currentPage={currentPage}
+            totalItems={filteredCustomers.length}
+            pageSize={PAGE_SIZE}
+            onPageChange={setCurrentPage}
+          />
         </div>
       )}
     </div>

@@ -1,15 +1,17 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import API from '../api/axios';
 import { toast } from 'react-toastify';
+import { refresh } from './refresh';
 
 // 1. Get All Customers (Supports server-side pagination & search)
-export const useGetCustomers = (params = {}) => {
+export const useGetCustomers = (params = {}, options = {}) => {
   return useQuery({
     queryKey: ['customers', params],
     queryFn: async () => {
       const response = await API.get('/customer', { params });
       return response.data;
-    }
+    },
+    ...options
   });
 };
 
@@ -43,9 +45,7 @@ export const useUpdateCustomer = () => {
     },
     onSuccess: () => {
       toast.success('Customer profile updated!');
-      queryClient.invalidateQueries({ queryKey: ['family'] });
-      queryClient.invalidateQueries({ queryKey: ['customers'] });
-      queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
+      refresh(queryClient, 'family', 'customers', 'customerProfile');
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to update customer.');
@@ -65,9 +65,7 @@ export const useUpdateMeasurements = () => {
     },
     onSuccess: () => {
       toast.success('Measurements updated successfully!');
-      queryClient.invalidateQueries({ queryKey: ['family'] });
-      queryClient.invalidateQueries({ queryKey: ['customers'] });
-      queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
+      refresh(queryClient, 'family', 'customers', 'customerProfile');
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to save measurements.');
@@ -86,8 +84,7 @@ export const useDeleteMeasurementCategory = () => {
     },
     onSuccess: () => {
       toast.success('Measurement category deleted successfully!');
-      queryClient.invalidateQueries({ queryKey: ['customers'] });
-      queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
+      refresh(queryClient, 'customers', 'customerProfile');
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to delete measurement category.');
@@ -138,13 +135,10 @@ export const useSettleCustomerKhata = () => {
     },
     onSuccess: (res) => {
       toast.success(res.message || 'Khata updated successfully!');
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['customers'] });
-      queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
-      queryClient.invalidateQueries({ queryKey: ['customerLedger'] });
-      queryClient.invalidateQueries({ queryKey: ['customerKhata'] });
-      queryClient.invalidateQueries({ queryKey: ['customer-dues'] });
+      refresh(
+        queryClient,
+        'financialSummary', 'orders', 'customers', 'customerProfile', 'customerLedger', 'customerKhata', 'customer-dues'
+      );
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to settle Khata.');
@@ -163,12 +157,10 @@ export const useApplyCredit = () => {
     },
     onSuccess: (res) => {
       toast.success(res.message || 'Credit applied successfully!');
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['customers'] });
-      queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
-      queryClient.invalidateQueries({ queryKey: ['customerLedger'] });
-      queryClient.invalidateQueries({ queryKey: ['customerKhata'] });
-      queryClient.invalidateQueries({ queryKey: ['customer-dues'] });
+      refresh(
+        queryClient,
+        'orders', 'customers', 'customerProfile', 'customerLedger', 'customerKhata', 'customer-dues'
+      );
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to apply credit.');
@@ -187,12 +179,10 @@ export const useRefundCredit = () => {
     },
     onSuccess: (res) => {
       toast.success(res.message || 'Credit refunded successfully!');
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['customers'] });
-      queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
-      queryClient.invalidateQueries({ queryKey: ['customerLedger'] });
-      queryClient.invalidateQueries({ queryKey: ['customerKhata'] });
-      queryClient.invalidateQueries({ queryKey: ['customer-dues'] });
+      refresh(
+        queryClient,
+        'orders', 'customers', 'customerProfile', 'customerLedger', 'customerKhata', 'customer-dues'
+      );
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to refund credit.');
@@ -216,7 +206,8 @@ export const useCustomerDues = (customerId, options = {}) => {
         openOrdersCount: openOrders.length
       };
     },
-    enabled: Boolean(customerId) && options.enabled !== false
+    enabled: Boolean(customerId) && options.enabled !== false,
+    staleTime: 0 // money is collected against these numbers
   });
 };
 

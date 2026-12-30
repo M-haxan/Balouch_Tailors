@@ -60,7 +60,7 @@ const CreateOrder = () => {
   const user = useAuthStore((state) => state.user);
   const isWorker = user?.role === 'worker';
   const goBack = useGoBack(isWorker ? '/worker/dashboard' : '/admin/allorders');
-  const { data: customers = [], isLoading: loadingCustomers } = useGetCustomers();
+  const { data: customers = [], isLoading: loadingCustomers } = useGetCustomers({ view: 'sizes' });
   const { data: tailoringList = [], isLoading: loadingPricing } = useGetTailoringServices();
   const { mutate: createOrder, isPending: isCreating } = useCreateOrder();
   const { mutate: updateOrder, isPending: isUpdating } = useUpdateOrder();

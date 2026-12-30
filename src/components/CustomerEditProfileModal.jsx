@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useUpdateCustomer } from '../hooks/useCustomers';
 import { formatPhone } from '../utils/formatters';
 import { FiX } from 'react-icons/fi';
-import { RELATIONS } from './FamilyMemberFormModal';
+import RelationSelect from './RelationSelect';
 
 // ====================================================================
 // MODAL: EDIT CUSTOMER PROFILE
@@ -121,14 +121,11 @@ const CustomerEditProfileModal = ({ customer, closeModal }) => {
             {customer.familyHead && (
               <div>
                 <label className="block text-xs font-bold text-gray-500 mb-1">Relation to {customer.familyHead.name || 'Head'}</label>
-                <select
+                <RelationSelect
                   value={formData.relation}
-                  onChange={(e) => setFormData({ ...formData, relation: e.target.value })}
+                  onChange={(relation) => setFormData({ ...formData, relation })}
                   className="w-full border-2 border-gray-200 focus:border-black rounded p-2.5 text-xs font-bold outline-none bg-white"
-                >
-                  <option value="">-</option>
-                  {RELATIONS.map((r) => <option key={r}>{r}</option>)}
-                </select>
+                />
               </div>
             )}
 

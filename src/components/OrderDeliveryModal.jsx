@@ -1,16 +1,25 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useDeliverOrder, useOrderPayments } from '../hooks/useOrder';
 import { useCustomerDues } from '../hooks/useCustomers';
 import { newIdempotencyKey } from '../utils/idempotency';
 import { defaultSelection, summarizeDelivery } from '../utils/orderDelivery';
 import DeliveryItemsPicker from './DeliveryItemsPicker';
-import { FiCheckCircle, FiX, FiAlertTriangle, FiCheck, FiInfo, FiCreditCard } from 'react-icons/fi';
+import { FiCheckCircle, FiX, FiAlertTriangle, FiCheck } from 'react-icons/fi';
 import DeliveryReceiptModal from './DeliveryReceiptModal';
 import Preloader from './Preloader';
 
 const PAYMENT_METHODS = ['Cash', 'JazzCash', 'EasyPaisa', 'Bank Transfer', 'Card'];
 
-const OrderDeliveryModal = ({ order, closeModal }) => {
+// What the admin and a karigar read differently
+const TEXT = {
+  admin: { title: 'Deliver Order & Payment Settlement', submit: 'Confirm Delivery & Record Payment', note: 'e.g. Cleared at shop counter' },
+  worker: { title: 'Deliver Suit & Receive Payment', submit: 'Confirm Delivery', note: 'e.g. Delivered by karigar' }
+};
+
+// Hand over suits and take the money, for the admin and (with "worker") for a karigar.
+// With "onDelivered" the caller shows the slip; otherwise it opens here after saving.
+const OrderDeliveryModal = ({ order, worker, closeModal, onDelivered }) => {
+  const text = worker ? TEXT.worker : TEXT.admin;
   const { mutate: deliverOrder, isPending } = useDeliverOrder();
   
   // Fetch payments to check for voided ones
@@ -93,10 +102,9 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
       paymentMethod,
       note: deliveryNote,
       idempotencyKey: newIdempotencyKey(),
-      deliveredBy: {
-        userType: 'admin',
-        name: 'Admin'
-      }
+      deliveredBy: worker
+        ? { userType: 'worker', workerId: worker._id || worker.id, name: worker.name || 'Worker' }
+        : { userType: 'admin', name: 'Admin' }
     };
 
     deliverOrder({
@@ -104,7 +112,9 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
       data: payload
     }, {
       onSuccess: (response) => {
-        setNewDelivery(response.order.deliveries.at(-1));
+        const saved = response.order.deliveries.at(-1);
+        if (onDelivered) onDelivered(saved);
+        else setNewDelivery(saved);
       }
     });
   };
@@ -120,7 +130,7 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
               <span className="w-1.5 h-6 bg-gold rounded-sm"></span>
               <div>
                 <h3 className="text-base font-black text-white flex items-center gap-2">
-                  <FiCheckCircle className="text-gold" /> Deliver Order & Payment Settlement
+                  <FiCheckCircle className="text-gold" /> {text.title}
                 </h3>
                 <p className="text-[11px] text-gray-400 font-medium">
                   Order #BT-{order.orderNumber} | Customer: <strong className="text-gray-200">{order.customer?.name || 'Customer'}</strong>
@@ -298,7 +308,7 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
                   type="text"
                   value={deliveryNote}
                   onChange={(e) => setDeliveryNote(e.target.value)}
-                  placeholder="e.g. Cleared at shop counter"
+                  placeholder={text.note}
                   className="w-full border border-gray-300 rounded h-9 px-2 text-xs outline-none bg-white"
                 />
               </div>
@@ -363,7 +373,7 @@ const OrderDeliveryModal = ({ order, closeModal }) => {
                 disabled={isPending || loadingDues || selectedIds.length === 0}
                 className="bg-[#0F172A] hover:bg-gold text-white hover:text-[#0F172A] text-xs font-black px-5 py-2.5 rounded transition shadow flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
-                <FiCheckCircle /> {isPending ? 'Processing...' : 'Confirm Delivery & Record Payment'}
+                <FiCheckCircle /> {isPending ? 'Processing...' : text.submit}
               </button>
             </div>
           </form>

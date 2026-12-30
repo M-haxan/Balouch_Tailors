@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import API from '../api/axios';
 import { toast } from 'react-toastify';
+import { refresh } from './refresh';
 
 // 1. Get All Orders (Dashboard ke liye - Supports server-side pagination, search, and status filter)
 export const useGetOrders = (params = {}, options = {}) => {
@@ -13,6 +14,16 @@ export const useGetOrders = (params = {}, options = {}) => {
     ...options
   });
 };
+// 1.1 Admin dashboard: counts and one page of upcoming deliveries.
+// The key starts with 'orders', so everything that refreshes orders refreshes it too.
+export const useGetOrdersDashboard = (params) => {
+  return useQuery({
+    queryKey: ['orders', 'dashboard', params],
+    queryFn: async () => (await API.get('/orders/dashboard', { params })).data,
+    placeholderData: (previous) => previous // the counts stay on screen while another tab loads
+  });
+};
+
 // 2. Get Customer Specific Orders (History dekhne ke liye)
 export const useGetCustomerOrders = (customerId) => {
   return useQuery({
@@ -34,6 +45,7 @@ export const useGetOrderById = (id, options = {}) => {
       return response.data;
     },
     enabled: !!id && options.enabled !== false,
+    staleTime: 0 // edited and printed from here, so never from memory alone
   });
 };
 
@@ -48,11 +60,7 @@ export const useCreateOrder = () => {
     },
     onSuccess: () => {
       toast.success('Order created successfully!');
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['customers'] });
-      queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
-      queryClient.invalidateQueries({ queryKey: ['customerLedger'] });
-      queryClient.invalidateQueries({ queryKey: ['customer-dues'] });
+      refresh(queryClient, 'orders', 'customers', 'customerProfile', 'customerLedger', 'customer-dues');
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to create order.');
@@ -71,8 +79,7 @@ export const useUpdateOrder = () => {
     },
     onSuccess: () => {
       toast.success('Order updated successfully!');
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['order'] });
+      refresh(queryClient, 'orders', 'order');
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to update order.');
@@ -90,8 +97,7 @@ export const useUpdateOrderStatus = () => {
     },
     onSuccess: (data) => {
       toast.success(`Order status updated to "${data?.orderStatus}"`);
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['order'] });
+      refresh(queryClient, 'orders', 'order');
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to update order status.');
@@ -130,15 +136,10 @@ export const useDeliverOrder = () => {
     },
     onSuccess: (res) => {
       toast.success(res.message || 'Order delivered successfully!');
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['order'] });
-      queryClient.invalidateQueries({ queryKey: ['customers'] });
-      queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
-      queryClient.invalidateQueries({ queryKey: ['customerLedger'] });
-      queryClient.invalidateQueries({ queryKey: ['customerKhata'] });
-      queryClient.invalidateQueries({ queryKey: ['customer-dues'] });
-      queryClient.invalidateQueries({ queryKey: ['financial-summary'] });
+      refresh(
+        queryClient,
+        'financialSummary', 'orders', 'order', 'customers', 'customerProfile', 'customerLedger', 'customerKhata', 'customer-dues', 'financial-summary'
+      );
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to deliver order.');
@@ -157,14 +158,10 @@ export const useAddOrderPayment = () => {
     },
     onSuccess: () => {
       toast.success('Payment added successfully!');
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['order'] });
-      queryClient.invalidateQueries({ queryKey: ['orderPayments'] });
-      queryClient.invalidateQueries({ queryKey: ['customers'] });
-      queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
-      queryClient.invalidateQueries({ queryKey: ['customerLedger'] });
-      queryClient.invalidateQueries({ queryKey: ['customer-dues'] });
+      refresh(
+        queryClient,
+        'financialSummary', 'orders', 'order', 'orderPayments', 'customers', 'customerProfile', 'customerLedger', 'customer-dues'
+      );
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to add payment.');
@@ -200,15 +197,10 @@ export const useCancelOrder = () => {
       if (res.warnings && res.warnings.length > 0) {
         res.warnings.forEach(w => toast.warn(w));
       }
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['order'] });
-      queryClient.invalidateQueries({ queryKey: ['orderPayments'] });
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['financial-summary'] });
-      queryClient.invalidateQueries({ queryKey: ['customers'] });
-      queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
-      queryClient.invalidateQueries({ queryKey: ['customerLedger'] });
-      queryClient.invalidateQueries({ queryKey: ['customer-dues'] });
+      refresh(
+        queryClient,
+        'orders', 'order', 'orderPayments', 'financialSummary', 'financial-summary', 'customers', 'customerProfile', 'customerLedger', 'customer-dues'
+      );
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to cancel order.');
@@ -227,13 +219,10 @@ export const useRefundOrder = () => {
     },
     onSuccess: (res) => {
       toast.success(res.message || 'Refund processed successfully!');
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['order'] });
-      queryClient.invalidateQueries({ queryKey: ['orderPayments'] });
-      queryClient.invalidateQueries({ queryKey: ['customers'] });
-      queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
-      queryClient.invalidateQueries({ queryKey: ['customerLedger'] });
-      queryClient.invalidateQueries({ queryKey: ['customer-dues'] });
+      refresh(
+        queryClient,
+        'orders', 'order', 'orderPayments', 'customers', 'customerProfile', 'customerLedger', 'customer-dues'
+      );
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to process refund.');
@@ -254,15 +243,10 @@ export const useVoidPayment = () => {
     },
     onSuccess: (res) => {
       toast.success(res.message || 'Payment voided successfully!');
-      queryClient.invalidateQueries({ queryKey: ['orders'] });
-      queryClient.invalidateQueries({ queryKey: ['order'] });
-      queryClient.invalidateQueries({ queryKey: ['orderPayments'] });
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['financial-summary'] });
-      queryClient.invalidateQueries({ queryKey: ['customers'] });
-      queryClient.invalidateQueries({ queryKey: ['customerProfile'] });
-      queryClient.invalidateQueries({ queryKey: ['customerLedger'] });
-      queryClient.invalidateQueries({ queryKey: ['customer-dues'] });
+      refresh(
+        queryClient,
+        'orders', 'order', 'orderPayments', 'financialSummary', 'financial-summary', 'customers', 'customerProfile', 'customerLedger', 'customer-dues'
+      );
     },
     onError: (error) => {
       toast.error(error.response?.data?.message || 'Failed to void payment.');

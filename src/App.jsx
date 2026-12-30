@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 
 import Header from './components/Header';
@@ -9,33 +9,36 @@ import Catalogue from './components/Catalogue';
 import Pricing from './components/Pricing';
 import VisitTailor from './components/VisitTailor';
 import Footer from './components/Footer';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import ResetPassword from './pages/ResetPassword';
-import WorkerLogin from './pages/WorkerLogin';
-import AdminLayout from './Layouts/AdminLayout';
-import AdminDashboard from './pages/AdminDashboard';
-import AdminCatalogue from './pages/AdminCatalogue';
-import AdminPricing from './pages/AdminPricing';
-import AdminServices from './pages/AdminServices';
-import AdminSettings from './pages/AdminSettings';
-import AdminProfile from './pages/AdminProfile';
-import AdminCustomers from './pages/AdminCustomers';
-import CustomerProfile from './pages/CustomerProfile';
-import AdminCapacity from './pages/AdminCapacity';
-import AdminContactDiary from './pages/AdminContactDiary';
-import AdminMeasurements from './pages/AdminMeasurements';
-import CreateOrder from './pages/AdminOrder';
-import Allorders from './pages/Allorders';
-import InvoicePrint from './pages/InvoicePrinnt';
-import AdminWorkers from './pages/AdminWorkers';
-import WorkerDashboard from './pages/WorkerDashboard';
-import PublicOrderTrack from './pages/PublicOrderTrack';
 // import PublicSuitTrack from './pages/PublicSuitTrack';
-import AdminExpenses from './pages/AdminExpenses';
-import AdminFinancialReports from './pages/AdminFinancialReports';
-import AdminPayments from './pages/AdminPayments';
+import Preloader from './components/Preloader';
 import { useScrollToTop } from './hooks/useNavigationState';
+
+// Each page is downloaded when it is first opened, so visitors of the website do not download the admin panel
+const AdminLayout = lazy(() => import('./Layouts/AdminLayout'));
+const Login = lazy(() => import('./pages/Login'));
+const Register = lazy(() => import('./pages/Register'));
+const ResetPassword = lazy(() => import('./pages/ResetPassword'));
+const WorkerLogin = lazy(() => import('./pages/WorkerLogin'));
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const AdminCatalogue = lazy(() => import('./pages/AdminCatalogue'));
+const AdminPricing = lazy(() => import('./pages/AdminPricing'));
+const AdminServices = lazy(() => import('./pages/AdminServices'));
+const AdminSettings = lazy(() => import('./pages/AdminSettings'));
+const AdminProfile = lazy(() => import('./pages/AdminProfile'));
+const AdminCustomers = lazy(() => import('./pages/AdminCustomers'));
+const CustomerProfile = lazy(() => import('./pages/CustomerProfile'));
+const AdminCapacity = lazy(() => import('./pages/AdminCapacity'));
+const AdminContactDiary = lazy(() => import('./pages/AdminContactDiary'));
+const AdminMeasurements = lazy(() => import('./pages/AdminMeasurements'));
+const CreateOrder = lazy(() => import('./pages/AdminOrder'));
+const Allorders = lazy(() => import('./pages/Allorders'));
+const InvoicePrint = lazy(() => import('./pages/InvoicePrinnt'));
+const AdminWorkers = lazy(() => import('./pages/AdminWorkers'));
+const WorkerDashboard = lazy(() => import('./pages/WorkerDashboard'));
+const PublicOrderTrack = lazy(() => import('./pages/PublicOrderTrack'));
+const AdminExpenses = lazy(() => import('./pages/AdminExpenses'));
+const AdminFinancialReports = lazy(() => import('./pages/AdminFinancialReports'));
+const AdminPayments = lazy(() => import('./pages/AdminPayments'));
 
 function Home() {
   return (
@@ -68,6 +71,7 @@ function App() {
       {!hideHeaderAndFooter && <Header />}
       
       <main>
+        <Suspense fallback={<Preloader size="page" />}>
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<Home />} />
@@ -126,6 +130,7 @@ function App() {
             <Route path="/admin/print/:id" element={<InvoicePrint />} />
           </Route>
         </Routes>
+        </Suspense>
       </main>
        
       {/* 2. Footer sirf tab dikhayega jab admin route NAHI hoga */}

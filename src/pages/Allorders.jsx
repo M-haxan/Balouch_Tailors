@@ -1,5 +1,6 @@
 import { tr } from '../i18n/translate';
 import React, { useState } from 'react';
+import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { useUrlState } from '../hooks/useNavigationState';
 import { useGetOrders, useUpdateOrderStatus, useDeleteOrder } from '../hooks/useOrder';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -63,12 +64,13 @@ const Allorders = () => {
   };
 
   // Server-side paginated orders fetch
-  const { data: ordersResponse, isLoading } = useGetOrders({
+  const { data: ordersResponse, isLoading, isPlaceholderData } = useGetOrders({
     page: currentPage,
     limit: PAGE_SIZE,
-    search: searchTerm,
-    status: statusFilter
-  });
+    search: useDebouncedValue(searchTerm),
+    status: statusFilter,
+    stats: 0
+  }, { placeholderData: (previous) => previous });
 
   const { mutate: changeOrderStatus } = useUpdateOrderStatus();
   const { mutate: deleteOrder, isPending: isDeleting } = useDeleteOrder();
@@ -235,7 +237,7 @@ const Allorders = () => {
           <p className="text-gray-500 font-medium">{t('orders.noOrdersFound')}</p>
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className={`space-y-4 transition-opacity ${isPlaceholderData ? 'opacity-50' : ''}`}>
           {/* 1. DESKTOP VIEW (TABLE) */}
           <OrderDesktopTable
             orders={filteredOrders}

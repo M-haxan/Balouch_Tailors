@@ -15,7 +15,7 @@ const AdminContactDiary = () => {
   const { t } = useTranslation();
   const [search, setSearch] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
-  const { data: customers, isLoading, isError } = useGetCustomers();
+  const { data: customers, isLoading, isError } = useGetCustomers({ view: 'contacts' });
 
   // One contact per family: members are reached through the head
   const contacts = useMemo(() => (customers || [])

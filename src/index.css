@@ -140,6 +140,49 @@ html[lang="ur"] body * {
   }
 }
 
+/* A dropdown whose open list is navy and gold instead of the blue of the browser.
+   Browsers without support for base-select keep their own list. */
+@supports (appearance: base-select) {
+  .theme-select,
+  .theme-select::picker(select) {
+    appearance: base-select;
+  }
+  .theme-select {
+    display: flex;
+    align-items: center;
+  }
+  .theme-select::picker-icon {
+    color: var(--color-gold-dark);
+  }
+  .theme-select::picker(select) {
+    position-try-order: normal; /* open downwards while there is room */
+    margin-block: 4px;
+    padding: 4px;
+    background: #ffffff;
+    border: 1px solid #0F172A;
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgb(15 23 42 / 0.2);
+  }
+  .theme-select option {
+    padding: 0.6rem 0.75rem;
+    border-radius: 3px;
+    color: #0F172A;
+  }
+  .theme-select option:hover,
+  .theme-select option:focus-visible {
+    background: var(--color-gold);
+    color: #0F172A;
+    outline: none;
+  }
+  .theme-select option:checked {
+    background: #0F172A;
+    color: var(--color-gold);
+  }
+  .theme-select option::checkmark {
+    color: var(--color-gold);
+  }
+}
+
 /* Utility class for explicitly hiding scrollbars */
 .no-scrollbar::-webkit-scrollbar {
   display: none;

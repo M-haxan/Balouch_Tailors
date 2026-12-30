@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import API from '../api/axios';
 import { toast } from 'react-toastify';
+import { refresh } from './refresh';
 
 // 1. Get All Suppliers (Supports server-side pagination & search)
 export const useGetSuppliers = (params = {}) => {
@@ -23,8 +24,7 @@ export const useAddSupplier = () => {
     },
     onSuccess: () => {
       toast.success('Supplier registered successfully!');
-      queryClient.invalidateQueries({ queryKey: ['suppliers'] });
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
+      refresh(queryClient, 'suppliers', 'financialSummary');
     },
     onError: (err) => {
       toast.error(err.response?.data?.message || 'Failed to add supplier');
@@ -55,10 +55,7 @@ export const useAddSupplierPurchase = () => {
     },
     onSuccess: (_, vars) => {
       toast.success('Material purchase logged to ledger and shop expense!');
-      queryClient.invalidateQueries({ queryKey: ['suppliers'] });
-      queryClient.invalidateQueries({ queryKey: ['supplierLedger', vars.id] });
-      queryClient.invalidateQueries({ queryKey: ['expenses'] });
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
+      refresh(queryClient, 'suppliers', ['supplierLedger', vars.id], 'expenses', 'financialSummary');
     },
     onError: (err) => {
       toast.error(err.response?.data?.message || 'Failed to record purchase');
@@ -76,10 +73,7 @@ export const useSettleSupplier = () => {
     },
     onSuccess: (_, vars) => {
       toast.success('Payment settlement recorded successfully!');
-      queryClient.invalidateQueries({ queryKey: ['suppliers'] });
-      queryClient.invalidateQueries({ queryKey: ['supplierLedger', vars.id] });
-      queryClient.invalidateQueries({ queryKey: ['expenses'] });
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
+      refresh(queryClient, 'suppliers', ['supplierLedger', vars.id], 'expenses', 'financialSummary');
     },
     onError: (err) => {
       toast.error(err.response?.data?.message || 'Failed to settle payment');
@@ -97,8 +91,7 @@ export const useDeleteSupplier = () => {
     },
     onSuccess: () => {
       toast.success('Supplier removed successfully');
-      queryClient.invalidateQueries({ queryKey: ['suppliers'] });
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
+      refresh(queryClient, 'suppliers', 'financialSummary');
     },
     onError: (err) => {
       toast.error(err.response?.data?.message || 'Failed to delete supplier');
@@ -127,8 +120,7 @@ export const useAddDirectExpense = () => {
     },
     onSuccess: () => {
       toast.success('Shop expense logged successfully!');
-      queryClient.invalidateQueries({ queryKey: ['expenses'] });
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
+      refresh(queryClient, 'expenses', 'financialSummary');
     },
     onError: (err) => {
       toast.error(err.response?.data?.message || 'Failed to log expense');
@@ -146,11 +138,7 @@ export const useDeleteExpense = () => {
     },
     onSuccess: () => {
       toast.success('Expense record deleted');
-      queryClient.invalidateQueries({ queryKey: ['expenses'] });
-      queryClient.invalidateQueries({ queryKey: ['suppliers'] });
-      queryClient.invalidateQueries({ queryKey: ['supplierLedger'] });
-      queryClient.invalidateQueries({ queryKey: ['financialSummary'] });
-      queryClient.invalidateQueries({ queryKey: ['financial-summary'] });
+      refresh(queryClient, 'expenses', 'suppliers', 'supplierLedger', 'financialSummary', 'financial-summary');
     },
     onError: (err) => {
       toast.error(err.response?.data?.message || 'Failed to delete expense');

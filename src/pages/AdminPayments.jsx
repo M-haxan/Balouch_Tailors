@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { useUrlState } from '../hooks/useNavigationState';
 import { useNavigate } from 'react-router-dom';
 import { useGetOrders, useAddOrderPayment } from '../hooks/useOrder';
@@ -38,7 +39,7 @@ const AdminPayments = () => {
   const { data: ordersResponse, isLoading, isPlaceholderData } = useGetOrders({
     page: currentPage,
     limit: PAGE_SIZE,
-    search: searchQuery,
+    search: useDebouncedValue(searchQuery),
     ...(statusFilter !== 'all' && { paymentStatus: statusFilter })
   }, { placeholderData: (previous) => previous });
 

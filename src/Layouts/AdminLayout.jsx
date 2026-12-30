@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import { Outlet, Navigate } from 'react-router-dom';
 import AdminNavbar from './AdminNavbar';
 import AdminSidebar from './AdminSidebar';
 import Breadcrumbs from '../components/Breadcrumbs';
+import Preloader from '../components/Preloader';
 import useAuthStore from '../Store/authStore';
 
 const AdminLayout = () => {
@@ -54,7 +55,9 @@ const [mobileOpen, setMobileOpen] = useState(false);
           <div className="p-3 sm:p-4 md:p-5 print:!p-0">
           <Breadcrumbs />
           {/* Outlet ka matlab hai yahan andar wale routes (pages) render honge */}
-          <Outlet />
+          <Suspense fallback={<Preloader size="page" />}>
+            <Outlet />
+          </Suspense>
           </div>
         </main>
       </div>

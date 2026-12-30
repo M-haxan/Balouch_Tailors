@@ -1,19 +1,20 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { FiGlobe } from 'react-icons/fi';
+import { toast } from 'react-toastify';
+import { loadUrdu } from '../i18n/translate';
 
 const LanguageToggle = ({ className = '', isCompact = false }) => {
   const { i18n } = useTranslation();
   const currentLang = i18n.language || 'en';
 
-  const toggleLanguage = () => {
-    const nextLang = currentLang === 'en' ? 'ur' : 'en';
-    i18n.changeLanguage(nextLang);
-  };
-
-  const handleSelect = (lang) => {
-    if (currentLang !== lang) {
+  const handleSelect = async (lang) => {
+    if (currentLang === lang) return;
+    try {
+      if (lang === 'ur') await loadUrdu();
       i18n.changeLanguage(lang);
+    } catch {
+      toast.error('Urdu could not be loaded. Please check the internet and try again.');
     }
   };
 

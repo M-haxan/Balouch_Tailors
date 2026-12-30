@@ -1,17 +1,137 @@
-import React from 'react';
 import Pagination from './Pagination';
 import { FiBox, FiClock, FiCheckCircle, FiFileText } from 'react-icons/fi';
+
+const BUTTON = 'text-xs font-black py-1.5 rounded transition flex items-center gap-1 cursor-pointer';
+
+const SpecsButton = ({ onClick, children }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    className={`${BUTTON} bg-gray-100 hover:bg-[#0F172A] text-gray-800 hover:text-gold px-3 border border-gray-200`}
+  >
+    <FiFileText /> {children}
+  </button>
+);
+
+const SubmitButton = ({ onClick, disabled, className, children }) => (
+  <button type="button" onClick={onClick} disabled={disabled} className={`${BUTTON} text-white px-3.5 shadow-xs ${className}`}>
+    <FiCheckCircle /> {children}
+  </button>
+);
+
+const StatusBadge = ({ className, children }) => (
+  <span className={`border px-2.5 py-0.5 rounded text-[10px] font-black uppercase inline-flex items-center gap-1 ${className}`}>
+    {children}
+  </span>
+);
+
+const fabric = {
+  label: 'Fabric Details',
+  cell: (item) => (
+    <>
+      <span className="font-black text-gray-900 block">{item.fabricDetails}</span>
+      {item.volumeNo && <span className="text-[10px] text-gray-500 font-medium">Vol: {item.volumeNo}</span>}
+    </>
+  )
+};
+const wearer = { label: 'Wearer / Customer', className: 'font-bold text-gray-800', cell: (item) => item.wearerName || item.customerName };
+const money = 'text-right font-black font-sans whitespace-nowrap';
+
+// What each tab shows. The suit number column is the same in all of them.
+const TABS = {
+  assigned: {
+    empty: {
+      icon: <FiBox className="text-4xl text-gray-300 mx-auto mb-2" />,
+      text: 'No pending suits assigned currently.',
+      searchText: 'No assigned suits matched your search.',
+      hint: 'Contact admin for new stitching assignments.'
+    },
+    columns: [
+      fabric,
+      wearer,
+      { label: 'Delivery Due', className: 'font-bold text-red-600 font-sans whitespace-nowrap', cell: (item) => new Date(item.deliveryDate).toLocaleDateString() },
+      { label: 'Wage', head: 'text-right', className: `${money} text-gray-900`, cell: (item, { wage }) => <>Rs {wage}</> },
+      {
+        label: 'Actions',
+        isAction: true,
+        cell: (item, { openSpecs, submitForQC, isSubmitting }) => (
+          <>
+            <SpecsButton onClick={() => openSpecs(item)}>Measurements & Specs</SpecsButton>
+            <SubmitButton onClick={() => submitForQC(item)} disabled={isSubmitting} className="bg-black hover:bg-gold hover:text-[#0F172A]">Submit QC</SubmitButton>
+          </>
+        )
+      }
+    ]
+  },
+  inspection: {
+    empty: {
+      icon: <FiClock className="text-4xl text-gold mx-auto mb-2" />,
+      text: 'No suits currently under Admin Inspection.',
+      searchText: 'No suits under QC matched your search.'
+    },
+    columns: [
+      fabric,
+      wearer,
+      { label: 'Wage on Hold', head: 'text-right', className: `${money} text-amber-700`, cell: (item, { wage }) => <>Rs {wage}</> },
+      {
+        label: 'QC Status',
+        head: 'text-center',
+        className: 'text-center whitespace-nowrap',
+        cell: () => <StatusBadge className="bg-amber-100 text-amber-900 border-amber-200"><FiClock /> Waiting QC Approval</StatusBadge>
+      },
+      { label: 'Action', isAction: true, cell: (item, { openSpecs }) => <SpecsButton onClick={() => openSpecs(item)}>Measurements & Specs</SpecsButton> }
+    ]
+  },
+  rework: {
+    empty: {
+      icon: <FiCheckCircle className="text-4xl text-green-500 mx-auto mb-2" />,
+      text: 'No alterations or rework pending!'
+    },
+    columns: [
+      { label: 'Fabric Details', className: 'font-black text-gray-900', cell: (item) => item.fabricDetails },
+      { label: 'Wearer', className: 'font-bold text-gray-800', cell: (item) => item.wearerName },
+      {
+        label: 'Admin Alteration Instructions',
+        className: 'text-red-900 font-bold bg-red-50/50',
+        cell: (item) => item.reworkNotes || 'Please correct stitching and re-submit for QC.'
+      },
+      {
+        label: 'Actions',
+        isAction: true,
+        cell: (item, { openSpecs, submitForQC, isSubmitting }) => (
+          <>
+            <SpecsButton onClick={() => openSpecs(item)}>Measurements</SpecsButton>
+            <SubmitButton onClick={() => submitForQC(item)} disabled={isSubmitting} className="bg-red-600 hover:bg-red-700">Re-Submit QC</SubmitButton>
+          </>
+        )
+      }
+    ]
+  },
+  completed: {
+    empty: {
+      icon: <FiCheckCircle className="text-4xl text-gray-300 mx-auto mb-2" />,
+      text: 'No suits approved yet.'
+    },
+    columns: [
+      fabric,
+      wearer,
+      { label: 'Earned Wage', head: 'text-right', className: `${money} text-green-600`, cell: (item, { wage }) => <>+ Rs {wage}</> },
+      {
+        label: 'Status',
+        head: 'text-center',
+        className: 'text-center whitespace-nowrap',
+        cell: () => <StatusBadge className="bg-green-100 text-green-800 border-green-200"><FiCheckCircle /> QC Passed</StatusBadge>
+      }
+    ]
+  }
+};
 
 const WorkerSuitsTab = ({
   activeTab,
   currentSuits = [],
   worker = {},
   searchTerm = '',
-  assignedCount = 0,
-  inspectionCount = 0,
-  reworkCount = 0,
-  completedCount = 0,
-  pagination = {},
+  totalSuits = 0,
   currentPage = 1,
   setCurrentPage,
   PAGE_SIZE = 10,
@@ -19,278 +139,59 @@ const WorkerSuitsTab = ({
   setSelectedSuitForSpecs,
   handleSubmitForQC
 }) => {
+  const tab = TABS[activeTab];
+  if (!tab) return null;
+
+  if (currentSuits.length === 0) {
+    const { icon, text, searchText, hint } = tab.empty;
+    return (
+      <div className="text-center py-16 bg-white border border-gray-200 rounded shadow-sm">
+        {icon}
+        <p className="text-gray-500 font-bold text-sm">{searchTerm && searchText ? searchText : text}</p>
+        {hint && <p className="text-xs text-gray-400 mt-0.5">{hint}</p>}
+      </div>
+    );
+  }
+
+  const context = {
+    wage: worker.perSuitWage,
+    isSubmitting,
+    openSpecs: setSelectedSuitForSpecs,
+    submitForQC: (item) => handleSubmitForQC(item.orderId, item.suitId)
+  };
+
   return (
-    <>
-      {/* 1. ASSIGNED TAB (PENDING STITCHING) */}
-      {activeTab === 'assigned' && (
-        currentSuits.length === 0 ? (
-          <div className="text-center py-16 bg-white border border-gray-200 rounded shadow-sm">
-            <FiBox className="text-4xl text-gray-300 mx-auto mb-2" />
-            <p className="text-gray-400 font-bold text-sm">
-              {searchTerm ? 'No assigned suits matched your search.' : 'No pending suits assigned currently.'}
-            </p>
-            <p className="text-xs text-gray-400 mt-0.5">Contact admin for new stitching assignments.</p>
-          </div>
-        ) : (
-          <div className="overflow-x-auto bg-white border border-gray-200 rounded shadow-xs">
-            <table className="stack-table w-full text-left border-collapse text-xs">
-              <thead>
-                <tr className="bg-gray-100 text-gray-700 font-black uppercase text-[10px] border-b border-gray-200">
-                  <th className="p-3">Order / Suit ID</th>
-                  <th className="p-3">Fabric Details</th>
-                  <th className="p-3">Wearer / Customer</th>
-                  <th className="p-3">Delivery Due</th>
-                  <th className="p-3 text-right">Wage</th>
-                  <th className="p-3 text-center">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {currentSuits.map((item, idx) => (
-                  <tr key={idx} className="hover:bg-gray-50 transition">
-                    <td data-label="Order / Suit ID" className="p-3 whitespace-nowrap">
-                      <span className="bg-[#0F172A] text-gold font-mono text-[10px] font-black px-2 py-0.5 rounded">
-                        {item.suitNumber || `BT-${item.orderNumber}-${item.suitIndex || 1}`}
-                      </span>
-                    </td>
-                    <td data-label="Fabric Details" className="p-3">
-                      <span className="font-black text-gray-900 block">{item.fabricDetails}</span>
-                      {item.volumeNo && <span className="text-[10px] text-gray-500 font-medium">Vol: {item.volumeNo}</span>}
-                    </td>
-                    <td data-label="Wearer / Customer" className="p-3 font-bold text-gray-800">
-                      {item.wearerName || item.customerName}
-                    </td>
-                    <td data-label="Delivery Due" className="p-3 font-bold text-red-600 font-sans whitespace-nowrap">
-                      {new Date(item.deliveryDate).toLocaleDateString()}
-                    </td>
-                    <td data-label="Wage" className="p-3 text-right font-black text-gray-900 font-sans whitespace-nowrap">
-                      Rs {worker.perSuitWage}
-                    </td>
-                    <td className="p-3 text-center whitespace-nowrap">
-                      <div className="flex items-center justify-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedSuitForSpecs(item)}
-                          className="bg-gray-100 hover:bg-[#0F172A] text-gray-800 hover:text-gold text-xs font-black px-3 py-1.5 rounded transition flex items-center gap-1 border border-gray-200 cursor-pointer"
-                        >
-                          <FiFileText /> Measurements & Specs
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleSubmitForQC(item.orderId, item.suitId)}
-                          disabled={isSubmitting}
-                          className="bg-black hover:bg-gold hover:text-[#0F172A] text-white text-xs font-black px-3.5 py-1.5 rounded transition shadow-xs flex items-center gap-1 cursor-pointer"
-                        >
-                          <FiCheckCircle /> Submit QC
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <Pagination 
-              currentPage={currentPage}
-              totalItems={pagination.totalRecords || assignedCount}
-              pageSize={PAGE_SIZE}
-              onPageChange={setCurrentPage}
-            />
-          </div>
-        )
-      )}
-
-      {/* 2. UNDER INSPECTION TAB */}
-      {activeTab === 'inspection' && (
-        currentSuits.length === 0 ? (
-          <div className="text-center py-16 bg-white border border-gray-200 rounded shadow-sm">
-            <FiClock className="text-4xl text-gold mx-auto mb-2" />
-            <p className="text-gray-500 font-bold text-sm">
-              {searchTerm ? 'No suits under QC matched your search.' : 'No suits currently under Admin Inspection.'}
-            </p>
-          </div>
-        ) : (
-          <div className="overflow-x-auto bg-white border border-gray-200 rounded shadow-xs">
-            <table className="stack-table w-full text-left border-collapse text-xs">
-              <thead>
-                <tr className="bg-gray-100 text-gray-700 font-black uppercase text-[10px] border-b border-gray-200">
-                  <th className="p-3">Order / Suit ID</th>
-                  <th className="p-3">Fabric Details</th>
-                  <th className="p-3">Wearer / Customer</th>
-                  <th className="p-3 text-right">Wage on Hold</th>
-                  <th className="p-3 text-center">QC Status</th>
-                  <th className="p-3 text-center">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {currentSuits.map((item, idx) => (
-                  <tr key={idx} className="hover:bg-gray-50 transition">
-                    <td data-label="Order / Suit ID" className="p-3 whitespace-nowrap">
-                      <span className="bg-[#0F172A] text-gold font-mono text-[10px] font-black px-2 py-0.5 rounded">
-                        {item.suitNumber || `BT-${item.orderNumber}-${item.suitIndex || 1}`}
-                      </span>
-                    </td>
-                    <td data-label="Fabric Details" className="p-3">
-                      <span className="font-black text-gray-900 block">{item.fabricDetails}</span>
-                      {item.volumeNo && <span className="text-[10px] text-gray-500 font-medium">Vol: {item.volumeNo}</span>}
-                    </td>
-                    <td data-label="Wearer / Customer" className="p-3 font-bold text-gray-800">
-                      {item.wearerName || item.customerName}
-                    </td>
-                    <td data-label="Wage on Hold" className="p-3 text-right font-black text-amber-700 font-sans whitespace-nowrap">
-                      Rs {worker.perSuitWage}
-                    </td>
-                    <td data-label="QC Status" className="p-3 text-center whitespace-nowrap">
-                      <span className="bg-amber-100 text-amber-900 border border-amber-200 px-2.5 py-0.5 rounded text-[10px] font-black uppercase inline-flex items-center gap-1">
-                        <FiClock /> Waiting QC Approval
-                      </span>
-                    </td>
-                    <td className="p-3 text-center whitespace-nowrap">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedSuitForSpecs(item)}
-                        className="bg-gray-100 hover:bg-[#0F172A] text-gray-800 hover:text-gold text-xs font-black px-3 py-1.5 rounded transition flex items-center gap-1 border border-gray-200 cursor-pointer mx-auto"
-                      >
-                        <FiFileText /> Measurements & Specs
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <Pagination 
-              currentPage={currentPage}
-              totalItems={pagination.totalRecords || inspectionCount}
-              pageSize={PAGE_SIZE}
-              onPageChange={setCurrentPage}
-            />
-          </div>
-        )
-      )}
-
-      {/* 3. REWORK REQUIRED TAB */}
-      {activeTab === 'rework' && (
-        currentSuits.length === 0 ? (
-          <div className="text-center py-16 bg-white border border-gray-200 rounded shadow-sm">
-            <FiCheckCircle className="text-4xl text-green-500 mx-auto mb-2" />
-            <p className="text-gray-500 font-bold text-sm">No alterations or rework pending!</p>
-          </div>
-        ) : (
-          <div className="overflow-x-auto bg-white border border-gray-200 rounded shadow-xs">
-            <table className="stack-table w-full text-left border-collapse text-xs">
-              <thead>
-                <tr className="bg-gray-100 text-gray-700 font-black uppercase text-[10px] border-b border-gray-200">
-                  <th className="p-3">Order / Suit ID</th>
-                  <th className="p-3">Fabric Details</th>
-                  <th className="p-3">Wearer</th>
-                  <th className="p-3">Admin Alteration Instructions</th>
-                  <th className="p-3 text-center">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {currentSuits.map((item, idx) => (
-                  <tr key={idx} className="hover:bg-gray-50 transition">
-                    <td data-label="Order / Suit ID" className="p-3 whitespace-nowrap">
-                      <span className="bg-[#0F172A] text-gold font-mono text-[10px] font-black px-2 py-0.5 rounded">
-                        {item.suitNumber || `BT-${item.orderNumber}-${item.suitIndex || 1}`}
-                      </span>
-                    </td>
-                    <td data-label="Fabric Details" className="p-3 font-black text-gray-900">
-                      {item.fabricDetails}
-                    </td>
-                    <td data-label="Wearer" className="p-3 font-bold text-gray-800">
-                      {item.wearerName}
-                    </td>
-                    <td data-label="Admin Alteration Instructions" className="p-3 text-red-900 font-bold bg-red-50/50">
-                      {item.reworkNotes || 'Please correct stitching and re-submit for QC.'}
-                    </td>
-                    <td className="p-3 text-center whitespace-nowrap">
-                      <div className="flex items-center justify-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedSuitForSpecs(item)}
-                          className="bg-gray-100 hover:bg-[#0F172A] text-gray-800 hover:text-gold text-xs font-black px-3 py-1.5 rounded transition flex items-center gap-1 border border-gray-200 cursor-pointer"
-                        >
-                          <FiFileText /> Measurements
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleSubmitForQC(item.orderId, item.suitId)}
-                          disabled={isSubmitting}
-                          className="bg-red-600 hover:bg-red-700 text-white text-xs font-black px-3.5 py-1.5 rounded transition shadow-xs flex items-center gap-1 cursor-pointer"
-                        >
-                          <FiCheckCircle /> Re-Submit QC
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <Pagination 
-              currentPage={currentPage}
-              totalItems={pagination.totalRecords || reworkCount}
-              pageSize={PAGE_SIZE}
-              onPageChange={setCurrentPage}
-            />
-          </div>
-        )
-      )}
-
-      {/* 4. COMPLETED & APPROVED TAB */}
-      {activeTab === 'completed' && (
-        currentSuits.length === 0 ? (
-          <div className="text-center py-16 bg-white border border-gray-200 rounded shadow-sm">
-            <FiCheckCircle className="text-4xl text-gray-300 mx-auto mb-2" />
-            <p className="text-gray-400 font-bold text-sm">No suits approved yet.</p>
-          </div>
-        ) : (
-          <div className="overflow-x-auto bg-white border border-gray-200 rounded shadow-xs">
-            <table className="stack-table w-full text-left border-collapse text-xs">
-              <thead>
-                <tr className="bg-gray-100 text-gray-700 font-black uppercase text-[10px] border-b border-gray-200">
-                  <th className="p-3">Order / Suit ID</th>
-                  <th className="p-3">Fabric Details</th>
-                  <th className="p-3">Wearer / Customer</th>
-                  <th className="p-3 text-right">Earned Wage</th>
-                  <th className="p-3 text-center">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {currentSuits.map((item, idx) => (
-                  <tr key={idx} className="hover:bg-gray-50 transition">
-                    <td data-label="Order / Suit ID" className="p-3 whitespace-nowrap">
-                      <span className="bg-[#0F172A] text-gold font-mono text-[10px] font-black px-2 py-0.5 rounded">
-                        {item.suitNumber || `BT-${item.orderNumber}-${item.suitIndex || 1}`}
-                      </span>
-                    </td>
-                    <td data-label="Fabric Details" className="p-3">
-                      <span className="font-black text-gray-900 block">{item.fabricDetails}</span>
-                      {item.volumeNo && <span className="text-[10px] text-gray-500 font-medium">Vol: {item.volumeNo}</span>}
-                    </td>
-                    <td data-label="Wearer / Customer" className="p-3 font-bold text-gray-800">
-                      {item.wearerName || item.customerName}
-                    </td>
-                    <td data-label="Earned Wage" className="p-3 text-right font-black text-green-600 font-sans whitespace-nowrap">
-                      + Rs {worker.perSuitWage}
-                    </td>
-                    <td data-label="Status" className="p-3 text-center whitespace-nowrap">
-                      <span className="bg-green-100 text-green-800 border border-green-200 px-2.5 py-0.5 rounded text-[10px] font-black uppercase inline-flex items-center gap-1">
-                        <FiCheckCircle /> QC Passed
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <Pagination 
-              currentPage={currentPage}
-              totalItems={pagination.totalRecords || completedCount}
-              pageSize={PAGE_SIZE}
-              onPageChange={setCurrentPage}
-            />
-          </div>
-        )
-      )}
-    </>
+    <div className="overflow-x-auto bg-white border border-gray-200 rounded shadow-xs">
+      <table className="stack-table w-full text-left border-collapse text-xs">
+        <thead>
+          <tr className="bg-gray-100 text-gray-700 font-black uppercase text-[10px] border-b border-gray-200">
+            <th className="p-3">Order / Suit ID</th>
+            {tab.columns.map((col) => (
+              <th key={col.label} className={`p-3 ${col.isAction ? 'text-center' : col.head || ''}`}>{col.label}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-gray-100">
+          {currentSuits.map((item, idx) => (
+            <tr key={item.suitId || idx} className="hover:bg-gray-50 transition">
+              <td data-label="Order / Suit ID" className="p-3 whitespace-nowrap">
+                <span className="bg-[#0F172A] text-gold font-mono text-[10px] font-black px-2 py-0.5 rounded">
+                  {item.suitNumber || `BT-${item.orderNumber}-${item.suitIndex || 1}`}
+                </span>
+              </td>
+              {tab.columns.map((col) => (col.isAction ? (
+                <td key={col.label} className="p-3 text-center whitespace-nowrap">
+                  <div className="flex items-center justify-center gap-2">{col.cell(item, context)}</div>
+                </td>
+              ) : (
+                <td key={col.label} data-label={col.label} className={`p-3 ${col.className || ''}`}>{col.cell(item, context)}</td>
+              )))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <Pagination currentPage={currentPage} totalItems={totalSuits} pageSize={PAGE_SIZE} onPageChange={setCurrentPage} />
+    </div>
   );
 };
 

@@ -6,7 +6,8 @@ import { useChangeFamilyHead, useGetFamily, useLinkFamilyMember, useMakeIndepend
 import { familyCode, newOrderPath } from '../utils/family';
 import { formatPhone } from '../utils/formatters';
 import CustomerMeasurementFormModal from './CustomerMeasurementFormModal';
-import FamilyMemberFormModal, { RELATIONS } from './FamilyMemberFormModal';
+import FamilyMemberFormModal from './FamilyMemberFormModal';
+import RelationSelect from './RelationSelect';
 import Preloader from './Preloader';
 
 const inputClass = 'w-full border-2 border-gray-200 focus:border-black rounded p-2.5 text-xs font-bold outline-none bg-white mt-1';
@@ -34,7 +35,7 @@ const Dialog = ({ title, closeModal, onSubmit, isPending, submitLabel, disabled,
 
 // Someone who is already a customer joins the family
 const LinkCustomerDialog = ({ head, closeModal }) => {
-  const { data: customers = [], isLoading } = useGetCustomers();
+  const { data: customers = [], isLoading } = useGetCustomers({ view: 'contacts' });
   const { mutate: link, isPending } = useLinkFamilyMember();
   const [search, setSearch] = useState('');
   const [customerId, setCustomerId] = useState('');
@@ -66,9 +67,7 @@ const LinkCustomerDialog = ({ head, closeModal }) => {
         </select>
       </label>
       <label className="block">Relation to {head.name}
-        <select value={relation} onChange={(e) => setRelation(e.target.value)} className={inputClass}>
-          {RELATIONS.map((r) => <option key={r}>{r}</option>)}
-        </select>
+        <RelationSelect value={relation} onChange={setRelation} className={inputClass} />
       </label>
     </Dialog>
   );
@@ -132,9 +131,8 @@ const ChangeHeadDialog = ({ member, head, closeModal }) => {
         </label>
       </fieldset>
       <label className="block">{head.name} is the new head's
-        <select value={oldHeadRelation} onChange={(e) => setOldHeadRelation(e.target.value)} className={inputClass}>
-          {RELATIONS.map((r) => <option key={r}>{r}</option>)}
-        </select>
+        {/* The old head is usually the father of the new one */}
+        <RelationSelect value={oldHeadRelation} onChange={setOldHeadRelation} options={['Father', 'Brother', 'Other']} className={inputClass} />
       </label>
     </Dialog>
   );
