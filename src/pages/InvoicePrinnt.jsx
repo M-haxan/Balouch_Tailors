@@ -139,7 +139,7 @@ const InvoicePrint = () => {
 
           <div className="slip-section" style={{ textAlign: 'center' }}>
             <p style={{ fontWeight: 900 }} dir="rtl">ضروری ہدایت: سوٹ صرف یہ اصل بکنگ پرچی دکھانے پر ہی حوالے کیا جائے گا۔</p>
-            <p className="slip-small">Remaining balance is due at delivery. Report fitting issues within 7 days. Advance is non-refundable.</p>
+            <p className="slip-small">Remaining balance is due at delivery. Report fitting issues within 7 days.</p>
           </div>
 
           <SlipFooter />

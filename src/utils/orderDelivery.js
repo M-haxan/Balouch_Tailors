@@ -15,13 +15,11 @@ export const deliveredValue = (order) =>
 export const isPartlyDelivered = (order) =>
   Boolean(order.deliveries?.length) && !CLOSED.includes(order.orderStatus);
 
-// Finished suits are ticked first. When stitching is not tracked on this order, everything is ticked.
-export const defaultSelection = (order) => {
-  const pending = pendingItems(order);
-  const ready = pending.filter((i) => i.itemType === 'alteration' || i.stitchingStatus === 'Stitched');
-  const anyStitched = pending.some((i) => i.stitchingStatus === 'Stitched');
-  return (anyStitched ? ready : pending).map((i) => i._id);
-};
+// A suit can be handed over only after it passed QC (the server checks this too)
+export const isReady = (item) => item.itemType === 'alteration' || item.stitchingStatus === 'Stitched';
+
+// Everything that can be handed over now is ticked at the start
+export const defaultSelection = (order) => pendingItems(order).filter(isReady).map((i) => i._id);
 
 export const summarizeDelivery = (order, selectedIds) => {
   const net = Number(order.netAmount ?? order.totalAmount ?? 0);
