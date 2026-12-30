@@ -235,6 +235,15 @@ const Allorders = () => {
       ) : filteredOrders.length === 0 ? (
         <div className="text-center py-20 bg-gray-50 border-2 border-dashed border-gray-200 rounded">
           <p className="text-gray-500 font-medium">{t('orders.noOrdersFound')}</p>
+          {searchTerm.trim() && statusFilter !== 'All' && (
+            <button
+              type="button"
+              onClick={() => handleStatusFilterChange('All')}
+              className="mt-4 px-4 py-2 bg-[#0F172A] text-white text-xs font-bold rounded cursor-pointer"
+            >
+              Search in all orders
+            </button>
+          )}
         </div>
       ) : (
         <div className={`space-y-4 transition-opacity ${isPlaceholderData ? 'opacity-50' : ''}`}>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { formatPhone } from '../utils/formatters';
+import { otherWearerNames } from '../utils/family';
 import PartlyDeliveredBadge from './PartlyDeliveredBadge';
 import { 
   FiUser, 
@@ -67,6 +68,9 @@ const OrderMobileCards = ({
               <div>
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Customer</span>
                 <span className="font-bold text-gray-900 text-sm">{order.customer?.name || 'Customer'}</span>
+                {otherWearerNames(order) && (
+                  <span className="text-[11px] text-gray-600 font-semibold block">For: {otherWearerNames(order)}</span>
+                )}
                 <span className="text-[11px] text-gray-500 font-mono block">{formatPhone(order.customer?.phone)}</span>
               </div>
 

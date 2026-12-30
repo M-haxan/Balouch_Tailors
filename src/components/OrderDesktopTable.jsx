@@ -1,5 +1,6 @@
 import React from 'react';
 import { formatPhone } from '../utils/formatters';
+import { otherWearerNames } from '../utils/family';
 import PartlyDeliveredBadge from './PartlyDeliveredBadge';
 import { 
   FiUser, 
@@ -60,6 +61,9 @@ const OrderDesktopTable = ({
                 {/* Customer Info */}
                 <td className="py-3 px-2">
                   <p className="font-bold text-gray-900 text-xs sm:text-sm">{order.customer?.name || 'Unknown'}</p>
+                  {otherWearerNames(order) && (
+                    <p className="text-[11px] text-gray-600 font-semibold block">For: {otherWearerNames(order)}</p>
+                  )}
                   <p className="text-[11px] text-gray-500 font-mono mt-0.5">{formatPhone(order.customer?.phone)}</p>
                 </td>
 

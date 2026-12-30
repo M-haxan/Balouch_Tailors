@@ -19,3 +19,11 @@ export const contactOf = (customer) => {
 // Orders are booked on the head; a member is only preselected as the wearer
 export const newOrderPath = (customer) =>
   `/admin/orders/create?customerId=${familyHeadId(customer)}${isFamilyMember(customer) ? `&wearerId=${customer._id}` : ''}`;
+
+// Names of the family members this order is made for, when that is not the customer: "Bilal, Hamza"
+export const otherWearerNames = (order) => {
+  const names = [...(order.suits || []), ...(order.alterations || [])]
+    .filter((item) => item.wearer?.name && item.wearer._id !== order.customer?._id)
+    .map((item) => item.wearer.name);
+  return [...new Set(names)].join(', ');
+};

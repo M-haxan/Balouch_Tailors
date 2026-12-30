@@ -280,7 +280,7 @@ Fayda: access token chori bhi ho to jald bekaar ho jata hai, aur user ko har 15 
 | **Supertest** | API ko asal request ki tarah bulana |
 | **mongodb-memory-server** | Test ke liye waqti database, taake asal data na chhere |
 
-74 tests hain, zyada tar paise ke hisaab ke. [accountingCore.test.js](../BT_backend/tests/accountingCore.test.js) se shuru karein: ye dikhati hai ke formula se kya jawab aana chahiye.
+101 tests hain, zyada tar paise ke hisaab ke. [accountingCore.test.js](../BT_backend/tests/accountingCore.test.js) se shuru karein: ye dikhati hai ke formula se kya jawab aana chahiye.
 
 ### Hosting
 
