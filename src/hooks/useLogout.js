@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import API from '../api/axios';
-import useAuthStore from '../Store/authStore';
+import useAuthStore, { PORTAL } from '../Store/authStore';
 
 export const useLogout = () => {
   const queryClient = useQueryClient();
@@ -8,7 +8,7 @@ export const useLogout = () => {
   return async () => {
     try {
       // Tell the server to destroy the session
-      await API.post('/auth/logout');
+      await API.post('/auth/logout', { role: PORTAL });
     } catch (error) {
       // Even if the server can't be reached, still log out on this device
       console.warn('Server logout failed:', error?.message);

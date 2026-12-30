@@ -34,7 +34,16 @@ const fabric = {
     </>
   )
 };
-const wearer = { label: 'Wearer / Customer', className: 'font-bold text-gray-800', cell: (item) => item.wearerName || item.customerName };
+// A family order is booked on the head, so his name is shown too when the suit is for someone else
+const whose = ({ wearerName, customerName }) => (
+  <>
+    {wearerName || customerName}
+    {wearerName && customerName && wearerName !== customerName && (
+      <span className="block text-[11px] font-semibold text-gray-500">Customer: {customerName}</span>
+    )}
+  </>
+);
+const wearer = { label: 'Wearer / Customer', className: 'font-bold text-gray-800', cell: whose };
 const money = 'text-right font-black font-sans whitespace-nowrap';
 
 // What each tab shows. The suit number column is the same in all of them.
@@ -89,7 +98,7 @@ const TABS = {
     },
     columns: [
       { label: 'Fabric Details', className: 'font-black text-gray-900', cell: (item) => item.fabricDetails },
-      { label: 'Wearer', className: 'font-bold text-gray-800', cell: (item) => item.wearerName },
+      { label: 'Wearer', className: 'font-bold text-gray-800', cell: whose },
       {
         label: 'Admin Alteration Instructions',
         className: 'text-red-900 font-bold bg-red-50/50',

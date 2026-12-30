@@ -11,6 +11,7 @@ import VisitTailor from './components/VisitTailor';
 import Footer from './components/Footer';
 // import PublicSuitTrack from './pages/PublicSuitTrack';
 import Preloader from './components/Preloader';
+import WorkerGate from './Layouts/WorkerGate';
 import { useScrollToTop } from './hooks/useNavigationState';
 
 // Each page is downloaded when it is first opened, so visitors of the website do not download the admin panel
@@ -61,6 +62,7 @@ function App() {
     location.pathname.startsWith('/admin') || 
     location.pathname.startsWith('/worker') || 
     location.pathname.startsWith('/track') ||
+    location.pathname.startsWith('/print') ||
     location.pathname === '/login' ||
     location.pathname === '/admin-register' ||
     location.pathname.startsWith('/reset-password');
@@ -99,10 +101,12 @@ function App() {
           {/* <Route path="/worker-login" element={<Navigate to="/worker/login" replace />} /> */}
 
           {/* Worker Protected Routes */}
-          <Route path="/worker/dashboard" element={<WorkerDashboard />} />
-          <Route path="/worker/orders/create" element={<CreateOrder />} />
-          <Route path="/worker/orders/edit/:id" element={<CreateOrder />} />
-          <Route path="/worker/print/:id" element={<InvoicePrint />} />
+          <Route element={<WorkerGate />}>
+            <Route path="/worker/dashboard" element={<WorkerDashboard />} />
+            <Route path="/worker/orders/create" element={<CreateOrder />} />
+            <Route path="/worker/orders/edit/:id" element={<CreateOrder />} />
+            <Route path="/worker/print/:id" element={<InvoicePrint />} />
+          </Route>
           <Route path="/print/:id" element={<InvoicePrint />} />
 
           {/* Admin Protected Routes */}

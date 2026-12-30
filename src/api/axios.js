@@ -1,5 +1,5 @@
 import axios from 'axios';
-import useAuthStore from '../Store/authStore';
+import useAuthStore, { LOGIN_PATH, PORTAL } from '../Store/authStore';
 
 const baseURL =
   import.meta.env.VITE_BACKEND_URL ||
@@ -36,7 +36,7 @@ let refreshPromise = null;
 const requestNewAccessToken = () => {
   if (!refreshPromise) {
     refreshPromise = refreshClient
-      .post('/auth/refresh')
+      .post('/auth/refresh', { role: PORTAL })
       .then((response) => {
         const newToken = response.data.token;
         useAuthStore.getState().setToken(newToken);
@@ -89,10 +89,9 @@ API.interceptors.response.use(
       return API(originalRequest); // retry the original request, invisibly
     } catch (refreshError) {
       // Refresh failed: session is really over
-      const role = useAuthStore.getState().user?.role;
       useAuthStore.getState().logout();
       if (typeof window !== 'undefined') {
-        window.location.href = role === 'worker' ? '/worker/login' : '/admin/login';
+        window.location.href = LOGIN_PATH;
       }
       return Promise.reject(error);
     }

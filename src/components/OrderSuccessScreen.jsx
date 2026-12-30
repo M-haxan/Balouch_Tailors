@@ -8,6 +8,11 @@ const OrderSuccessScreen = ({
   isWorker,
   navigate
 }) => {
+  const listPath = isWorker ? '/worker/dashboard' : '/admin/allorders';
+  const editedPath = isWorker ? '/worker/dashboard?tab=delivery_counter' : `/admin/allorders?viewOrderId=${savedOrder._id || editOrderId}`;
+  const donePath = isEditMode ? editedPath : listPath;
+
+  // The order is saved, so the next page takes the place of the form: Back must not open the form again
   return (
     <div className="bg-gray-50 min-h-[85vh] p-3 sm:p-6 flex items-center justify-center">
       <div className="bg-white p-5 sm:p-8 rounded shadow-md border border-gray-200 text-center max-w-md w-full">
@@ -46,20 +51,14 @@ const OrderSuccessScreen = ({
         
         <div className="space-y-2.5 sm:space-y-3">
           <button 
-            onClick={() => navigate(`/print/${savedOrder._id}`)}
+            onClick={() => navigate(`/${isWorker ? 'worker' : 'admin'}/print/${savedOrder._id}`, { replace: true, state: { backTo: donePath } })}
             className="w-full bg-gold hover:bg-[#0F172A] text-[#0F172A] hover:text-gold font-black h-10 sm:h-11 rounded transition shadow-sm flex justify-center items-center gap-2 text-xs sm:text-sm cursor-pointer"
           >
             <FiScissors /> Print Customer Booking Slip
           </button>
           
           <button 
-            onClick={() => {
-              if (isEditMode) {
-                navigate(isWorker ? '/worker/dashboard?tab=delivery_counter' : `/admin/allorders?viewOrderId=${savedOrder._id || editOrderId}`);
-              } else {
-                navigate(isWorker ? '/worker/dashboard' : '/admin/allorders');
-              }
-            }}
+            onClick={() => navigate(donePath, { replace: true })}
             className="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold h-10 sm:h-11 rounded transition text-xs sm:text-sm cursor-pointer"
           >
             ← {isEditMode && !isWorker ? 'Back to Order View Details' : `Back to ${isWorker ? 'Worker Portal' : 'All Orders'}`}

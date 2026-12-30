@@ -163,7 +163,7 @@ const WorkerDeliveryCounterTab = ({
                       <div className="flex justify-end items-center gap-1.5">
                         <button
                           type="button"
-                          onClick={() => navigate(`/print/${order._id}`)}
+                          onClick={() => navigate(`/worker/print/${order._id}`)}
                           className="p-1.5 text-gray-500 hover:text-black hover:bg-gray-100 rounded transition border border-gray-200 cursor-pointer"
                           title="View & Print Customer Booking Slip"
                         >

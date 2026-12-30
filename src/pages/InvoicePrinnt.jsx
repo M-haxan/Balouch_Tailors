@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useGoBack } from '../hooks/useNavigationState';
 import useAuthStore from '../Store/authStore';
 import { useGetOrderById } from '../hooks/useOrder';
@@ -30,6 +30,8 @@ const TrackingQr = ({ orderNumber }) => {
 const InvoicePrint = () => {
   const { id } = useParams();
   const role = useAuthStore((state) => state.user?.role);
+  const navigate = useNavigate();
+  const backTo = useLocation().state?.backTo; // set after booking an order
   const goBack = useGoBack(role === 'worker' ? '/worker/dashboard' : '/admin/allorders');
   const { data: order, isLoading } = useGetOrderById(id);
 
@@ -61,7 +63,7 @@ const InvoicePrint = () => {
   const isFamilyBill = memberTotals.size > 1;
 
   return (
-    <PrintSlip asPage fileName={`Order_${displayId}`} onClose={goBack}>
+    <PrintSlip asPage fileName={`Order_${displayId}`} onClose={() => (backTo ? navigate(backTo, { replace: true }) : goBack())}>
       {() => (
         <>
           <SlipHeader title={`Invoice #${displayId}`} />

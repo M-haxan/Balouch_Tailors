@@ -34,7 +34,7 @@ System ke teen hisse hain:
 
 ### Login ke pate
 
-Website ke menu mein login ka link nahi hai. Pata khud likhna hota hai, is liye browser mein bookmark kar lein.
+Admin aur karigar dono ek hi browser mein sath login reh sakte hain. Website ke menu mein login ka link nahi hai. Pata khud likhna hota hai, is liye browser mein bookmark kar lein.
 
 | Page | Pata |
 |---|---|
@@ -520,6 +520,7 @@ Mazdoori suit pass hone par ginti hai, chahe salary abhi di na ho.
 | Tareekh *Full* bata raha hai | Booking Calendar dekhein. Admin phir bhi book kar sakta hai |
 | Payment ghalat likh di | Order details → Payments History → **Void**, phir sahi payment likhein |
 | Login band ho gaya | Kai dafa ghalat password par 15 minute ki rok lagti hai. Thora intezar karein |
+| Karigar ke portal par customer ki jaga koi aur naam hai | Suit family member ka hai. Upar pehenne wale ka naam, neeche customer ka |
 | Karigar login nahi kar pa raha | Us ka account *Active* hai ya nahi, aur phone number sahi hai ya nahi |
 | Karigar ko order ka button nahi dikhta | Us ki profile mein ijazat on karein |
 

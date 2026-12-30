@@ -9,7 +9,7 @@ import useAuthStore from '../Store/authStore';
 const AdminLayout = () => {
   // Zustand persistence hydrate hone ka wait karna zaroori hai
   const hasHydrated = useAuthStore.persist.hasHydrated();
-  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated && state.user?.role === 'admin');
  // Tablets and small laptops start with the narrow menu, so the tables get the room
   const [collapsed, setCollapsed] = useState(() => window.innerWidth < 1280);
 const [mobileOpen, setMobileOpen] = useState(false);
