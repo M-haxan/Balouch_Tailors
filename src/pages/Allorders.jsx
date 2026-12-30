@@ -31,7 +31,7 @@ const Allorders = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // Filters & Server Pagination State
+  // Filters & Server Pagination
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useUrlState('status', STATUS_FILTERS, 'All');
   const [currentPage, setCurrentPage] = useState(1);
