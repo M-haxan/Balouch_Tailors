@@ -22,7 +22,7 @@ const Footer = ({ copyrightOnly = false }) => {
 
     const copyright = (
         <p>
-            Copyright &copy;{new Date().getFullYear()} All rights reserved | Built with <AiFillHeart className="inline text-red-500 mx-1" /> {shopName}
+            Copyright &copy;{new Date().getFullYear()} All rights reserved 
         </p>
     );
 
