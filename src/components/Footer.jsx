@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { AiFillHeart } from 'react-icons/ai';
 import { useGetShopSettings } from '../hooks/useShopSettings';
 
-const Footer = () => {
+// copyrightOnly: just the last line, for pages that already show the address and contact above it
+const Footer = ({ copyrightOnly = false }) => {
     const location = useLocation();
     const { data: shopSettings } = useGetShopSettings();
 
@@ -16,6 +18,20 @@ const Footer = () => {
     // Hide footer on admin dashboard
     if (location.pathname === '/admin/dashboard') {
         return null;
+    }
+
+    const copyright = (
+        <p>
+            Copyright &copy;{new Date().getFullYear()} All rights reserved | Built with <AiFillHeart className="inline text-red-500 mx-1" /> {shopName}
+        </p>
+    );
+
+    if (copyrightOnly) {
+        return (
+            <footer className="bg-white border-t border-gray-100 py-6 px-4 text-center text-gray-500 text-sm">
+                {copyright}
+            </footer>
+        );
     }
 
     return (
@@ -70,9 +86,7 @@ const Footer = () => {
                 </div>
                 
                 <div className="border-t border-gray-200 pt-8 flex flex-col md:flex-row items-center justify-between text-gray-500 text-sm">
-                    <p>
-                        Copyright &copy;{new Date().getFullYear()} All rights reserved | Built with <i className="fas fa-heart text-red-500 mx-1"></i> {shopName}
-                    </p>
+                    {copyright}
                 </div>
             </div>
         </footer>

@@ -66,6 +66,9 @@ function App() {
     location.pathname === '/admin-register' ||
     location.pathname.startsWith('/reset-password');
 
+  // These pages already end with the map section (address, phone, email), so only the copyright line comes under it
+  const endsWithMapSection = ['/', '/contact'].includes(location.pathname.replace(/\/+$/, '') || '/');
+
   return (
     <>
       {/* 1. Header sirf tab dikhayega jab admin route NAHI hoga */}
@@ -137,7 +140,7 @@ function App() {
       </main>
        
       {/* 2. Footer sirf tab dikhayega jab admin route NAHI hoga */}
-      {!hideHeaderAndFooter && <Footer />}
+      {!hideHeaderAndFooter && <Footer copyrightOnly={endsWithMapSection} />}
     </>
   );
 }
