@@ -61,7 +61,6 @@ function App() {
   const hideHeaderAndFooter = 
     location.pathname.startsWith('/admin') || 
     location.pathname.startsWith('/worker') || 
-    location.pathname.startsWith('/track') ||
     location.pathname.startsWith('/print') ||
     location.pathname === '/login' ||
     location.pathname === '/admin-register' ||

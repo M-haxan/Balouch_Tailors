@@ -2110,6 +2110,10 @@
   "Deliveries": "ڈیلیوریاں",
   "Deliveries ({0})": "ڈیلیوریاں ({0})",
   "Search in all orders": "تمام آرڈرز میں تلاش کریں",
+  "This order has been delivered. Thank you for choosing us.": "یہ آرڈر ڈیلیور ہو چکا ہے۔ ہمیں منتخب کرنے کا شکریہ۔",
+  "This order has been cancelled. Please contact the shop for details.": "یہ آرڈر منسوخ ہو چکا ہے۔ تفصیل کے لیے دکان سے رابطہ کریں۔",
+  "Order Tracking": "آرڈر ٹریکنگ",
+  "Track Your Order": "اپنا آرڈر ٹریک کریں",
   "Print Delivery Slip": "ڈیلیوری کی پرچی پرنٹ کریں",
   "Loading previous dues...": "پچھلے بقایاجات لوڈ ہو رہے ہیں..."
 }
